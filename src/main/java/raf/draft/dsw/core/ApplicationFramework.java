@@ -5,8 +5,16 @@ import raf.draft.dsw.gui.swing.MainFrame;
 public class ApplicationFramework {
     //buduca polja za model celog projekta
 
-    public ApplicationFramework(){
+    private static ApplicationFramework ApplicationFrameworkInstance;
+
+    private ApplicationFramework(){
         initialize();
+    }
+    public static ApplicationFramework getInstance(){
+        if(ApplicationFrameworkInstance == null){
+            ApplicationFrameworkInstance = new ApplicationFramework();
+        }
+        return ApplicationFrameworkInstance;
     }
 
     public void initialize(){
