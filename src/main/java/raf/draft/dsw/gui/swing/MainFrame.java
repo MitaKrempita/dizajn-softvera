@@ -1,21 +1,29 @@
 package raf.draft.dsw.gui.swing;
 
+import lombok.Getter;
+import lombok.Setter;
+import raf.draft.dsw.controller.ActionManager;
+
 import javax.swing.*;
 import java.awt.*;
 
+
+@Getter
+@Setter
 public class MainFrame extends JFrame {
-    //buduca polja za sve komponente view-a na glavnom prozoru
 
-    private static MainFrame MainFrameInstance;
+    public ActionManager actionManager;
+    private static MainFrame instanceMainFrame = null;
 
+
+    public static MainFrame getInstance() {
+        if(instanceMainFrame == null)
+            instanceMainFrame = new MainFrame();
+
+        return instanceMainFrame;
+    }
     private MainFrame(){
         initialize();
-    }
-    public static MainFrame getInstance(){
-        if(MainFrameInstance == null){
-            MainFrameInstance = new MainFrame();
-        }
-        return MainFrameInstance;
     }
 
     private void initialize(){
@@ -28,10 +36,12 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setTitle("DraftRoom");
 
-        MyMenuBar menu = new MyMenuBar();
+        ActionManager actionManager = new ActionManager();
+
+        MyMenuBar menu = new MyMenuBar(actionManager);
         setJMenuBar(menu);
 
-        MyToolBar toolBar = new MyToolBar();
+        MyToolBar toolBar = new MyToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
     }
 }

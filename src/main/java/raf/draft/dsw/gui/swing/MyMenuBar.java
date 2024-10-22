@@ -8,7 +8,7 @@ import javax.swing.*;
 import java.awt.event.KeyEvent;
 
 public class MyMenuBar extends JMenuBar {
-    public MyMenuBar(){
+    public MyMenuBar(ActionManager actionManager){
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F);
         ExitAction ea = (ExitAction) new ActionManager().getExitAction();
