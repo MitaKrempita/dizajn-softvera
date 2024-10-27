@@ -1,6 +1,11 @@
 package raf.draft.dsw.core;
 
+import raf.draft.dsw.controller.messagegenerator.ConsoleLogger;
+import raf.draft.dsw.controller.messagegenerator.FileLogger;
+import raf.draft.dsw.controller.messagegenerator.LoggerFactory;
+import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.model.messages.Message;
 
 public class ApplicationFramework {
     //buduca polja za model celog projekta
@@ -20,5 +25,11 @@ public class ApplicationFramework {
     public void initialize(){
         MainFrame mainFrame = MainFrame.getInstance();
         mainFrame.setVisible(true);
+
+        LoggerFactory loggerFactory = new LoggerFactory();
+        MessageGenerator messageGenerator = new MessageGenerator(loggerFactory);
+
+        messageGenerator.generateMessage("","error","");
+
     }
 }

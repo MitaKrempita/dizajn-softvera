@@ -8,13 +8,11 @@ import javax.swing.*;
 import java.awt.event.KeyEvent;
 
 public class MyMenuBar extends JMenuBar {
-    public MyMenuBar(ActionManager actionManager){
+    public MyMenuBar(ActionManager am){
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F);
-        ExitAction ea = (ExitAction) new ActionManager().getExitAction();
-        AboutUsAction aua = (AboutUsAction) new ActionManager().getAboutUsAction();
-        fileMenu.add(ea);
-        fileMenu.add(aua);
+        fileMenu.add(am.getAboutUsAction());
+        fileMenu.add(am.getExitAction());
         add(fileMenu);
     }
 }

@@ -11,9 +11,6 @@ public class MyToolBar extends JToolBar {
         super(HORIZONTAL);
         setFloatable(false);
 
-        ExitAction ea = am.getExitAction();
-        AboutUsAction aua = am.getAboutUsAction();
-
         add(am.getAboutUsAction());
         add(am.getExitAction());
     }

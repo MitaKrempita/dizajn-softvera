@@ -3,14 +3,16 @@ package raf.draft.dsw.gui.swing;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.ActionManager;
+import raf.draft.dsw.controller.observer.ISubscriber;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 
 @Getter
 @Setter
-public class MainFrame extends JFrame {
+public class MainFrame extends JFrame implements ISubscriber {
 
     public ActionManager actionManager;
     private static MainFrame instanceMainFrame = null;
@@ -43,5 +45,10 @@ public class MainFrame extends JFrame {
 
         MyToolBar toolBar = new MyToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
+    }
+
+    @Override
+    public void update(String subscriberMessage) {
+        JOptionPane.showMessageDialog(null, subscriberMessage);
     }
 }
