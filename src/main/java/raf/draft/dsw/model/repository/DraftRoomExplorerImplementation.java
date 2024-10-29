@@ -7,9 +7,10 @@ import raf.draft.dsw.model.structures.ProjectExplorer;
 public class DraftRoomExplorerImplementation implements DraftRoomRepository {
     private ProjectExplorer projectExplorer;
 
-    public DraftRoomExplorerImplementation(ProjectExplorer projectExplorer) {
-        projectExplorer = new ProjectExplorer("My Project Explorer");
+    public DraftRoomExplorerImplementation() {
+        this.projectExplorer = new ProjectExplorer("Project Explorer");
     }
+
 
     @Override
     public ProjectExplorer getProjectExplorer() {
@@ -18,6 +19,6 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
 
     @Override
     public void addChild(DraftNodeComposite parent, DraftNode child) {
-
+        parent.addChild(child);
     }
 }

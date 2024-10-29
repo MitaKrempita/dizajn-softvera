@@ -1,8 +1,6 @@
 package raf.draft.dsw.gui.swing;
 
-import raf.draft.dsw.controller.AboutUsAction;
-import raf.draft.dsw.controller.ActionManager;
-import raf.draft.dsw.controller.ExitAction;
+import raf.draft.dsw.controller.actions.ActionManager;
 
 import javax.swing.*;
 
@@ -13,5 +11,6 @@ public class MyToolBar extends JToolBar {
 
         add(am.getAboutUsAction());
         add(am.getExitAction());
+        add(am.getNewProjectAction());
     }
 }

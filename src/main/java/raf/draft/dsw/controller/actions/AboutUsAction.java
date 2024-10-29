@@ -1,8 +1,7 @@
-package raf.draft.dsw.controller;
+package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
 
 import javax.swing.*;
 import java.awt.*;

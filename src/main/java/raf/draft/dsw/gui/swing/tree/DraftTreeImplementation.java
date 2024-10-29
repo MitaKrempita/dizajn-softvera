@@ -27,7 +27,6 @@ public class DraftTreeImplementation implements DraftTree {
 
     @Override
     public void addChild(DraftTreeItem parent) {
-
         if (!(parent.getDraftNode() instanceof DraftNodeComposite))
             return;
 

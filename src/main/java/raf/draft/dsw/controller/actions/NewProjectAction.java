@@ -1,0 +1,25 @@
+package raf.draft.dsw.controller.actions;
+
+import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+
+import static javax.swing.Action.ACCELERATOR_KEY;
+
+public class NewProjectAction extends AbstractRoomAction {
+    public NewProjectAction() {
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(SMALL_ICON, loadIcon("/images/exit.png"));
+        putValue(NAME, "New Project");
+        putValue(SHORT_DESCRIPTION, "New Project");
+    }
+
+    public void actionPerformed(ActionEvent arg0) {
+        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+        MainFrame.getInstance().getDraftTree().addChild(selected);
+    }
+}
