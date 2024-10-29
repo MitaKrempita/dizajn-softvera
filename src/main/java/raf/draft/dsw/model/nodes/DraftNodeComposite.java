@@ -16,12 +16,16 @@ public abstract class DraftNodeComposite extends DraftNode {
         super(ime);
     }
 
-    void addChild(DraftNode n) {
+    public DraftNodeComposite(String ime, DraftNode parent) {
+        super(ime, parent);
+    }
+
+    public void addChild(DraftNode n) {
         if(!children.contains(n)) {
             children.add(n);
         }
     }
-    void removeChild(DraftNode n) {
+    public void removeChild(DraftNode n) {
         if(children.contains(n)) {
             children.remove(n);
         }

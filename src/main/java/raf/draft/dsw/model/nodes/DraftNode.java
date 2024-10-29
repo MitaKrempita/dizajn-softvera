@@ -12,5 +12,9 @@ public abstract class DraftNode {
     public DraftNode(String ime) {
         this.ime = ime;
     }
+    public DraftNode(String ime, DraftNode parent) {
+        this.ime = ime;
+        this.parent = parent;
+    }
 
 }

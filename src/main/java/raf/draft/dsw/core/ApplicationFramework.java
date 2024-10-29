@@ -6,10 +6,12 @@ import raf.draft.dsw.controller.messagegenerator.LoggerFactory;
 import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.model.messages.Message;
+import raf.draft.dsw.model.repository.DraftRoomRepository;
 
 public class ApplicationFramework {
     //buduca polja za model celog projekta
 
+    protected DraftRoomRepository draftRoomRepository;
     private static ApplicationFramework ApplicationFrameworkInstance;
 
     private ApplicationFramework(){
@@ -29,7 +31,6 @@ public class ApplicationFramework {
         LoggerFactory loggerFactory = new LoggerFactory();
         MessageGenerator messageGenerator = new MessageGenerator(loggerFactory);
 
-        messageGenerator.generateMessage("","error","");
 
     }
 }

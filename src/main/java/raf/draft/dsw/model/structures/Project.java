@@ -2,6 +2,7 @@ package raf.draft.dsw.model.structures;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public class Project extends DraftNodeComposite {
     private String putanjaDoFoldera;
 
 
-    public Project(String ime) {
-        super(ime);
+    public Project(String ime, DraftNode parent) {
+        super(ime, parent);
     }
 }
