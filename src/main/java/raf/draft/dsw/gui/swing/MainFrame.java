@@ -23,15 +23,17 @@ public class MainFrame extends JFrame implements ISubscriber {
 
 
     public static MainFrame getInstance() {
-        if(instanceMainFrame == null)
+        if(instanceMainFrame == null) {
             instanceMainFrame = new MainFrame();
+            instanceMainFrame.initialize();
+        }
         return instanceMainFrame;
     }
 
     private MainFrame(){
         this.actionManager = new ActionManager();
         this.draftTree = new DraftTreeImplementation();
-        initialize();
+
     }
 
     private void initialize(){
