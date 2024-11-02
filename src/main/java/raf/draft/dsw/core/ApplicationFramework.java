@@ -19,10 +19,10 @@ import raf.draft.dsw.model.structures.ProjectExplorer;
 public class ApplicationFramework {
     //buduca polja za model celog projekta
 
-    protected DraftRoomRepository draftRoomRepository;
+    private DraftRoomRepository draftRoomRepository;
     private static ApplicationFramework ApplicationFrameworkInstance = null;
-    protected LoggerFactory loggerFactory;
-    protected MessageGenerator messageGenerator;
+    private LoggerFactory loggerFactory;
+    private MessageGenerator messageGenerator;
 
     public static ApplicationFramework getInstance(){
         if(ApplicationFrameworkInstance == null){
@@ -34,7 +34,6 @@ public class ApplicationFramework {
     private ApplicationFramework(){
         initialize();
     }
-
 
     public void initialize(){
         MainFrame mainFrame = MainFrame.getInstance();

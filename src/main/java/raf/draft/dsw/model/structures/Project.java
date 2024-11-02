@@ -11,7 +11,6 @@ import java.util.List;
 @Getter
 @Setter
 public class Project extends DraftNodeComposite {
-    private String ime;
     private String autor;
     private String putanjaDoFoldera;
 
@@ -19,4 +18,5 @@ public class Project extends DraftNodeComposite {
     public Project(String ime, DraftNode parent) {
         super(ime, parent);
     }
+
 }

@@ -35,6 +35,7 @@ public class DraftTreeImplementation implements DraftTree {
         ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
+        System.out.println("TreeView updated");
     }
 
     @Override
@@ -42,10 +43,13 @@ public class DraftTreeImplementation implements DraftTree {
         return (DraftTreeItem) treeView.getLastSelectedPathComponent();
     }
 
+
+    // TODO add creating building and room objects as children (popup and context menu)
+    // TODO add project name counter/map
     private DraftNode createChild(DraftNode parent) {
-        if (parent instanceof ProjectExplorer)
-            return  new Project("Project" +new Random().nextInt(100), parent);
+        if (parent instanceof ProjectExplorer) {
+            return new Project("Project" + new Random().nextInt(100), parent);
+        }
         return null;
     }
-
 }

@@ -1,8 +1,12 @@
 package raf.draft.dsw.gui.swing.tree.view;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.structures.Room;
+import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
+import raf.draft.dsw.model.structures.*;
+
 import lombok.NoArgsConstructor;
 
 import javax.swing.*;
@@ -18,12 +22,19 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
             super.getTreeCellRendererComponent(tree, value, sel,expanded, leaf, row, hasFocus);
             URL imageURL = null;
 
-            if (((DraftTreeItem)value).getDraftNode() instanceof ProjectExplorer) {
-                imageURL = getClass().getResource("/images/tdiagram.gif");
-            }
-            else if (((DraftTreeItem)value).getDraftNode() instanceof Project) {
-                imageURL = getClass().getResource("/images/tproject.gif");
-            }
+            // TODO change image sizes
+//            if (((DraftTreeItem)value).getDraftNode() instanceof ProjectExplorer) {
+//                imageURL = getClass().getResource("/images/tree_diagram.png");
+//            }
+//            else if (((DraftTreeItem)value).getDraftNode() instanceof Project) {
+//                imageURL = getClass().getResource("/images/tree_project.png");
+//            }
+//            else if (((DraftTreeItem)value).getDraftNode() instanceof Building) {
+//                imageURL = getClass().getResource("/images/tree_building.png");
+//            }
+//            else if (((DraftTreeItem)value).getDraftNode() instanceof Room) {
+//                imageURL = getClass().getResource("/images/tree_room.png");
+//            }
 
             Icon icon = null;
             if (imageURL != null)

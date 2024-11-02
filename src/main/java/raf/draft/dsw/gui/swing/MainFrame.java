@@ -53,7 +53,6 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
 
 
-        // TODO fix gui crash related to ApplicationFramework and MainFrame getInstance
         // TODO Add JTabbedPane for projects and their children
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
         JPanel desktop = new JPanel();

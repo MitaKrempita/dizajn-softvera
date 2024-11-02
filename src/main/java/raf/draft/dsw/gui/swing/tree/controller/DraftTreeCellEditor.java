@@ -1,10 +1,12 @@
 package raf.draft.dsw.gui.swing.tree.controller;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellEditor;
 import javax.swing.tree.DefaultTreeCellRenderer;
+import javax.swing.tree.TreeCellEditor;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,8 +16,8 @@ import java.util.EventObject;
 public class DraftTreeCellEditor extends DefaultTreeCellEditor implements ActionListener {
 
 
-    private Object clickedOn =null;
-    private JTextField edit=null;
+    private Object clickedOn = null;
+    private JTextField edit = null;
 
     public DraftTreeCellEditor(JTree arg0, DefaultTreeCellRenderer arg1) {
         super(arg0, arg1);
@@ -42,9 +44,9 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
 
 
     public void actionPerformed(ActionEvent e){
-
-        if (!(clickedOn instanceof DraftTreeItem))
+        if (!(clickedOn instanceof DraftTreeItem)) {
             return;
+        }
 
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
         clicked.setName(e.getActionCommand());

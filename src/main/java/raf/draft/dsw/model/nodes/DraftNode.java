@@ -7,10 +7,11 @@ import lombok.Setter;
 @Setter
 public abstract class DraftNode {
     private String ime;
-    private DraftNode parent = this;
+    private DraftNode parent;
 
     public DraftNode(String ime) {
         this.ime = ime;
+        this.parent = this;
     }
     public DraftNode(String ime, DraftNode parent) {
         this.ime = ime;
