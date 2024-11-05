@@ -23,8 +23,9 @@ public class NewProjectAction extends AbstractRoomAction {
     public void actionPerformed(ActionEvent arg0) {
 
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+
         if(selected.getParent()==null) {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Projekat);
+            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.PROJECT);
         }
     }
 }

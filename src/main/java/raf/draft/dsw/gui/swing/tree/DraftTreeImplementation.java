@@ -1,6 +1,10 @@
 package raf.draft.dsw.gui.swing.tree;
 
 
+import raf.draft.dsw.model.repository.DraftRoomRepository;
+import raf.draft.dsw.model.repository.factories.BuildingFactory;
+import raf.draft.dsw.model.repository.factories.ProjectFactory;
+import raf.draft.dsw.model.repository.factories.RoomFactory;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
@@ -29,11 +33,11 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
     @Override
-    public void addChild(DraftTreeItem parent, DraftNode.Vrsta vrsta) {
+    public void addChild(DraftTreeItem parent, DraftNode.DraftNodeType type) {
         if (parent == null || !(parent.getDraftNode() instanceof DraftNodeComposite))
             return;
         System.out.println("proso prvi");
-        DraftNode child = createChild(parent.getDraftNode(),vrsta);
+        DraftNode child = createChild(parent.getDraftNode(), type);
         if (child == null) {
             return;
         }
@@ -46,7 +50,6 @@ public class DraftTreeImplementation implements DraftTree {
         ((DefaultTreeModel) treeView.getModel()).reload(parent);
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
-        System.out.println("TreeView updated");
     }
 
     @Override
@@ -76,18 +79,25 @@ public class DraftTreeImplementation implements DraftTree {
     }
 
 
-    // TODO add project name counter/map
-    private DraftNode createChild(DraftNode parent, DraftNode.Vrsta vrsta) {
-        if (vrsta == DraftNode.Vrsta.Projekat) {
-            return new Project("Project" + new Random().nextInt(100), parent, DraftNode.Vrsta.Projekat);
-        }
-        else if(vrsta == DraftNode.Vrsta.Soba)
+    // TODO add project name counter/map(in model/structures) and change creates into factory pattern
+    private DraftNode createChild(DraftNode parent, DraftNode.DraftNodeType type) {
+        if (type.equals(DraftNode.DraftNodeType.PROJECT))
         {
-            return new Room("Room" + new Random().nextInt(100), parent,DraftNode.Vrsta.Soba);
+            //return new Project("Project" + new Random().nextInt(100), parent, DraftNode.DraftNodeType.PROJECT);
+
+            DraftRoomRepository projectFactory = new ProjectFactory();
+            return projectFactory.nodeFactory("Project",parent);
         }
-        else if(vrsta == DraftNode.Vrsta.Zgrada)
+        else if(type.equals(DraftNode.DraftNodeType.BUILDING))
         {
-            return new Building("Zgrada" + new Random().nextInt(100), parent, DraftNode.Vrsta.Zgrada);
+            DraftRoomRepository buildingFactory = new BuildingFactory();
+            return buildingFactory.nodeFactory("Building", parent);
+
+        }
+        else if(type.equals(DraftNode.DraftNodeType.ROOM))
+        {
+            DraftRoomRepository roomFactory = new RoomFactory();
+            return roomFactory.nodeFactory("Room", parent);
         }
         return null;
     }

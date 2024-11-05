@@ -1,15 +1,15 @@
 package raf.draft.dsw.controller.messagegenerator;
 
 public class LoggerFactory {
-    public  Logger createLogger(String type) {
-        if(type.equalsIgnoreCase("console")){
+    public  Logger createLogger(Logger.LoggerType loggerType) {
+        if(loggerType.equals(Logger.LoggerType.CONSOLE)){
             return new ConsoleLogger();
         }
-        else if(type.equalsIgnoreCase("file")){
+        else if(loggerType.equals(Logger.LoggerType.FILE)){
             return new FileLogger();
         }
         else {
-            throw new IllegalArgumentException("Pogresan tip za loggerFactory: " + type);
+            throw new IllegalArgumentException("Pogresan tip za loggerFactory: " + loggerType);
         }
 
     }

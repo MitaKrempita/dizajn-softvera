@@ -4,13 +4,17 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
-public class DraftRoomExplorerImplementation implements DraftRoomRepository {
-    private ProjectExplorer projectExplorer;
+public class DraftRoomExplorerImplementation implements DraftRoomRepository{
+    private final ProjectExplorer projectExplorer;
 
     public DraftRoomExplorerImplementation() {
-        this.projectExplorer = new ProjectExplorer("Project Explorer", DraftNode.Vrsta.ProjectExplorer);
+        this.projectExplorer = (ProjectExplorer) nodeFactory("Project Explorer",null);
     }
 
+    @Override
+    public DraftNode nodeFactory(String name, DraftNode parent) {
+        return new ProjectExplorer(name, DraftNode.DraftNodeType.PROJECT_EXPLORER);
+    }
 
     @Override
     public ProjectExplorer getProjectExplorer() {
@@ -21,4 +25,5 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
     public void addChild(DraftNodeComposite parent, DraftNode child) {
         parent.addChild(child);
     }
+
 }

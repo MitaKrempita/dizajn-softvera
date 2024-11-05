@@ -3,6 +3,7 @@ package raf.draft.dsw.controller.actions;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -19,9 +20,11 @@ public class NewRoomAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent arg0) {
 
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if(selected.getDraftNode().vrsta== DraftNode.Vrsta.Projekat ||selected.getDraftNode().vrsta== DraftNode.Vrsta.Zgrada)
+        DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
+
+        if(selectedType.equals(DraftNode.DraftNodeType.BUILDING) || selectedType.equals(DraftNode.DraftNodeType.PROJECT))
         {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Soba);
+            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.ROOM);
         }
 
     }

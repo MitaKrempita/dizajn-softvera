@@ -11,12 +11,16 @@ import java.util.List;
 @Getter
 @Setter
 public class Project extends DraftNodeComposite {
-    private String autor;
-    private String putanjaDoFoldera;
+    private String author;
+    private String filePath;
 
-
-    public Project(String ime, DraftNode parent,Vrsta vrsta) {
-        super(ime, parent, vrsta);
+    public Project(String name, DraftNode parent) {
+        super(name, parent, DraftNodeType.PROJECT);
+    }
+    public Project(String name, DraftNode parent, String author, String filePath) {
+        super(name,parent, DraftNodeType.PROJECT);
+        this.author = author;
+        this.filePath = filePath;
     }
 
 }
