@@ -9,9 +9,12 @@ public class MyMenuBar extends JMenuBar {
     public MyMenuBar(ActionManager am){
         JMenu fileMenu = new JMenu("File");
         fileMenu.setMnemonic(KeyEvent.VK_F);
+        fileMenu.add(am.getNewProjectAction());
+        fileMenu.add(am.getNewBuildingAction());
+        fileMenu.add(am.getNewRoomAction());
+        fileMenu.add(am.getNewProjectRemoveAction());
         fileMenu.add(am.getAboutUsAction());
         fileMenu.add(am.getExitAction());
-        fileMenu.add(am.getNewProjectAction());
         add(fileMenu);
     }
 }

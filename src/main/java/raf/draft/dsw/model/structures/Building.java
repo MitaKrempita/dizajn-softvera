@@ -8,10 +8,10 @@ import java.util.List;
 
 public class Building extends DraftNodeComposite {
 
-    public Building(String ime) {
-        super(ime);
+    public Building(String ime,Vrsta vrsta) {
+        super(ime,vrsta);
     }
-    public Building(String ime, DraftNode parent) {
-        super(ime,parent);
+    public Building(String ime, DraftNode parent,Vrsta vrsta) {
+        super(ime,parent,vrsta);
     }
 }

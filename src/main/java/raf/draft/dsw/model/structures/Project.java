@@ -15,8 +15,8 @@ public class Project extends DraftNodeComposite {
     private String putanjaDoFoldera;
 
 
-    public Project(String ime, DraftNode parent) {
-        super(ime, parent);
+    public Project(String ime, DraftNode parent,Vrsta vrsta) {
+        super(ime, parent, vrsta);
     }
 
 }

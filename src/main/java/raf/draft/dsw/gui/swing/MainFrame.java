@@ -33,7 +33,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     private MainFrame(){
         this.actionManager = new ActionManager();
         this.draftTree = new DraftTreeImplementation();
-
     }
 
     private void initialize(){

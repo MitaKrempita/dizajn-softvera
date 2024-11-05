@@ -9,4 +9,7 @@ public class ActionManager {
     private ExitAction exitAction = new ExitAction();
     private AboutUsAction aboutUsAction = new AboutUsAction();
     private NewProjectAction newProjectAction = new NewProjectAction();
+    private RemoveProjectAction newProjectRemoveAction = new RemoveProjectAction();
+    private NewBuildingAction newBuildingAction = new NewBuildingAction();
+    private NewRoomAction newRoomAction = new NewRoomAction();
 }

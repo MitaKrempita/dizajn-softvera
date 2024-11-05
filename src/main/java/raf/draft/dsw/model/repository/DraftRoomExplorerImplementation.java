@@ -8,7 +8,7 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
     private ProjectExplorer projectExplorer;
 
     public DraftRoomExplorerImplementation() {
-        this.projectExplorer = new ProjectExplorer("Project Explorer");
+        this.projectExplorer = new ProjectExplorer("Project Explorer", DraftNode.Vrsta.ProjectExplorer);
     }
 
 
