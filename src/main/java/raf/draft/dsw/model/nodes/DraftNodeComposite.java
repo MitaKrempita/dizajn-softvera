@@ -12,16 +12,20 @@ public abstract class DraftNodeComposite extends DraftNode {
 
     private List<DraftNode> children = new ArrayList<>();
 
-    public DraftNodeComposite(String ime) {
-        super(ime);
+    public DraftNodeComposite(String ime,Vrsta vrsta) {
+        super(ime,vrsta);
     }
 
-    void addChild(DraftNode n) {
+    public DraftNodeComposite(String ime, DraftNode parent,Vrsta vrsta) {
+        super(ime, parent, vrsta);
+    }
+
+    public void addChild(DraftNode n) {
         if(!children.contains(n)) {
             children.add(n);
         }
     }
-    void removeChild(DraftNode n) {
+    public void removeChild(DraftNode n) {
         if(children.contains(n)) {
             children.remove(n);
         }

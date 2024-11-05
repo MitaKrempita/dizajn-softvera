@@ -1,4 +1,4 @@
-package raf.draft.dsw.controller;
+package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -30,6 +30,7 @@ public class AboutUsAction extends AbstractRoomAction {
 
         aboutUsDialog.add(aboutUsPanel, BorderLayout.CENTER);
         aboutUsDialog.setVisible(true);
+
 
     }
 }
