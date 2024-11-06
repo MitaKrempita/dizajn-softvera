@@ -21,8 +21,6 @@ public abstract class DraftNode {
         this.DraftNodeType = DraftNodeType;
     }
 
-    //public abstract DraftNode createDraftNode(String name, DraftNode parent);
-
     public enum DraftNodeType
     {
         PROJECT_EXPLORER,

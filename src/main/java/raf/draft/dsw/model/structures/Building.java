@@ -12,5 +12,12 @@ public class Building extends DraftNodeComposite {
         super(name,parent, DraftNodeType.BUILDING);
     }
 
+    @Override
+    public void addChild(DraftNode child) {
+        if(child instanceof Room && !(getChildren().contains(child))){
+            getChildren().add(child);
+        }
+
+    }
 
 }

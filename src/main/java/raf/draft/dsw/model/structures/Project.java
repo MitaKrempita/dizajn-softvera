@@ -23,4 +23,11 @@ public class Project extends DraftNodeComposite {
         this.filePath = filePath;
     }
 
+    @Override
+    public void addChild(DraftNode child) {
+        if((child instanceof Room || child instanceof Building) && !(getChildren().contains(child))){
+            getChildren().add(child);
+        }
+    }
+
 }
