@@ -11,6 +11,7 @@ import lombok.Setter;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.model.messages.Message;
 import raf.draft.dsw.controller.messagegenerator.LoggerFactory;
+import raf.draft.dsw.model.nodes.DraftNode;
 
 @Getter
 @Setter
@@ -29,8 +30,8 @@ public class MessageGenerator implements IPublisher {
         this.subscribers = new ArrayList<ISubscriber>();
 
         this.loggerFactory = loggerFactory;
-        this.consoleLogger = (ConsoleLogger) loggerFactory.createLogger("console");
-        this.fileLogger = (FileLogger) loggerFactory.createLogger("file");
+        this.consoleLogger = (ConsoleLogger) loggerFactory.createLogger(Logger.LoggerType.CONSOLE);
+        this.fileLogger = (FileLogger) loggerFactory.createLogger(Logger.LoggerType.FILE);
 
         subscribers.add(consoleLogger);
         subscribers.add(fileLogger);
@@ -44,7 +45,7 @@ public class MessageGenerator implements IPublisher {
             // TODO Dodati jos errorcode [enum?]
             switch(errorcode){
 
-                // TODO Promeniti da se zapisu tacni elementi gde se desi greska (Node.ime, cannot change from ... to ...)
+                // TODO Promeniti da se zapisu tacni elementi gde se desi greska (Node.name, cannot change from ... to ...)
                 case "NODE_CANNOT_BE_DELETED":
                     messageText = "(node.name) ne može biti obrisan.";
                     break;

@@ -49,6 +49,9 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
         }
 
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
+//        if(clicked.getParent().equals(null)){
+//            return;
+//        }
         clicked.setName(e.getActionCommand());
 
     }

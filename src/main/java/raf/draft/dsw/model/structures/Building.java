@@ -8,10 +8,16 @@ import java.util.List;
 
 public class Building extends DraftNodeComposite {
 
-    public Building(String ime,Vrsta vrsta) {
-        super(ime,vrsta);
+    public Building(String name, DraftNode parent) {
+        super(name,parent, DraftNodeType.BUILDING);
     }
-    public Building(String ime, DraftNode parent,Vrsta vrsta) {
-        super(ime,parent,vrsta);
+
+    @Override
+    public void addChild(DraftNode child) {
+        if(child instanceof Room && !(getChildren().contains(child))){
+            getChildren().add(child);
+        }
+
     }
+
 }

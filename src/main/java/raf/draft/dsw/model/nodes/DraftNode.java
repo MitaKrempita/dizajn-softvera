@@ -6,26 +6,28 @@ import lombok.Setter;
 @Getter
 @Setter
 public abstract class DraftNode {
-    public Vrsta vrsta;
-    private String ime;
+    private DraftNodeType DraftNodeType;
+    private String name;
     private DraftNode parent;
 
-    public DraftNode(String ime, Vrsta vrsta) {
-        this.ime = ime;
+    public DraftNode(String name, DraftNodeType DraftNodeType) {
+        this.name = name;
         this.parent = this;
-        this.vrsta = vrsta;
+        this.DraftNodeType = DraftNodeType;
     }
-    public DraftNode(String ime, DraftNode parent,Vrsta vrsta) {
-        this.ime = ime;
+    public DraftNode(String name, DraftNode parent,DraftNodeType DraftNodeType) {
+        this.name = name;
         this.parent = parent;
-        this.vrsta = vrsta;
+        this.DraftNodeType = DraftNodeType;
     }
-    public enum Vrsta
+
+    public enum DraftNodeType
     {
-        ProjectExplorer,
-        Projekat,
-        Soba,
-        Zgrada
+        PROJECT_EXPLORER,
+        PROJECT,
+        BUILDING,
+        ROOM
+        
     }
 
 }
