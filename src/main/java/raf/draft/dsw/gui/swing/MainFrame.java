@@ -3,6 +3,7 @@ package raf.draft.dsw.gui.swing;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
+import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.DraftTree;
@@ -52,7 +53,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
 
 
-        // TODO Add JTabbedPane for projects and their children
+
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
         JPanel desktop = new JPanel();
 
@@ -66,6 +67,15 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     @Override
     public void update(String subscriberMessage) {
-        JOptionPane.showMessageDialog(null, subscriberMessage);
+        if(subscriberMessage.contains("INFO")) {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Info", JOptionPane.INFORMATION_MESSAGE);
+        }
+        else if(subscriberMessage.contains("WARNING")) {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Warning", JOptionPane.WARNING_MESSAGE);
+        }
+        else {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
     }
 }

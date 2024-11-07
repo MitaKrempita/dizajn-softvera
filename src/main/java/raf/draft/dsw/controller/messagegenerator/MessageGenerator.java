@@ -9,9 +9,8 @@ import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.controller.messagegenerator.LoggerFactory;
-import raf.draft.dsw.model.nodes.DraftNode;
 
 @Getter
 @Setter
@@ -39,50 +38,32 @@ public class MessageGenerator implements IPublisher {
 
     }
 
-    public void generateMessage(String messageText, String type, String errorcode){
-        if(type.equalsIgnoreCase("ERROR")){
 
-            // TODO Dodati jos errorcode [enum?]
-            switch(errorcode){
+    public void generateMessage(ErrorCode errorCode) {
+        ErrorMessageChecker errorMessageChecker = new ErrorMessageChecker();
+        String messageText = errorMessageChecker.checkErrorCode(errorCode);
 
-                // TODO Promeniti da se zapisu tacni elementi gde se desi greska (Node.name, cannot change from ... to ...)
-                case "NODE_CANNOT_BE_DELETED":
-                    messageText = "(node.name) ne može biti obrisan.";
-                    break;
-                case "NAME_CANNOT_BE_EMPTY":
-                    messageText = "Ime ne može biti prazno.";
-                    break;
-                case "FILE_NOT_FOUND":
-                    messageText = "Fajl nije pronađen.";
-                    break;
-                default:
-                    messageText = "Nepoznata greška.";
+        Message message = new Message(messageText, Message.MessageType.ERROR);
+        notifySubscribers(message.toString());
+    }
 
-            }
 
-            Message message = new Message(messageText, "ERROR");
-            notifySubscribers(message.toString());
-            return;
+    public void generateMessage(String messageText, Message.MessageType messageType) {
+        Message message;
+        if(messageType.equals(Message.MessageType.WARNING)) {
+            message = new Message(messageText, Message.MessageType.WARNING);
         }
-
-        else if(type.equalsIgnoreCase("WARNING")){
-            Message message = new Message(messageText, "WARNING");
-            mainFrame.update(message.toString());
+        else{
+            message = new Message(messageText, Message.MessageType.INFO);
         }
-        else if(type.equalsIgnoreCase("INFO")){
-            Message message = new Message(messageText, "INFO");
-            mainFrame.update(message.toString());
-        }
-        else {
-            throw new IllegalArgumentException("Nepoznat tip poruke: " + type);
-        }
-
+        mainFrame.update(message.toString());
     }
 
     @Override
     public void addSubscriber(ISubscriber subscriber) {
         subscribers.add(subscriber);
     }
+
 
     @Override
     public void removeSubscriber(ISubscriber subscriber) {
@@ -96,5 +77,7 @@ public class MessageGenerator implements IPublisher {
         }
     }
 
-
 }
+
+
+

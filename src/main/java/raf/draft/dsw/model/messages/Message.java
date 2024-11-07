@@ -12,13 +12,13 @@ import lombok.Setter;
 public class Message {
 
     private String text;
-    private String type;
+    private MessageType type;
     private LocalDateTime timestamp;
     private String stringTimestamp;
 
-    public Message(String text, String type) {
+    public Message(String text, MessageType type) {
         this.text = text;
-        this.type = type.toUpperCase();
+        this.type = type;
         this.timestamp = LocalDateTime.now();
         this.stringTimestamp = timestamp.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
     }
@@ -26,5 +26,11 @@ public class Message {
     @Override
     public String toString() {
         return "["+ type+ "] [" + stringTimestamp + "] " + text;
+    }
+
+    public enum MessageType{
+        INFO,
+        WARNING,
+        ERROR
     }
 }

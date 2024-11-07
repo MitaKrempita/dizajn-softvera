@@ -6,8 +6,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public abstract class DraftNode {
-    private DraftNodeType DraftNodeType;
     private String name;
+    private DraftNodeType DraftNodeType;
     private DraftNode parent;
 
     public DraftNode(String name, DraftNodeType DraftNodeType) {

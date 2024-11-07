@@ -1,7 +1,10 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.ErrorCode;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -19,6 +22,9 @@ public class RemoveProjectAction extends AbstractRoomAction {
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
         if (selected != null) {
             MainFrame.getInstance().getDraftTree().removeChild(selected);
+        }
+        else {
+            ApplicationFramework.getInstance().getMessageGenerator().generateErrorMessage(ErrorCode.NODE_UNSELECTED);
         }
     }
 }

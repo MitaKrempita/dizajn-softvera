@@ -36,12 +36,11 @@ public class DraftTreeImplementation implements DraftTree {
     public void addChild(DraftTreeItem parent, DraftNode.DraftNodeType type) {
         if (parent == null || !(parent.getDraftNode() instanceof DraftNodeComposite))
             return;
-        System.out.println("proso prvi");
+
         DraftNode child = createChild(parent.getDraftNode(), type);
         if (child == null) {
             return;
         }
-        System.out.println("proso drugi");
 
         parent.add(new DraftTreeItem(child));
         ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
