@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -21,9 +22,11 @@ public class NewRoomAction extends AbstractRoomAction{
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
         if(selected.getDraftNode().vrsta== DraftNode.Vrsta.Projekat ||selected.getDraftNode().vrsta== DraftNode.Vrsta.Zgrada)
         {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Soba);
-        }
+            DraftNode room =  MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Soba);
+           room.setImeAutora(selected.getDraftNode().getImeAutora());
 
+        }
+        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena soba");
     }
 }
 

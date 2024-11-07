@@ -29,15 +29,13 @@
         }
 
         @Override
-        public void addChild(DraftTreeItem parent, DraftNode.Vrsta vrsta) {
+        public DraftNode addChild(DraftTreeItem parent, DraftNode.Vrsta vrsta) {
             if (parent == null || !(parent.getDraftNode() instanceof DraftNodeComposite))
-                return;
-            System.out.println("proso prvi");
+                return null;
             DraftNode child = createChild(parent.getDraftNode(),vrsta);
             if (child == null) {
-                return;
+                return null;
             }
-            System.out.println("proso drugi");
 
             parent.add(new DraftTreeItem(child));
             ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
@@ -47,6 +45,7 @@
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
             System.out.println("TreeView updated");
+            return child;
         }
 
         @Override
@@ -79,15 +78,15 @@
         // TODO add project name counter/map
         private DraftNode createChild(DraftNode parent, DraftNode.Vrsta vrsta) {
             if (vrsta == DraftNode.Vrsta.Projekat) {
-                return new Project("Project" + new Random().nextInt(100), parent, DraftNode.Vrsta.Projekat);
+                return new Project("Project" + new Random().nextInt(100), parent, DraftNode.Vrsta.Projekat,null);
             }
             else if(vrsta == DraftNode.Vrsta.Soba)
             {
-                return new Room("Room" + new Random().nextInt(100), parent,DraftNode.Vrsta.Soba);
+                return new Room("Room" + new Random().nextInt(100), parent,DraftNode.Vrsta.Soba,null);
             }
             else if(vrsta == DraftNode.Vrsta.Zgrada)
             {
-                return new Building("Zgrada" + new Random().nextInt(100), parent, DraftNode.Vrsta.Zgrada);
+                return new Building("Zgrada" + new Random().nextInt(100), parent, DraftNode.Vrsta.Zgrada,null);
             }
             return null;
         }

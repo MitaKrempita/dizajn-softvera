@@ -12,4 +12,7 @@ public class ActionManager {
     private RemoveProjectAction newProjectRemoveAction = new RemoveProjectAction();
     private NewBuildingAction newBuildingAction = new NewBuildingAction();
     private NewRoomAction newRoomAction = new NewRoomAction();
+    private AutorAction autorAction = new AutorAction();
+    private RenameAction renameAction = new RenameAction();
+    private ProjectPathAction projectPathAction = new ProjectPathAction();
 }

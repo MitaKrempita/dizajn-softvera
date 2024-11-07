@@ -90,6 +90,8 @@ public class MessageGenerator implements IPublisher {
 
     @Override
     public void notifySubscribers(String subscriberMessage) {
+        //TODO ae ovo namesti da radi <3
+        System.out.println("Pozvan notifySubscribers sa porukom: " + subscriberMessage);
         for (ISubscriber subscriber : subscribers) {
             subscriber.update(subscriberMessage);
         }

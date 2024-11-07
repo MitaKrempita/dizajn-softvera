@@ -16,6 +16,9 @@ public class MyToolBar extends JToolBar {
         add(am.getNewBuildingAction());
         add(am.getNewRoomAction());
         add(am.getNewProjectRemoveAction());
+        add(am.getAutorAction());
+        add(am.getRenameAction());
+        add(am.getProjectPathAction());
 
         add(Box.createHorizontalGlue());
         add(am.getAboutUsAction());

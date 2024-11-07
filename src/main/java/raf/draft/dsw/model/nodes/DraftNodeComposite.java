@@ -16,8 +16,8 @@ public abstract class DraftNodeComposite extends DraftNode {
         super(ime,vrsta);
     }
 
-    public DraftNodeComposite(String ime, DraftNode parent,Vrsta vrsta) {
-        super(ime, parent, vrsta);
+    public DraftNodeComposite(String ime, DraftNode parent,Vrsta vrsta,String imeAutora) {
+        super(ime, parent, vrsta,imeAutora);
     }
 
     public void addChild(DraftNode n) {
