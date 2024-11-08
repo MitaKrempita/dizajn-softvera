@@ -21,18 +21,22 @@ public class NewProjectAction extends AbstractRoomAction {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/project.png"));
         putValue(NAME, "New Project");
-        putValue(SHORT_DESCRIPTION, "New Project");
+        putValue(SHORT_DESCRIPTION, "Create a new Project");
     }
 
     public void actionPerformed(ActionEvent arg0) {
 
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-        if(selected.getParent() == null) {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.PROJECT);
+        try {
+            if (selected.getParent() == null) {
+                MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.PROJECT);
+            } else {
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.PROJECT_EXPLORER_UNSELECTED);
+            }
         }
-        else {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.PROJECT_EXPLORER_UNSELECTED);
+        catch (Exception e) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_UNSELECTED);
         }
     }
 }

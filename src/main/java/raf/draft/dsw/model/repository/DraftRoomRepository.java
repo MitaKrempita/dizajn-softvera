@@ -5,8 +5,7 @@ import raf.draft.dsw.model.structures.ProjectExplorer;
 
 
 public interface DraftRoomRepository {
-    public ProjectExplorer getProjectExplorer();
-    void addChild(DraftNodeComposite parent, DraftNode child);
+    ProjectExplorer getProjectExplorer();
 
     DraftNode nodeFactory(String name, DraftNode parent);
 

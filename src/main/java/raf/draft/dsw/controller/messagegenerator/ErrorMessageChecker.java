@@ -26,17 +26,14 @@ public class ErrorMessageChecker {
             case NODE_CANNOT_BE_EMPTY:
                 messageText = "Čvor ne može biti prazan.";
                 break;
-            case NODE_CANNOT_BE_MODIFIED:
-                messageText = "Čvor ne može biti promenjen.";
-                break;
             case NAME_CANNOT_BE_EMPTY:
                 messageText = "Ime ne može biti prazno.";
                 break;
             case NAME_CANNOT_BE_CHANGED:
                 messageText = "Ime ne može biti promenjeno.";
                 break;
-            case NAME_CANNOT_BE_SAME_IN_SAME_PATH:
-                messageText = "Ime ne može imati isti naziv kao već postojeći element.";
+            case NODE_CANNOT_HAVE_SAME_NAME_AND_PATH:
+                messageText = "Ime ne može imati isti naziv kao već postojeći element na istoj putanji.";
                 break;
             case FILE_NOT_FOUND:
                 messageText = "Fajl nije pronađen.";

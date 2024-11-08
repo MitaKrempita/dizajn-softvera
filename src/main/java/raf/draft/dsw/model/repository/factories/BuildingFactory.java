@@ -20,10 +20,5 @@ public class BuildingFactory implements DraftRoomRepository{
         return null;
     }
 
-    @Override
-    public void addChild(DraftNodeComposite parent, DraftNode child) {
-
-    }
-
 
 }

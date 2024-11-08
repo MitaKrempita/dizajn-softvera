@@ -20,11 +20,17 @@ public class RemoveProjectAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if (selected != null) {
-            MainFrame.getInstance().getDraftTree().removeChild(selected);
+
+        try {
+            if (selected.getParent() == null) {
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_CANNOT_BE_DELETED);
+            } else {
+                MainFrame.getInstance().getDraftTree().removeChild(selected);
+            }
         }
-        else {
-            ApplicationFramework.getInstance().getMessageGenerator().generateErrorMessage(ErrorCode.NODE_UNSELECTED);
+        catch (Exception ex) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_UNSELECTED);
         }
+
     }
 }

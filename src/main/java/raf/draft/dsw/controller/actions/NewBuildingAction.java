@@ -14,10 +14,10 @@ import java.awt.event.KeyEvent;
 
 public class NewBuildingAction extends AbstractRoomAction {
     public NewBuildingAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/dodajZgradu.png"));
         putValue(NAME, "New Building");
-        putValue(SHORT_DESCRIPTION, "New Building");
+        putValue(SHORT_DESCRIPTION, "Create a new Building");
     }
 
     public void actionPerformed(ActionEvent arg0) {
@@ -25,12 +25,15 @@ public class NewBuildingAction extends AbstractRoomAction {
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
         DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
 
-        if(selectedType.equals(DraftNode.DraftNodeType.PROJECT))
-        {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.BUILDING);
+        try {
+            if (selectedType.equals(DraftNode.DraftNodeType.PROJECT)) {
+                MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.BUILDING);
+            } else {
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.PROJECT_UNSELECTED);
+            }
         }
-        else {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.PROJECT_UNSELECTED);
+        catch (Exception e) {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_UNSELECTED);
         }
 
     }

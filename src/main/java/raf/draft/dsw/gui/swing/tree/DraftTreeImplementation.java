@@ -68,7 +68,6 @@ public class DraftTreeImplementation implements DraftTree {
 
         treeView.expandPath(treeView.getSelectionPath());
         SwingUtilities.updateComponentTreeUI(treeView);
-        System.out.println("TreeView updated");
 
     }
 

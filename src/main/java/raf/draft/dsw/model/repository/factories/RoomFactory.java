@@ -19,10 +19,5 @@ public class RoomFactory implements DraftRoomRepository {
         return null;
     }
 
-    @Override
-    public void addChild(DraftNodeComposite parent, DraftNode child) {
-
-    }
-
 
 }

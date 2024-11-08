@@ -14,10 +14,10 @@ import java.util.Objects;
 
 public class NewRoomAction extends AbstractRoomAction{
     public NewRoomAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/novaSoba.png"));
         putValue(NAME, "New Room");
-        putValue(SHORT_DESCRIPTION, "New Room");
+        putValue(SHORT_DESCRIPTION, "Create a new Room");
     }
 
     public void actionPerformed(ActionEvent arg0) {
@@ -33,7 +33,6 @@ public class NewRoomAction extends AbstractRoomAction{
             }
         }
         catch (Exception e) {
-            e.printStackTrace();
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_UNSELECTED);
         }
 
