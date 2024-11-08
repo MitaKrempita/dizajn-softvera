@@ -19,13 +19,12 @@ public class NewBuildingAction extends AbstractRoomAction {
     }
 
     public void actionPerformed(ActionEvent arg0) {
-
-        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if(selected.getDraftNode().vrsta== DraftNode.Vrsta.Projekat)
-        {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Zgrada);
+        if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
+            DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+            if (selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat) {
+                MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Zgrada);
+            }
+            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena zgrada");
         }
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena zgrada");
-
     }
 }

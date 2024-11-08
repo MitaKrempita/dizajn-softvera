@@ -180,7 +180,6 @@ public class MainFrame extends JFrame implements ISubscriber {
                     String tabIme = unuce.getDraftNode().getIme();
                     if (!daLiVecPostojiTab(tabIme)) {
                         CustomJPanel tab = new CustomJPanel((Building) dete.getDraftNode());
-                        tab.add(new JLabel(tabIme));
                         tabovi.addTab(tabIme, tab);
                         tabovi.setBackgroundAt(j, buildingColor);
 

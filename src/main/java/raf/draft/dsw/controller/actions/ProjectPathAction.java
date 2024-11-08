@@ -20,33 +20,34 @@ public class ProjectPathAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
+            DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+            if (selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat) {
+                Project project = (Project) selected.getDraftNode();
+                String currentPath = project.getPath();
 
-        if (selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat) {
-            Project project = (Project) selected.getDraftNode();
-            String currentPath = project.getPath();
+                JFileChooser fileChooser = new JFileChooser(currentPath);
+                fileChooser.setDialogTitle("Odaberite novu putanju projekta");
+                fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+                int result = fileChooser.showOpenDialog(MainFrame.getInstance());
 
-            JFileChooser fileChooser = new JFileChooser(currentPath);
-            fileChooser.setDialogTitle("Odaberite novu putanju projekta");
-            fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-            int result = fileChooser.showOpenDialog(MainFrame.getInstance());
+                if (result == JFileChooser.APPROVE_OPTION) {
+                    File selectedDirectory = fileChooser.getSelectedFile();
+                    String newPath = selectedDirectory.getAbsolutePath();
 
-            if (result == JFileChooser.APPROVE_OPTION) {
-                File selectedDirectory = fileChooser.getSelectedFile();
-                String newPath = selectedDirectory.getAbsolutePath();
+                    project.setPath(newPath);
 
-                project.setPath(newPath);
+                    MainFrame.getInstance().getProjectLabel().setText("Putanja Projekta: " + newPath);
 
-                MainFrame.getInstance().getProjectLabel().setText("Putanja Projekta: " + newPath);
+                    JOptionPane.showMessageDialog(MainFrame.getInstance(),
+                            "Putanja projekta je uspešno promenjena.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+                }
 
+            } else {
                 JOptionPane.showMessageDialog(MainFrame.getInstance(),
-                        "Putanja projekta je uspešno promenjena.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+                        "Selektujte projekat da biste promenili putanju.", "Greška", JOptionPane.ERROR_MESSAGE);
             }
-        } else {
-            JOptionPane.showMessageDialog(MainFrame.getInstance(),
-                    "Selektujte projekat da biste promenili putanju.", "Greška", JOptionPane.ERROR_MESSAGE);
         }
-
     }
 }

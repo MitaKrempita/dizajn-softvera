@@ -12,7 +12,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class DraftTreeItem extends DefaultMutableTreeNode implements IPublisher {
+public class DraftTreeItem extends DefaultMutableTreeNode{
 
     @Getter
     private DraftNode draftNode;
@@ -32,24 +32,6 @@ public class DraftTreeItem extends DefaultMutableTreeNode implements IPublisher 
 
     public void setName(String name) {
         this.draftNode.setIme(name);
-        notifySubscribers("Naziv promenjen: " +name);
-    }
-
-    @Override
-    public void addSubscriber(ISubscriber subscriber) {
-        subscribers.add(subscriber);
-    }
-
-    @Override
-    public void removeSubscriber(ISubscriber subscriber) {
-    subscribers.remove(subscriber);
-    }
-
-    @Override
-    public void notifySubscribers(String subscriberMessage) {
-        for (ISubscriber subscriber : subscribers) {
-            subscriber.update(subscriberMessage);
-        }
     }
     public List<DraftTreeItem> getChildren() {
         List<DraftTreeItem> children = new ArrayList<>();
@@ -60,11 +42,9 @@ public class DraftTreeItem extends DefaultMutableTreeNode implements IPublisher 
     }
     public void addChild(DraftTreeItem child) {
         this.add(child);
-        notifySubscribers("Dodano dete: " + child.getDraftNode().getIme());
     }
 
     public void removeChild(DraftTreeItem child) {
         this.remove(child);
-        notifySubscribers("Obrisano dete: " + child.getDraftNode().getIme());
     }
 }

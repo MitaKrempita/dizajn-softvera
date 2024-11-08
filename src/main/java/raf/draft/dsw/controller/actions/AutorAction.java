@@ -21,7 +21,7 @@ import java.awt.event.KeyEvent;
         public void actionPerformed(ActionEvent e) {
             String autorIme = JOptionPane.showInputDialog(null, "Unesite ime autora:");
 
-            if (autorIme != null && !autorIme.trim().isEmpty()) {
+            if (autorIme != null && !autorIme.trim().isEmpty() && ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null)) {
                 DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
                     selected.getDraftNode().setImeAutora(autorIme);
@@ -29,7 +29,6 @@ import java.awt.event.KeyEvent;
 
                     dodeliAutoraDece(selected, autorIme);
                 MainFrame.getInstance().update("Ime Autora je promenjeno!");
-                MainFrame.getInstance().getDraftTree().getSelectedNode().notifySubscribers("Ime Autora je promenjeno u "+autorIme);
 
                 }
             }

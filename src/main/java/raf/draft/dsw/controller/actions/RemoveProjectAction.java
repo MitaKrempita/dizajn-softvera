@@ -19,21 +19,50 @@ public class RemoveProjectAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if (selected != null) {
-            MainFrame.getInstance().getDraftTree().removeChild(selected);
-        }
-        if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Soba) {
-            String roomName = selected.getDraftNode().getIme();
+        if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
+            DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+            if (selected != null) {
+                MainFrame.getInstance().getDraftTree().removeChild(selected);
+            }
+            if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Soba) {
+                String roomName = selected.getDraftNode().getIme();
 
-            JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
-            for (int i = 0; i < tabbedPane.getTabCount(); i++) {
-                if (tabbedPane.getTitleAt(i).equals(roomName)) {
-                    tabbedPane.remove(i);
-                    break;
+                JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
+                for (int i = 0; i < tabbedPane.getTabCount(); i++) {
+                    if (tabbedPane.getTitleAt(i).equals(roomName)) {
+                        tabbedPane.remove(i);
+                        break;
+                    }
+                }
+            } else if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Zgrada) {
+                ObrisiTabove(selected);
+            } else if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Projekat) {
+                for (int i = 0; i < selected.getChildCount(); i++) {
+                    ObrisiTabove(selected);
                 }
             }
+            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Obrisan node");
         }
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Obrisan node");
+        }
+        private void ObrisiTabove (DraftTreeItem selected)
+        {
+            for (int i = 0; i < selected.getChildCount(); i++) {
+                DraftTreeItem dete = (DraftTreeItem) selected.getChildAt(i);
+                String imeDeteta = dete.getDraftNode().getIme();
+
+                JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
+                for (int j = 0; j < tabbedPane.getTabCount(); j++) {
+                    if (tabbedPane.getTitleAt(j).equals(imeDeteta)) {
+                        tabbedPane.remove(j);
+                        break;
+                    }
+                }
+
+                ObrisiTabove(dete);
+
+            }
+        }
     }
-}
+
+
+

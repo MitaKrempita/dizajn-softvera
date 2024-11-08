@@ -15,7 +15,6 @@ public class RoomView extends JPanel implements ISubscriber {
 
     @Override
     public void update(String subscriberMessage) {
-        // Osvježavanje soba u tabovima na osnovu promene
         System.out.println("RoomView update: " + subscriberMessage);
     }
 }

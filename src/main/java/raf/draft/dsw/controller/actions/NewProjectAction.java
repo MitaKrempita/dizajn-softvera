@@ -31,13 +31,14 @@ public class NewProjectAction extends AbstractRoomAction {
     }
 
     public void actionPerformed(ActionEvent arg0) {
+        if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
+            DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+            if (selected.getParent() == null) {
+                MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Projekat);
+            }
+            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljen projekat projekat");
 
-        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-        if (selected.getParent() == null) {
-            MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Projekat);
+
         }
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljen projekat projekat");
-
-
     }
 }
