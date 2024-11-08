@@ -8,7 +8,7 @@ import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
 public interface DraftTree {
 
     DraftTreeView generateTree(ProjectExplorer projectExplorer);
-    DraftNode addChild(DraftTreeItem parent, DraftNode.Vrsta vrsta);
+    DraftNode addChild(DraftTreeItem parent, DraftNode.DraftNodeType draftnodetype);
     void removeChild(DraftTreeItem child);
     DraftTreeItem getSelectedNode();
 

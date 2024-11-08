@@ -20,9 +20,8 @@ public class NewRoomAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent arg0) {
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-            if (selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat || selected.getDraftNode().vrsta == DraftNode.Vrsta.Zgrada) {
-                DraftNode room = MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.Vrsta.Soba);
-                room.setImeAutora(selected.getDraftNode().getImeAutora());
+            if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT || selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
+                DraftNode room = MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.ROOM);
 
             }
             ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena soba");

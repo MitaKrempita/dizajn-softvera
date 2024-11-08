@@ -30,7 +30,7 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
     public void nekaPromenaUProjektu() {
         notifySubscribers("Promena u ProjectExplorer-u!");
     }
-    public ProjectExplorer(String ime, Vrsta vrsta) {
-        super(ime, vrsta);
+    public ProjectExplorer(String ime, DraftNodeType draftnodetype) {
+        super(ime, draftnodetype);
     }
 }

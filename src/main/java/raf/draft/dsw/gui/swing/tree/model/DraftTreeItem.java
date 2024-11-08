@@ -22,16 +22,14 @@ public class DraftTreeItem extends DefaultMutableTreeNode{
     public DraftTreeItem(DraftNode draftNode) {
         this.draftNode = draftNode;
     }
-    
-
 
     @Override
     public String toString() {
-        return draftNode.getIme();
+        return draftNode.getName();
     }
 
     public void setName(String name) {
-        this.draftNode.setIme(name);
+        this.draftNode.setName(name);
     }
     public List<DraftTreeItem> getChildren() {
         List<DraftTreeItem> children = new ArrayList<>();

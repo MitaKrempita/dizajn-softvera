@@ -24,8 +24,8 @@ public class RemoveProjectAction extends AbstractRoomAction {
             if (selected != null) {
                 MainFrame.getInstance().getDraftTree().removeChild(selected);
             }
-            if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Soba) {
-                String roomName = selected.getDraftNode().getIme();
+            if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM) {
+                String roomName = selected.getDraftNode().getName();
 
                 JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
                 for (int i = 0; i < tabbedPane.getTabCount(); i++) {
@@ -34,9 +34,9 @@ public class RemoveProjectAction extends AbstractRoomAction {
                         break;
                     }
                 }
-            } else if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Zgrada) {
+            } else if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
                 ObrisiTabove(selected);
-            } else if (selected.getDraftNode().getVrsta() == DraftNode.Vrsta.Projekat) {
+            } else if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT) {
                 for (int i = 0; i < selected.getChildCount(); i++) {
                     ObrisiTabove(selected);
                 }
@@ -48,7 +48,7 @@ public class RemoveProjectAction extends AbstractRoomAction {
         {
             for (int i = 0; i < selected.getChildCount(); i++) {
                 DraftTreeItem dete = (DraftTreeItem) selected.getChildAt(i);
-                String imeDeteta = dete.getDraftNode().getIme();
+                String imeDeteta = dete.getDraftNode().getName();
 
                 JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
                 for (int j = 0; j < tabbedPane.getTabCount(); j++) {

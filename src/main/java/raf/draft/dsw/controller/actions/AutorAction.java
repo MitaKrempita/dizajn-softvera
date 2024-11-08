@@ -5,6 +5,7 @@ import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.Project;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -23,24 +24,13 @@ import java.awt.event.KeyEvent;
 
             if (autorIme != null && !autorIme.trim().isEmpty() && ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null)) {
                 DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-
-                    selected.getDraftNode().setImeAutora(autorIme);
+                Project project = (Project) selected.getDraftNode();
+                    project.setAuthor(autorIme);
                 MainFrame.getInstance().OsvezavanjeLabela(selected);
 
-                    dodeliAutoraDece(selected, autorIme);
                 MainFrame.getInstance().update("Ime Autora je promenjeno!");
 
                 }
             }
 
-        private void dodeliAutoraDece(DraftTreeItem parent, String autorIme) {
-            for (int i = 0; i < parent.getChildCount(); i++) {
-                DraftTreeItem dete = (DraftTreeItem) parent.getChildAt(i);
-
-                dete.getDraftNode().setImeAutora(autorIme);
-
-                dodeliAutoraDece(dete, autorIme);
-
-            }
-        }
     }

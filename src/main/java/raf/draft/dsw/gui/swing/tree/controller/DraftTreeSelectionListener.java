@@ -12,7 +12,7 @@ public class DraftTreeSelectionListener implements TreeSelectionListener {
     public void valueChanged(TreeSelectionEvent e) {
         TreePath path = e.getPath();
         DraftTreeItem treeItemSelected = (DraftTreeItem) path.getLastPathComponent();
-        System.out.println("Selektovan cvor:"+ treeItemSelected.getDraftNode().getIme());
+        System.out.println("Selektovan cvor:"+ treeItemSelected.getDraftNode().getName());
         System.out.println("getPath: "+e.getPath());
     }
 }

@@ -19,7 +19,7 @@ public class RenameAction extends AbstractRoomAction{
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             if (selected != null) {
-                String novoIme = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getIme());
+                String novoIme = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getName());
                 if (novoIme != null && !novoIme.trim().isEmpty()) {
                     selected.setName(novoIme);
                     MainFrame.getInstance().update("Ime je uspešno promenjeno!");

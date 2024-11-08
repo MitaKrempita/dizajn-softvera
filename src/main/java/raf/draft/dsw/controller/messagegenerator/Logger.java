@@ -7,4 +7,9 @@ public interface Logger extends ISubscriber {
 
     @Override
     void update(String subscriberMessage);
+
+    enum LoggerType{
+        CONSOLE,
+        FILE
+    }
 }

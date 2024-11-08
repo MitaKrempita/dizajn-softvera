@@ -9,11 +9,11 @@ import raf.draft.dsw.gui.swing.tree.*;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
+import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
-import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -29,10 +29,8 @@ public class MainFrame extends JFrame implements ISubscriber {
     private static MainFrame instanceMainFrame = null;
     private DraftTree draftTree;
     private JTabbedPane tabbedPane;
-    private JLabel projectLabel;
+    private JLabel projectLabel,  autorLabel, objekatLabel;
     private JTabbedPane tabovi = new JTabbedPane();
-    private JLabel autorLabel;
-    private JLabel objekatLabel;
     private ProjectView projectView;
     private RoomView roomView;
 
@@ -109,7 +107,7 @@ public class MainFrame extends JFrame implements ISubscriber {
                     long clickTime = new Date().getTime();
                     if (e.getClickCount() == 2) {
                         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-                        OdaberiTabPoImenu(selected.getDraftNode().getIme());
+                        OdaberiTabPoImenu(selected.getDraftNode().getName());
 
                                 DodelaTabova(selected);
                                 ObojiTabove();
@@ -137,47 +135,51 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     }
     public void OsvezavanjeLabela(DraftTreeItem selected)
-    { if(selected.getDraftNode().vrsta == DraftNode.Vrsta.Zgrada)
+    { if(selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING)
     {
-        projectLabel.setText("Projekat :" + selected.getDraftNode().getParent().getIme());
-        objekatLabel.setText("Objekat : "+ selected.getDraftNode().getIme());
+        projectLabel.setText("Projekat :" + selected.getDraftNode().getParent().getName());
+        objekatLabel.setText("Objekat : "+ selected.getDraftNode().getName());
     }
-    else if(selected.getDraftNode().vrsta == DraftNode.Vrsta.Soba)
+    else if(selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM)
     {
 
-        if(selected.getDraftNode().getParent().vrsta == DraftNode.Vrsta.Zgrada)
+        if(selected.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING)
         {
-            objekatLabel.setText("Objekat : "+selected.getDraftNode().getParent().getIme());
-            projectLabel.setText("Projekat :"+selected.getDraftNode().getParent().getParent().getIme());
+            objekatLabel.setText("Objekat : "+selected.getDraftNode().getParent().getName());
+            projectLabel.setText("Projekat :"+selected.getDraftNode().getParent().getParent().getName());
         }
         else {
-            projectLabel.setText("Projekat :"+selected.getDraftNode().getParent().getIme());
+            projectLabel.setText("Projekat :"+selected.getDraftNode().getParent().getName());
             objekatLabel.setText("Objekat : /");
         }
     }
-    else if(selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat)
+    else if(selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT)
     {
-        projectLabel.setText("Projekat :"+selected.getDraftNode().getIme());
+        projectLabel.setText("Projekat :"+selected.getDraftNode().getName());
         objekatLabel.setText("Objekat : /");
-    }
-        if (selected.getDraftNode().vrsta == DraftNode.Vrsta.ProjectExplorer)
-            autorLabel.setText("Autor: ");
-        else
-            autorLabel.setText("Autor: "+selected.getDraftNode().getImeAutora());
+        Project project = (Project) selected.getDraftNode();
+        if(project.getAuthor() != null)
+        autorLabel.setText("Autor: " + project.getAuthor());
 
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getIme());
+    }
+        if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT_EXPLORER)
+            autorLabel.setText("Autor: ");
+
+
+
+        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getName());
     }
     private void DodelaTabova(DraftTreeItem selected) {
         for(int i =0; i< selected.getChildCount();i++)
         {
             DraftTreeItem dete = (DraftTreeItem) selected.getChildAt(i);
-            if(dete.getDraftNode().vrsta == DraftNode.Vrsta.Zgrada)
+            if(dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING)
             {
             Color buildingColor = ((Building) dete.getDraftNode()).getColor();
 
                 for (int j = 0; j < dete.getChildCount(); j++) {
                     DraftTreeItem unuce = (DraftTreeItem) dete.getChildAt(j);
-                    String tabIme = unuce.getDraftNode().getIme();
+                    String tabIme = unuce.getDraftNode().getName();
                     if (!daLiVecPostojiTab(tabIme)) {
                         CustomJPanel tab = new CustomJPanel((Building) dete.getDraftNode());
                         tabovi.addTab(tabIme, tab);
@@ -186,12 +188,12 @@ public class MainFrame extends JFrame implements ISubscriber {
                     }
                 }
             }
-            else if(dete.getDraftNode().vrsta == DraftNode.Vrsta.Soba) //sobe
+            else if(dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM) //sobe
             {
-                if(!daLiVecPostojiTab(dete.getDraftNode().getIme())) {
-                    String tabIme = dete.getDraftNode().getIme();
+                if(!daLiVecPostojiTab(dete.getDraftNode().getName())) {
+                    String tabIme = dete.getDraftNode().getName();
                     CustomJPanel tab = new CustomJPanel(null);
-                    if(dete.getDraftNode().getParent().vrsta == DraftNode.Vrsta.Zgrada) {
+                    if(dete.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
                         dete.getDraftNode().getParent();
                         tab = new CustomJPanel((Building) dete.getDraftNode().getParent());
                     }
@@ -264,6 +266,15 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     @Override
     public void update(String subscriberMessage) {
-        JOptionPane.showMessageDialog(this, subscriberMessage);
+        if(subscriberMessage.contains("INFO")) {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Info", JOptionPane.INFORMATION_MESSAGE);
+        }
+        else if(subscriberMessage.contains("WARNING")) {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Warning", JOptionPane.WARNING_MESSAGE);
+        }
+        else {
+            JOptionPane.showMessageDialog(this, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
+        }
+
     }
 }

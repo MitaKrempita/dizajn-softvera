@@ -13,15 +13,16 @@ import java.util.List;
 @Getter
 @Setter
 public class Project extends DraftNodeComposite implements IPublisher {
-    private String autor;
-    private String putanjaDoFoldera; // Getter i setter za putanju
-    @Setter
-    @Getter
-    private String path;  // Putanja projekta
+    private String author ;
+    private String filePath;
 
-
-    public Project(String ime, DraftNode parent,Vrsta vrsta,String imeAutora) {
-        super(ime, parent, vrsta,imeAutora);
+    public Project(String name, DraftNode parent) {
+        super(name, parent, DraftNodeType.PROJECT);
+    }
+    public Project(String name, DraftNode parent, String author, String filePath) {
+        super(name,parent, DraftNodeType.PROJECT);
+        this.author = author;
+        this.filePath = filePath;
     }
 
     @Override

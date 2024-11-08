@@ -8,20 +8,14 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 public class Building extends DraftNodeComposite implements IPublisher {
     @Getter @Setter
     private Color color;
 
-    public Building(String ime,Vrsta vrsta) {
-        super(ime,vrsta);
-        this.color = generateRandomColor();
-    }
-    public Building(String ime, DraftNode parent,Vrsta vrsta,String imeAutora) {
-        super(ime,parent,vrsta,imeAutora);
+    public Building(String ime, DraftNode parent) {
+        super(ime,parent,DraftNodeType.BUILDING);
         this.color = generateRandomColor();
     }
 

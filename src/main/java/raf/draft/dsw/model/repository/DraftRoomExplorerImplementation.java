@@ -8,13 +8,18 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
     private ProjectExplorer projectExplorer;
 
     public DraftRoomExplorerImplementation() {
-        this.projectExplorer = new ProjectExplorer("Project Explorer", DraftNode.Vrsta.ProjectExplorer);
+        this.projectExplorer = new ProjectExplorer("Project Explorer", DraftNode.DraftNodeType.PROJECT_EXPLORER);
     }
 
 
     @Override
     public ProjectExplorer getProjectExplorer() {
         return projectExplorer;
+    }
+
+    @Override
+    public DraftNode nodeFactory(String name, DraftNode parent) {
+        return null;
     }
 
     @Override

@@ -23,9 +23,9 @@ public class ProjectPathAction extends AbstractRoomAction {
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-            if (selected.getDraftNode().vrsta == DraftNode.Vrsta.Projekat) {
+            if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT) {
                 Project project = (Project) selected.getDraftNode();
-                String currentPath = project.getPath();
+                String currentPath = project.getFilePath();
 
                 JFileChooser fileChooser = new JFileChooser(currentPath);
                 fileChooser.setDialogTitle("Odaberite novu putanju projekta");
@@ -36,7 +36,7 @@ public class ProjectPathAction extends AbstractRoomAction {
                     File selectedDirectory = fileChooser.getSelectedFile();
                     String newPath = selectedDirectory.getAbsolutePath();
 
-                    project.setPath(newPath);
+                    project.setFilePath(newPath);
 
                     MainFrame.getInstance().getProjectLabel().setText("Putanja Projekta: " + newPath);
 
