@@ -1,7 +1,13 @@
 package raf.draft.dsw.controller.actions;
 
+import com.sun.tools.javac.Main;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.CustomJPanel;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.structures.Building;
+import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -19,13 +25,29 @@ public class RenameAction extends AbstractRoomAction{
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             if (selected != null) {
+                String staroIme = selected.getDraftNode().getName();
                 String novoIme = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getName());
                 if (novoIme != null && !novoIme.trim().isEmpty()) {
                     selected.setName(novoIme);
-                    MainFrame.getInstance().update("Ime je uspešno promenjeno!");
+                    RenamingTab(staroIme,novoIme,selected);
+                    ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Rename: " + novoIme);
 
                 }
             }
         }
+    }
+    public void RenamingTab(String staroIme, String novoIme,DraftTreeItem selected)
+    {
+        for (int i = 0; i < MainFrame.tabovi.getTabCount(); i++) {
+
+            if (MainFrame.tabovi.getTitleAt(i).equals(staroIme)) {
+
+                MainFrame.tabovi.setTitleAt(i, novoIme);
+
+                MainFrame.tabovi.setComponentAt(i, new CustomJPanel((Building) selected.getDraftNode().getParent()));
+                break;
+            }
+        }
+
     }
 }
