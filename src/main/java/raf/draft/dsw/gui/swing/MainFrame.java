@@ -41,6 +41,8 @@ public class MainFrame extends JFrame implements ISubscriber {
         this.projectLabel = new JLabel("Putanja Projekta:");
         this.autorLabel = new JLabel("Autor:");
         this.objekatLabel = new JLabel("Objekat:");
+        this.projectView = new ProjectView(projectLabel,objekatLabel,autorLabel);
+        this.roomView = new RoomView(tabovi);
     }
 
     public static MainFrame getInstance() {
@@ -106,8 +108,6 @@ public class MainFrame extends JFrame implements ISubscriber {
 
         ProjectExplorer projectExplorerModel = ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer();
         projectExplorerModel.addSubscriber(projectView);
-        projectExplorerModel.addSubscriber(roomView);
-
 
         projectExplorer.addMouseListener(new MouseAdapter() {
             private long lastClickTime = 0;
@@ -147,36 +147,9 @@ public class MainFrame extends JFrame implements ISubscriber {
     }
 
     public void OsvezavanjeLabela(DraftTreeItem selected) {
-        DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
-
-        if (selectedType == DraftNode.DraftNodeType.BUILDING) {
-            projectLabel.setText("Projekat :" + selected.getDraftNode().getParent().getName());
-            objekatLabel.setText("Objekat : " + selected.getDraftNode().getName());
+        if(selected !=null) {
+            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getName());
         }
-        else if (selectedType == DraftNode.DraftNodeType.ROOM) {
-
-            if (selectedType == DraftNode.DraftNodeType.BUILDING) {
-                objekatLabel.setText("Objekat : " + selected.getDraftNode().getParent().getName());
-                projectLabel.setText("Projekat :" + selected.getDraftNode().getParent().getParent().getName());
-            } else {
-                projectLabel.setText("Projekat :" + selected.getDraftNode().getParent().getName());
-                objekatLabel.setText("Objekat : /");
-            }
-        }
-        else if (selectedType == DraftNode.DraftNodeType.PROJECT) {
-            projectLabel.setText("Projekat :" + selected.getDraftNode().getName());
-            objekatLabel.setText("Objekat : /");
-            Project project = (Project) selected.getDraftNode();
-
-            if (project.getAuthor() != null)
-                autorLabel.setText("Autor: " + project.getAuthor());
-
-        }
-        if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT_EXPLORER)
-            autorLabel.setText("Autor: ");
-
-
-        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getName());
     }
 
     private void OdaberiTabPoImenu(String ime) {

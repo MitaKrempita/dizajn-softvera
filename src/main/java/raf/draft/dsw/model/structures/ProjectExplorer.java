@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
-    private List<ISubscriber> subscribers = new ArrayList<>();
+    private static List<ISubscriber> subscribers = new ArrayList<ISubscriber>();
 
     public ProjectExplorer(String ime, DraftNodeType draftnodetype) {
         super(ime, draftnodetype);
@@ -17,6 +17,7 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
     @Override
     public void addSubscriber(ISubscriber subscriber) {
         subscribers.add(subscriber);
+        System.out.println(subscribers);
     }
 
     @Override
@@ -26,9 +27,10 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
 
     @Override
     public void notifySubscribers(String subscriberMessage) {
-        for (ISubscriber subscriber : subscribers) {
-            subscriber.updateSubscribers(subscriberMessage);
+        for (int i=0; i<subscribers.size(); i++) {
+            subscribers.get(i).updateSubscribers(subscriberMessage);
         }
+        System.out.println(subscribers.size());
     }
 
 }
