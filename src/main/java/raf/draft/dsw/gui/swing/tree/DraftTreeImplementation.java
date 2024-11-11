@@ -58,7 +58,6 @@
             DraftTreeItem parent = (DraftTreeItem) child.getParent();
             parent.remove(child);
 
-
             if (parent.getDraftNode() instanceof DraftNodeComposite) {
                 ((DraftNodeComposite) parent.getDraftNode()).removeChild(child.getDraftNode());
             }
@@ -75,12 +74,9 @@
             return (DraftTreeItem) treeView.getLastSelectedPathComponent();
         }
 
-
         private DraftNode createChild(DraftNode parent, DraftNode.DraftNodeType type) {
             if (type.equals(DraftNode.DraftNodeType.PROJECT))
             {
-                //return new Project("Project" + new Random().nextInt(100), parent, DraftNode.DraftNodeType.PROJECT);
-
                 DraftRoomRepository projectFactory = new ProjectFactory();
                 return projectFactory.nodeFactory("Project",parent);
             }
@@ -88,7 +84,6 @@
             {
                 DraftRoomRepository buildingFactory = new BuildingFactory();
                 return buildingFactory.nodeFactory("Building", parent);
-
             }
             else if(type.equals(DraftNode.DraftNodeType.ROOM))
             {

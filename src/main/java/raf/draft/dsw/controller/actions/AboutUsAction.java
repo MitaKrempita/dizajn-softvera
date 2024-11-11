@@ -23,6 +23,9 @@ public class AboutUsAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         String text = "Neki tekst";
+        Image image = new ImageIcon("/images/importantimage").getImage();
+
+
         JOptionPane.showMessageDialog(null, text, "About Us", JOptionPane.PLAIN_MESSAGE, loadIcon("/images/nedostajucaSlika.png"));
 
 
