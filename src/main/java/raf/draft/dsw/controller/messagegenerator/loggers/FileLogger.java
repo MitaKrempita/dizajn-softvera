@@ -5,7 +5,7 @@ import java.io.*;
 public class FileLogger implements Logger {
 
     @Override
-    public void update(String subscriberMessage) {
+    public void updateSubscribers(String subscriberMessage) {
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("log.txt",true))) {
             writer.write(subscriberMessage +'\n');

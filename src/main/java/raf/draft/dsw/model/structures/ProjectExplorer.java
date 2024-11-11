@@ -10,6 +10,9 @@ import java.util.List;
 public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
     private List<ISubscriber> subscribers = new ArrayList<>();
 
+    public ProjectExplorer(String ime, DraftNodeType draftnodetype) {
+        super(ime, draftnodetype);
+    }
 
     @Override
     public void addSubscriber(ISubscriber subscriber) {
@@ -24,13 +27,8 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
     @Override
     public void notifySubscribers(String subscriberMessage) {
         for (ISubscriber subscriber : subscribers) {
-            subscriber.update(subscriberMessage);
+            subscriber.updateSubscribers(subscriberMessage);
         }
     }
-    public void nekaPromenaUProjektu() {
-        notifySubscribers("Promena u ProjectExplorer-u!");
-    }
-    public ProjectExplorer(String ime, DraftNodeType draftnodetype) {
-        super(ime, draftnodetype);
-    }
+
 }

@@ -11,6 +11,4 @@ public interface DraftRoomRepository {
     public ProjectExplorer getProjectExplorer();
     DraftNode nodeFactory(String name, DraftNode parent);
 
-
-    void addChild(DraftNodeComposite parent, DraftNode child);
 }

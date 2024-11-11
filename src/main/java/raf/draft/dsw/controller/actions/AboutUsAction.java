@@ -23,8 +23,7 @@ public class AboutUsAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         String text = "Neki tekst";
-        JOptionPane.showMessageDialog(null, text, "About Us",
-                JOptionPane.INFORMATION_MESSAGE, loadIcon("/images/nedostajucaSlika.png"));
+        JOptionPane.showMessageDialog(null, text, "About Us", JOptionPane.PLAIN_MESSAGE, loadIcon("/images/nedostajucaSlika.png"));
 
 
     }

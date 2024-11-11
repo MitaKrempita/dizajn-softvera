@@ -3,6 +3,7 @@ package raf.draft.dsw.controller.actions;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Project;
 
@@ -24,7 +25,13 @@ public class NewBuildingAction extends AbstractRoomAction {
             if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT) {
                 MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.BUILDING);
             }
-
+            else{
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.BUILDING_CREATION_MUST_HAVE_SELECTED_PROJECT);
+            }
+        }
+        else
+        {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.BUILDING_CREATION_MUST_HAVE_SELECTED_PROJECT);
         }
     }
 }

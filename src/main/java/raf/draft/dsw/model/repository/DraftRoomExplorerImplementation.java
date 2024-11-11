@@ -22,8 +22,4 @@ public class DraftRoomExplorerImplementation implements DraftRoomRepository {
         return null;
     }
 
-    @Override
-    public void addChild(DraftNodeComposite parent, DraftNode child) {
-        parent.addChild(child);
-    }
 }

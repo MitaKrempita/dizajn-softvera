@@ -3,6 +3,7 @@ package raf.draft.dsw.controller.actions;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Project;
@@ -44,6 +45,9 @@ public class ProjectPathAction extends AbstractRoomAction {
 
                     ApplicationFramework.getInstance().getMessageGenerator().generateMessage("Putanja projekta je uspešno promenjena.");
                 }
+            }
+            else{
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_CANNOT_BE_MOVED, selected.getDraftNode().getName());
             }
         }
         else {

@@ -5,7 +5,7 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 public interface Logger extends ISubscriber {
 
     @Override
-    void update(String subscriberMessage);
+    void updateSubscribers(String subscriberMessage);
 
     enum LoggerType{
         CONSOLE,

@@ -5,8 +5,10 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 public class Room extends DraftNode implements IPublisher {
-    public Room(String ime,DraftNode parent) {
-        super(ime,parent,DraftNodeType.ROOM);
+
+
+    public Room(String name,DraftNode parent) {
+        super(name,parent,DraftNodeType.ROOM);
     }
 
     @Override

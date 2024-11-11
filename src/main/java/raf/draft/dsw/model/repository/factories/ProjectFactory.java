@@ -8,17 +8,12 @@ import raf.draft.dsw.model.structures.ProjectExplorer;
 
 public class ProjectFactory implements DraftRoomRepository {
 
+    private static int counter = 1;
 
     @Override
     public DraftNode nodeFactory(String name, DraftNode parent) {
-        return new Project(name, parent);
+        return new Project(name + (counter++), parent);
     }
-
-    @Override
-    public void addChild(DraftNodeComposite parent, DraftNode child) {
-
-    }
-
 
     @Override
     public ProjectExplorer getProjectExplorer() {

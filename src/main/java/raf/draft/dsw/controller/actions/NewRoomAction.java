@@ -3,6 +3,7 @@ package raf.draft.dsw.controller.actions;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 import javax.swing.*;
@@ -20,11 +21,17 @@ public class NewRoomAction extends AbstractRoomAction{
     public void actionPerformed(ActionEvent arg0) {
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-            if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT || selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
+            DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
+            if (selectedType == DraftNode.DraftNodeType.PROJECT || selectedType == DraftNode.DraftNodeType.BUILDING) {
                 DraftNode room = MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.ROOM);
-
             }
-            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena soba");
+            else{
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+            }
+        }
+        else
+        {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
         }
     }
 }

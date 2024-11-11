@@ -45,7 +45,7 @@
             ((DefaultTreeModel) treeView.getModel()).reload(parent);
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
-            System.out.println("TreeView updated");
+            //System.out.println("TreeView updated");
             return child;
         }
 
@@ -66,7 +66,7 @@
 
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
-            System.out.println("TreeView updated");
+            //System.out.println("TreeView updated");
 
         }
 
@@ -76,7 +76,6 @@
         }
 
 
-        // TODO add project name counter/map(in model/structures) and change creates into factory pattern
         private DraftNode createChild(DraftNode parent, DraftNode.DraftNodeType type) {
             if (type.equals(DraftNode.DraftNodeType.PROJECT))
             {
@@ -88,13 +87,13 @@
             else if(type.equals(DraftNode.DraftNodeType.BUILDING))
             {
                 DraftRoomRepository buildingFactory = new BuildingFactory();
-                return buildingFactory.nodeFactory("Building" + new Random().nextInt(100), parent);
+                return buildingFactory.nodeFactory("Building", parent);
 
             }
             else if(type.equals(DraftNode.DraftNodeType.ROOM))
             {
                 DraftRoomRepository roomFactory = new RoomFactory();
-                return roomFactory.nodeFactory("Room" + new Random().nextInt(100), parent);
+                return roomFactory.nodeFactory("Room", parent);
             }
             return null;
         }

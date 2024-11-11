@@ -17,7 +17,7 @@ public class ProjectView extends JPanel implements ISubscriber {
     }
 
     @Override
-    public void update(String subscriberMessage) {
+    public void updateSubscribers(String subscriberMessage) {
         System.out.println("ProjectView update: " + subscriberMessage);
     }
 }

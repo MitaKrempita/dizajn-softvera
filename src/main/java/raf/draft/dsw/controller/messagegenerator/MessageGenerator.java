@@ -65,19 +65,19 @@ public class MessageGenerator implements IPublisher {
         String messageText = warningCodeChecker.checkWarningCode(warningCode);
 
         Message message = new Message(messageText, Message.MessageType.WARNING);
-        mainFrame.update(message.toString());
+        mainFrame.updateSubscribers(message.toString());
     }
     public void generateMessage(WarningCode warningCode,String extraDetails) {
         String messageText = warningCodeChecker.checkWarningCode(warningCode);
 
         Message message = new Message(messageText + " " + extraDetails, Message.MessageType.WARNING);
-        mainFrame.update(message.toString());
+        mainFrame.updateSubscribers(message.toString());
     }
 
 
     public void generateMessage(String messageText) {
         Message message = new Message(messageText, Message.MessageType.INFO);
-        mainFrame.update(message.toString());
+        mainFrame.updateSubscribers(message.toString());
     }
 
     @Override
@@ -93,7 +93,7 @@ public class MessageGenerator implements IPublisher {
     @Override
     public void notifySubscribers(String subscriberMessage) {
         for (ISubscriber subscriber : subscribers) {
-            subscriber.update(subscriberMessage);
+            subscriber.updateSubscribers(subscriberMessage);
         }
     }
 
