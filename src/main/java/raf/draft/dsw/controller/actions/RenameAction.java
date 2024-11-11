@@ -38,13 +38,13 @@ public class RenameAction extends AbstractRoomAction{
     }
     public void RenamingTab(String staroIme, String novoIme,DraftTreeItem selected)
     {
-        for (int i = 0; i < MainFrame.tabovi.getTabCount(); i++) {
+        for (int i = 0; i < MainFrame.getInstance().getTabovi().getTabCount(); i++) {
 
-            if (MainFrame.tabovi.getTitleAt(i).equals(staroIme)) {
+            if (MainFrame.getInstance().getTabovi().getTitleAt(i).equals(staroIme)) {
 
-                MainFrame.tabovi.setTitleAt(i, novoIme);
+                MainFrame.getInstance().getTabovi().setTitleAt(i, novoIme);
 
-                MainFrame.tabovi.setComponentAt(i, new CustomJPanel((Building) selected.getDraftNode().getParent()));
+                MainFrame.getInstance().getTabovi().setComponentAt(i, new CustomJPanel((Building) selected.getDraftNode().getParent()));
                 break;
             }
         }

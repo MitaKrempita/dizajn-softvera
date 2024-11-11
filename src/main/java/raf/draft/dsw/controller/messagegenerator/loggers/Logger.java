@@ -1,7 +1,6 @@
-package raf.draft.dsw.controller.messagegenerator;
+package raf.draft.dsw.controller.messagegenerator.loggers;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
-import raf.draft.dsw.model.messages.Message;
 
 public interface Logger extends ISubscriber {
 

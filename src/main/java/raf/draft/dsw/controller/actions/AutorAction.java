@@ -25,7 +25,7 @@ import java.awt.event.KeyEvent;
             if (autorIme != null && !autorIme.trim().isEmpty() && ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null)) {
                 DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
                 Project project = (Project) selected.getDraftNode();
-                    project.setAuthor(autorIme);
+                project.setAuthor(autorIme);
                 MainFrame.getInstance().OsvezavanjeLabela(selected);
 
                 MainFrame.getInstance().update("Ime Autora je promenjeno!");

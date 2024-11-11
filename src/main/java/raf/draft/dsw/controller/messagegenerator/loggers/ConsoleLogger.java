@@ -1,6 +1,6 @@
-package raf.draft.dsw.controller.messagegenerator;
+package raf.draft.dsw.controller.messagegenerator.loggers;
 
-public class ConsoleLogger implements  Logger{
+public class ConsoleLogger implements Logger {
 
     @Override
     public void update(String subscriberMessage) {

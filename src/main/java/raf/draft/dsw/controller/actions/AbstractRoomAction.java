@@ -1,5 +1,8 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.model.messages.ErrorCode;
+
 import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
@@ -17,7 +20,7 @@ public abstract class AbstractRoomAction extends AbstractAction {
         }
         else
         {
-            System.err.println("File " + path + " not found");
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.MISSING_IMAGE, "Path: "+ path);
         }
         return icon;
     }

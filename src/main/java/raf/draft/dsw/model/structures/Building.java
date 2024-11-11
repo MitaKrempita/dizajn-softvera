@@ -10,8 +10,10 @@ import raf.draft.dsw.model.nodes.DraftNodeComposite;
 import java.awt.*;
 import java.util.Random;
 
+@Getter
+@Setter
 public class Building extends DraftNodeComposite implements IPublisher {
-    @Getter @Setter
+
     private Color color;
 
     public Building(String ime, DraftNode parent) {

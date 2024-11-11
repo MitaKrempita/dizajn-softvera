@@ -1,8 +1,8 @@
-package raf.draft.dsw.controller.messagegenerator;
+package raf.draft.dsw.controller.messagegenerator.loggers;
 
 import java.io.*;
 
-public class FileLogger implements Logger{
+public class FileLogger implements Logger {
 
     @Override
     public void update(String subscriberMessage) {

@@ -27,7 +27,7 @@ public class RemoveProjectAction extends AbstractRoomAction {
             if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM) {
                 String roomName = selected.getDraftNode().getName();
 
-                JTabbedPane tabbedPane = MainFrame.tabovi;
+                JTabbedPane tabbedPane = MainFrame.getInstance().getTabbedPane();
                 for (int i = 0; i < tabbedPane.getTabCount(); i++) {
                     if (tabbedPane.getTitleAt(i).equals(roomName)) {
                         tabbedPane.remove(i);
@@ -50,7 +50,7 @@ public class RemoveProjectAction extends AbstractRoomAction {
                 DraftTreeItem dete = (DraftTreeItem) selected.getChildAt(i);
                 String imeDeteta = dete.getDraftNode().getName();
 
-                JTabbedPane tabbedPane = MainFrame.tabovi;
+                JTabbedPane tabbedPane = MainFrame.getInstance().getTabbedPane();
                 for (int j = 0; j < tabbedPane.getTabCount(); j++) {
                     if (tabbedPane.getTitleAt(j).equals(imeDeteta)) {
                         tabbedPane.remove(j);

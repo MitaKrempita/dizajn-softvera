@@ -24,7 +24,7 @@ public class NewBuildingAction extends AbstractRoomAction {
             if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT) {
                 MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.BUILDING);
             }
-            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Napravljena zgrada");
+
         }
     }
 }

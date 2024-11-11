@@ -22,15 +22,9 @@ public class AboutUsAction extends AbstractRoomAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        JDialog aboutUsDialog = new JDialog();
-        aboutUsDialog.setTitle("About Us");
-        aboutUsDialog.setLayout(new BorderLayout());
-        aboutUsDialog.setSize(320,220);
-        aboutUsDialog.setLocation((Toolkit.getDefaultToolkit().getScreenSize().width)/2 - (320/2), (Toolkit.getDefaultToolkit().getScreenSize().height)/2 - (220/2));
-        JPanel aboutUsPanel = new JPanel();
-
-        aboutUsDialog.add(aboutUsPanel, BorderLayout.CENTER);
-        aboutUsDialog.setVisible(true);
+        String text = "Neki tekst";
+        JOptionPane.showMessageDialog(null, text, "About Us",
+                JOptionPane.INFORMATION_MESSAGE, loadIcon("/images/nedostajucaSlika.png"));
 
 
     }

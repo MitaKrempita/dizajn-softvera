@@ -1,7 +1,7 @@
-package raf.draft.dsw.controller.messagegenerator;
+package raf.draft.dsw.controller.messagegenerator.loggers;
 
 public class LoggerFactory {
-    public  Logger createLogger(String type) {
+    public Logger createLogger(String type) {
         if(type.equalsIgnoreCase("console")){
             return new ConsoleLogger();
         }

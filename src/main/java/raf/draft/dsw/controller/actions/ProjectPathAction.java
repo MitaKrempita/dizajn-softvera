@@ -1,7 +1,9 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Project;
 
@@ -40,14 +42,12 @@ public class ProjectPathAction extends AbstractRoomAction {
 
                     MainFrame.getInstance().getProjectLabel().setText("Putanja Projekta: " + newPath);
 
-                    JOptionPane.showMessageDialog(MainFrame.getInstance(),
-                            "Putanja projekta je uspešno promenjena.", "Uspešno", JOptionPane.INFORMATION_MESSAGE);
+                    ApplicationFramework.getInstance().getMessageGenerator().generateMessage("Putanja projekta je uspešno promenjena.");
                 }
-
-            } else {
-                JOptionPane.showMessageDialog(MainFrame.getInstance(),
-                        "Selektujte projekat da biste promenili putanju.", "Greška", JOptionPane.ERROR_MESSAGE);
             }
+        }
+        else {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.NODE_MUST_BE_SELECTED);
         }
     }
 }

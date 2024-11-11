@@ -1,13 +1,12 @@
 package raf.draft.dsw.controller.messagegenerator;
 
 import raf.draft.dsw.model.messages.ErrorCode;
-import raf.draft.dsw.model.messages.Message;
 
-public class ErrorMessageChecker {
+public class ErrorCodeChecker {
 
     private String messageText;
 
-    public ErrorMessageChecker() {
+    public ErrorCodeChecker() {
         this.messageText = "";
     }
 
@@ -60,8 +59,11 @@ public class ErrorMessageChecker {
             case BUILDING_UNSELECTED:
                 messageText = "Zgrada mora biti selektovana.";
                 break;
-            case NODE_UNSELECTED:
-                messageText = "Nijedan čvor nije selektovan.";
+//            case NODE_UNSELECTED:
+//                messageText = "Nijedan čvor nije selektovan.";
+//                break;
+            case MISSING_IMAGE:
+                messageText = "Slika nije nadjena.";
                 break;
             default:
                 messageText = "Nepoznata greška.";

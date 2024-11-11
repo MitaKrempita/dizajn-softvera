@@ -81,7 +81,8 @@ public class MainFrame extends JFrame implements ISubscriber {
 
         // TODO Add JTabbedPane for projects and their children
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
-        projectExplorer.setToggleClickCount(99999999); // dupli klik da ga otvori on uzme pa ga zatvori
+        projectExplorer.setToggleClickCount(99999999); // TODO FIX: dupli klik da ga otvori on uzme pa ga zatvori
+
         JScrollPane scroll = new JScrollPane(projectExplorer);
         scroll.setMinimumSize(new Dimension(200, 150));
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, scroll, desni);
@@ -159,7 +160,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         objekatLabel.setText("Objekat : /");
         Project project = (Project) selected.getDraftNode();
         if(project.getAuthor() != null)
-        autorLabel.setText("Autor: " + project.getAuthor());
+            autorLabel.setText("Autor: " + project.getAuthor());
 
     }
         if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.PROJECT_EXPLORER)
@@ -266,14 +267,14 @@ public class MainFrame extends JFrame implements ISubscriber {
 
     @Override
     public void update(String subscriberMessage) {
-        if(subscriberMessage.contains("INFO")) {
-            JOptionPane.showMessageDialog(this, subscriberMessage, "Info", JOptionPane.INFORMATION_MESSAGE);
+        if(subscriberMessage.contains("ERROR")) {
+            JOptionPane.showMessageDialog(null, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
         }
         else if(subscriberMessage.contains("WARNING")) {
-            JOptionPane.showMessageDialog(this, subscriberMessage, "Warning", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(null, subscriberMessage, "Warning", JOptionPane.WARNING_MESSAGE);
         }
         else {
-            JOptionPane.showMessageDialog(this, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, subscriberMessage, "Info", JOptionPane.INFORMATION_MESSAGE);
         }
 
     }

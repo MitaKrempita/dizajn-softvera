@@ -13,7 +13,7 @@ import java.util.List;
 @Getter
 @Setter
 public class Project extends DraftNodeComposite implements IPublisher {
-    private String author ;
+    private String author;
     private String filePath;
 
     public Project(String name, DraftNode parent) {
