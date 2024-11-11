@@ -45,7 +45,6 @@
             ((DefaultTreeModel) treeView.getModel()).reload(parent);
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
-            //System.out.println("TreeView updated");
             return child;
         }
 
@@ -65,7 +64,6 @@
 
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
-            //System.out.println("TreeView updated");
 
         }
 

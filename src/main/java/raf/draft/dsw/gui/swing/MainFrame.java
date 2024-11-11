@@ -53,17 +53,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         return instanceMainFrame;
     }
 
-    private static void expandAllNodes(JTree tree, TreePath parent) {
-        DefaultMutableTreeNode node = (DefaultMutableTreeNode) parent.getLastPathComponent();
-        tree.expandPath(parent);
 
-
-        for (int i = 0; i < node.getChildCount(); i++) {
-            DefaultMutableTreeNode childNode = (DefaultMutableTreeNode) node.getChildAt(i);
-            TreePath childPath = parent.pathByAddingChild(childNode);
-            expandAllNodes(tree, childPath);
-        }
-    }
 
     private void initialize() {
         JPanel mainPanel = new JPanel();
@@ -94,7 +84,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
 
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
-        projectExplorer.setToggleClickCount((int) Double.POSITIVE_INFINITY); // TODO FIX: dupli klik da ga otvori on uzme pa ga zatvori
+        projectExplorer.setToggleClickCount(9999); //FIX: dupli klik da ga otvori on uzme pa ga zatvori
 
         JScrollPane scroll = new JScrollPane(projectExplorer);
         scroll.setMinimumSize(new Dimension(200, 150));
@@ -108,6 +98,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
         ProjectExplorer projectExplorerModel = ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer();
         projectExplorerModel.addSubscriber(projectView);
+        projectExplorerModel.addSubscriber(roomView);
 
         projectExplorer.addMouseListener(new MouseAdapter() {
             private long lastClickTime = 0;
@@ -119,98 +110,43 @@ public class MainFrame extends JFrame implements ISubscriber {
                 if (path != null) {
                     long clickTime = new Date().getTime();
                     if (e.getClickCount() == 2) {
-                        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-                        OdaberiTabPoImenu(selected.getDraftNode().getName());
 
-                        DodelaTabova(selected);
-                        ObojiTabove();
+                        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
+                        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Dodavanje tabova " + selected.getDraftNode().getName());
 
                         if (projectExplorer.isExpanded(path)) {
                             collapseChildren(projectExplorer, path);
                         } else {
                             expandAllNodes(projectExplorer, path);
                         }
-
                     }
                     if (e.getClickCount() == 1) {
                         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
                         OsvezavanjeLabela(selected);
-                        //TODO ako nista nije odabano izbaci ce Cannot invoke "raf.draft.dsw.gui.swing.tree.model.DraftTreeItem.getDraftNode()" because "selected" is null
                     }
                     lastClickTime = clickTime;
                 }
             }
-
-
         });
 
     }
-
     public void OsvezavanjeLabela(DraftTreeItem selected) {
         if(selected !=null) {
             ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getName());
         }
     }
-
-    private void OdaberiTabPoImenu(String ime) {
-        for (int i = 0; i < tabovi.getTabCount(); i++) {
-            if (tabovi.getTitleAt(i).equals(ime)) {
-                tabovi.setSelectedIndex(i);
-                return;
-            }
+    private static void expandAllNodes(JTree tree, TreePath parent) {
+        DefaultMutableTreeNode node = (DefaultMutableTreeNode) parent.getLastPathComponent();
+        tree.expandPath(parent);
+        for (int i = 0; i < node.getChildCount(); i++) {
+            DefaultMutableTreeNode childNode = (DefaultMutableTreeNode) node.getChildAt(i);
+            TreePath childPath = parent.pathByAddingChild(childNode);
+            expandAllNodes(tree, childPath);
         }
     }
-
-    private void DodelaTabova(DraftTreeItem selected) {
-        for (int i = 0; i < selected.getChildCount(); i++) {
-            DraftTreeItem dete = (DraftTreeItem) selected.getChildAt(i);
-            if (dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
-                Color buildingColor = ((Building) dete.getDraftNode()).getColor();
-
-                for (int j = 0; j < dete.getChildCount(); j++) {
-                    DraftTreeItem unuce = (DraftTreeItem) dete.getChildAt(j);
-                    String tabIme = unuce.getDraftNode().getName();
-                    if (!daLiVecPostojiTab(tabIme)) {
-                        CustomJPanel tab = new CustomJPanel((Building) dete.getDraftNode());
-                        tabovi.addTab(tabIme, tab);
-                        tabovi.setBackgroundAt(j, buildingColor);
-
-                    }
-                }
-            } else if (dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM) //sobe
-            {
-                if (!daLiVecPostojiTab(dete.getDraftNode().getName())) {
-                    String tabIme = dete.getDraftNode().getName();
-                    CustomJPanel tab = new CustomJPanel(null);
-                    if (dete.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
-                        dete.getDraftNode().getParent();
-                        tab = new CustomJPanel((Building) dete.getDraftNode().getParent());
-                    }
-                    tabovi.addTab(tabIme, tab);
-                    ObojiTabove();
-                }
-            }
-
-        }
-    }
-
-    public void ObojiTabove() {
-        for (int i = 0; i < tabovi.getTabCount(); i++) {
-
-            Component component = tabovi.getComponentAt(i);
-            CustomJPanel jp = (CustomJPanel) component;
-            if (jp.otac != null)
-                //   paneli.get(i).setBackground(diksoneri.get(paneli.get(i)));
-                tabovi.setBackgroundAt(i, jp.otac.getColor());
-            else tabovi.setBackgroundAt(i, Color.white);
-        }
-    }
-
     private static void collapseChildren(JTree tree, TreePath path) {
         DefaultMutableTreeNode node = (DefaultMutableTreeNode) path.getLastPathComponent();
-
         int childCount = node.getChildCount();
-
         for (int i = 0; i < childCount; i++) {
             DefaultMutableTreeNode childNode = (DefaultMutableTreeNode) node.getChildAt(i);
             TreePath childPath = path.pathByAddingChild(childNode);
@@ -218,16 +154,6 @@ public class MainFrame extends JFrame implements ISubscriber {
         }
         tree.collapsePath(path);
     }
-
-    private Boolean daLiVecPostojiTab(String ime) {
-        for (int i = 0; i < tabovi.getTabCount(); i++) {
-            if (tabovi.getTitleAt(i).equals(ime)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     @Override
     public void updateSubscribers(String subscriberMessage) {
         if (subscriberMessage.contains("ERROR")) {
@@ -237,6 +163,5 @@ public class MainFrame extends JFrame implements ISubscriber {
         } else {
             JOptionPane.showMessageDialog(null, subscriberMessage, "Info", JOptionPane.INFORMATION_MESSAGE);
         }
-
     }
 }
