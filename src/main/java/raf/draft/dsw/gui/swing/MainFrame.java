@@ -92,7 +92,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
 
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
-        projectExplorer.setToggleClickCount((int) Double.POSITIVE_INFINITY); // TODO FIX: dupli klik da ga otvori on uzme pa ga zatvori
+        projectExplorer.setToggleClickCount((int) Double.POSITIVE_INFINITY); // FIX: dupli klik da ga otvori on uzme pa ga zatvori
 
         JScrollPane scroll = new JScrollPane(projectExplorer);
         scroll.setMinimumSize(new Dimension(200, 150));
