@@ -33,7 +33,7 @@ public class RenameAction extends AbstractRoomAction {
             }
             String staroIme = selected.getDraftNode().getName();
             String novoIme = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getName());
-            if(novoIme.isBlank()){
+            if(novoIme.isBlank() || novoIme == null){
                 ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NAME_CANNOT_BE_EMPTY);
                 return;
             }

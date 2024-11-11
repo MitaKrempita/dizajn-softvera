@@ -39,7 +39,6 @@ public class DraftTreeCellRenderer extends DefaultTreeCellRenderer {
             Icon icon = null;
             if (imageURL != null) {
                 ImageIcon originalIcon = new ImageIcon(imageURL);
-                // Resize the image to a desired width and height (e.g., 16x16)
                 Image originalImage = originalIcon.getImage();
                 Image resizedImage = originalImage.getScaledInstance(16, 16, Image.SCALE_SMOOTH);
                 icon = new ImageIcon(resizedImage);
