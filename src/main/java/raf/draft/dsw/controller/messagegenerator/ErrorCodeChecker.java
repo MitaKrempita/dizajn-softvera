@@ -15,8 +15,16 @@ public class ErrorCodeChecker {
 
     public String checkErrorCode(ErrorCode errorCode) {
         switch (errorCode) {
-            // if(instanceof ...   DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
+            case NAME_CANNOT_BE_EMPTY:
+                messageText = "Ime ne može biti prazno.";
+                break;
+            case NAME_CANNOT_BE_CHANGED:
+                messageText = "Ime ne može biti promenjeno.";
+                break;
+            case NAME_CANNOT_BE_PROJECT_EXPLORER:
+                messageText = "Ime ne može biti Project Explorer.";
+                break;
 
             case NODE_CANNOT_BE_DELETED:
                 messageText = "Čvor ne može biti obrisan.";
@@ -29,14 +37,6 @@ public class ErrorCodeChecker {
                 break;
             case NODE_CANNOT_BE_MOVED:
                 messageText = "Čvoru se ne može promeniti putanja.";
-                break;
-
-
-            case NAME_CANNOT_BE_EMPTY:
-                messageText = "Ime ne može biti prazno.";
-                break;
-            case NAME_CANNOT_BE_CHANGED:
-                messageText = "Ime ne može biti promenjeno.";
                 break;
 
 

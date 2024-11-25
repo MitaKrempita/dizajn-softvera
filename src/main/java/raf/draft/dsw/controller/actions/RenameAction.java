@@ -32,9 +32,21 @@ public class RenameAction extends AbstractRoomAction {
                 return;
             }
             String staroIme = selected.getDraftNode().getName();
-            String novoIme = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getName());
+            String input = JOptionPane.showInputDialog(null, "Unesite novo ime:", selected.getDraftNode().getName());
+            if(input == null){
+                return;
+            }
+            String novoIme = input.trim();
+            if(novoIme.equalsIgnoreCase("Project Explorer")){
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NAME_CANNOT_BE_PROJECT_EXPLORER);
+                return;
+            }
             if(novoIme.isBlank() || novoIme == null){
                 ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NAME_CANNOT_BE_EMPTY);
+                return;
+            }
+            if(postojiIme(novoIme,selected)){
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_CANNOT_HAVE_SAME_NAME_AND_PATH,novoIme);
                 return;
             }
             if (novoIme != null && !novoIme.trim().isEmpty()) {
@@ -45,8 +57,19 @@ public class RenameAction extends AbstractRoomAction {
             ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.NODE_MUST_BE_SELECTED);
         }
     }
+    private boolean postojiIme(String novoIme, DraftTreeItem selected){
 
-    public void RenamingTab(String staroIme, String novoIme, DraftTreeItem selected) {
+        DraftTreeItem parent = (DraftTreeItem) selected.getParent();
+        for(DraftTreeItem child : parent.getChildren()){
+            if(child.getDraftNode().getName().equals(novoIme)){
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void RenamingTab(String staroIme, String novoIme, DraftTreeItem selected) {
 
         for (int i = 0; i < MainFrame.getInstance().getTabovi().getTabCount(); i++) {
 
@@ -58,6 +81,7 @@ public class RenameAction extends AbstractRoomAction {
                 break;
             }
         }
-
     }
+
+
 }
