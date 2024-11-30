@@ -3,8 +3,9 @@ package raf.draft.dsw.model.structures;
 import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.model.nodes.DraftNode;
+import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
-public class Room extends DraftNode implements IPublisher {
+public class Room extends DraftNodeComposite implements IPublisher {
 
 
     public Room(String name,DraftNode parent) {
