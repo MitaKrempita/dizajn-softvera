@@ -21,7 +21,7 @@ public class ProjectView extends JPanel implements ISubscriber {
     }
 
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
         if (subscriberMessage.contains("Update on")) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {

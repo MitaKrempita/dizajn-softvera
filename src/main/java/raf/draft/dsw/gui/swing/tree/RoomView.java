@@ -18,7 +18,7 @@ public class RoomView extends JPanel implements ISubscriber {
     }
 
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
         if(subscriberMessage.contains("Dodavanje tabova")) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             OdaberiTabPoImenu(selected.getDraftNode().getName());

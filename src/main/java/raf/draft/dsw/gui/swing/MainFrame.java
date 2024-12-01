@@ -155,7 +155,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         tree.collapsePath(path);
     }
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
         if (subscriberMessage.contains("ERROR")) {
             JOptionPane.showMessageDialog(null, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
         } else if (subscriberMessage.contains("WARNING")) {

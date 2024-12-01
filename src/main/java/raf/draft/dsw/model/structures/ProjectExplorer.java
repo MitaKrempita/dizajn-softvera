@@ -28,7 +28,7 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
     @Override
     public void notifySubscribers(String subscriberMessage) {
         for (int i=0; i<subscribers.size(); i++) {
-            subscribers.get(i).updateSubscribers(subscriberMessage);
+            subscribers.get(i).updateSubscriber(subscriberMessage);
         }
         System.out.println(subscribers.size());
     }

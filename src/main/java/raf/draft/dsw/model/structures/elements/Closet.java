@@ -1,0 +1,7 @@
+package raf.draft.dsw.model.structures.elements;
+
+public class Closet extends RoomElement{
+    public Closet(int x, int y, int width, int height) {
+        super(x, y, width, height);
+    }
+}
