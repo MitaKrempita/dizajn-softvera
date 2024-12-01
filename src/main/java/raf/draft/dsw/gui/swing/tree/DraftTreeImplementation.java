@@ -4,6 +4,7 @@
     import raf.draft.dsw.model.repository.DraftRoomRepository;
     import raf.draft.dsw.model.repository.factories.BuildingFactory;
     import raf.draft.dsw.model.repository.factories.ProjectFactory;
+    import raf.draft.dsw.model.repository.factories.RoomElementFactory;
     import raf.draft.dsw.model.repository.factories.RoomFactory;
     import raf.draft.dsw.model.structures.ProjectExplorer;
     import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
@@ -87,6 +88,11 @@
             {
                 DraftRoomRepository roomFactory = new RoomFactory();
                 return roomFactory.nodeFactory("Room", parent);
+            }
+            else if(type.equals(DraftNode.DraftNodeType.ROOM_ELEMENT))
+            {
+                DraftRoomRepository roomElementFactory = new RoomElementFactory();
+                return roomElementFactory.nodeFactory("Room Element", parent);
             }
             return null;
         }

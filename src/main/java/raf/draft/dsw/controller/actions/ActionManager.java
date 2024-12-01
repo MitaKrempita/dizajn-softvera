@@ -15,4 +15,5 @@ public class ActionManager {
     private AutorAction autorAction = new AutorAction();
     private RenameAction renameAction = new RenameAction();
     private ProjectPathAction projectPathAction = new ProjectPathAction();
+    private NewRoomElementAction newRoomElementAction = new NewRoomElementAction();
 }

@@ -5,8 +5,14 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
 public class Room extends DraftNodeComposite implements IPublisher {
 
+    List<RoomElement> furniture = new ArrayList<RoomElement>();
+    Dimension dimension = new Dimension();
 
     public Room(String name,DraftNode parent) {
         super(name,parent,DraftNodeType.ROOM);

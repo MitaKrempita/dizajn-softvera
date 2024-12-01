@@ -1,7 +1,9 @@
 package raf.draft.dsw.gui.swing.tree;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.painter.Painter;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
@@ -9,13 +11,38 @@ import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.geom.Rectangle2D;
 
 public class RoomView extends JPanel implements ISubscriber {
     private JTabbedPane tabovi;
-
     public RoomView(JTabbedPane tabovi) {
         this.tabovi = tabovi;
+        tabovi.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (tabovi.getSelectedComponent() != null) {
+                    CustomJPanel selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
+
+                    if (selectedTab.isNovajlija()) {
+                        selectedTab.setNovajlija(false);
+
+                        int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
+                        int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
+
+                        selectedTab.setDimension(new Dimension(width, height));
+
+                        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Provera popunjenosti" + selectedTab);
+
+                        selectedTab.repaint();
+                    }
+                }
+            }
+        });
     }
+
+
 
     @Override
     public void updateSubscriber(String subscriberMessage) {
@@ -45,7 +72,7 @@ public class RoomView extends JPanel implements ISubscriber {
                     DraftTreeItem unuce = (DraftTreeItem) dete.getChildAt(j);
                     String tabIme = unuce.getDraftNode().getName();
                     if (!daLiVecPostojiTab(tabIme)) {
-                        CustomJPanel tab = new CustomJPanel((Building) dete.getDraftNode());
+                        CustomJPanel tab = new CustomJPanel((Building) dete.getDraftNode(), new Dimension(1,1),true);
                         tabovi.addTab(tabIme, tab);
                         tabovi.setBackgroundAt(j, buildingColor);
 
@@ -55,10 +82,10 @@ public class RoomView extends JPanel implements ISubscriber {
             {
                 if (!daLiVecPostojiTab(dete.getDraftNode().getName())) {
                     String tabIme = dete.getDraftNode().getName();
-                    CustomJPanel tab = new CustomJPanel(null);
+                    CustomJPanel tab = new CustomJPanel(null,new Dimension(0,0),true);
                     if (dete.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
                         dete.getDraftNode().getParent();
-                        tab = new CustomJPanel((Building) dete.getDraftNode().getParent());
+                        tab = new CustomJPanel((Building) dete.getDraftNode().getParent(),new Dimension(0,0),true);
                     }
                     tabovi.addTab(tabIme, tab);
                     ObojiTabove();
@@ -86,4 +113,5 @@ public class RoomView extends JPanel implements ISubscriber {
         }
         return false;
     }
+
 }

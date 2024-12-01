@@ -12,6 +12,7 @@ import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
@@ -77,7 +78,7 @@ public class RenameAction extends AbstractRoomAction {
 
                 MainFrame.getInstance().getTabovi().setTitleAt(i, novoIme);
 
-                MainFrame.getInstance().getTabovi().setComponentAt(i, new CustomJPanel((Building) selected.getDraftNode().getParent()));
+                MainFrame.getInstance().getTabovi().setComponentAt(i, new CustomJPanel((Building) selected.getDraftNode().getParent(),new Dimension(1,1),true));
                 break;
             }
         }
