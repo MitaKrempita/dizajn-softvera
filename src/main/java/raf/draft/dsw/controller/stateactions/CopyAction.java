@@ -1,6 +1,4 @@
-package raf.draft.dsw.controller.actions.stateactions;
-
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
+package raf.draft.dsw.controller.stateactions;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

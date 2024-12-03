@@ -1,11 +1,10 @@
-package raf.draft.dsw.controller.actions.stateactions;
+package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.model.messages.ErrorCode;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.net.URL;
 
 public abstract class AbstractStateAction extends AbstractAction {

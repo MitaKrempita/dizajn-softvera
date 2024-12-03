@@ -1,4 +1,13 @@
 package raf.draft.dsw.controller.state.concrete;
 
-public class CopyState {
+import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.gui.swing.tree.RoomView;
+
+import java.awt.*;
+
+public class CopyState implements State {
+    @Override
+    public void handleClick(RoomView roomView, Point point) {
+
+    }
 }

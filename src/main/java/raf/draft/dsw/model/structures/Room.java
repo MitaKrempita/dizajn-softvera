@@ -19,6 +19,11 @@ public class Room extends DraftNodeComposite implements IPublisher {
     }
 
     @Override
+    public void addChild(DraftNode n) {
+        super.addChild(n);
+    }
+
+    @Override
     public void addSubscriber(ISubscriber subscriber) {
 
     }

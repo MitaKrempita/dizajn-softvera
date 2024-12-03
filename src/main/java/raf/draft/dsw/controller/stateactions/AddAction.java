@@ -1,14 +1,11 @@
-package raf.draft.dsw.controller.actions.stateactions;
+package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.Opcije;
-import raf.draft.dsw.controller.actions.AbstractRoomAction;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
 import javax.swing.*;
@@ -17,7 +14,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 
 public class AddAction extends AbstractStateAction {
 
@@ -50,6 +46,8 @@ public class AddAction extends AbstractStateAction {
         }
     }
     public void addingRoomElement(JMenuItem option) {
+
+        // TODO: add check if tab is open and selected
         if ((DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode() != null) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
@@ -77,12 +75,12 @@ public class AddAction extends AbstractStateAction {
                 }
             }
             else{
-              /*Promeni ovo leba ti */  ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+              /*Promeni ovo leba ti */  ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_ELEMENT_CREATION_MUST_HAVE_SELECTED_ROOM);
             }
         }
         else
         {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_ELEMENT_CREATION_MUST_HAVE_SELECTED_ROOM);
         }
     }
 

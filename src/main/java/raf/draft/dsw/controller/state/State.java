@@ -1,6 +1,11 @@
 package raf.draft.dsw.controller.state;
 
+import raf.draft.dsw.gui.swing.tree.RoomView;
+
+import java.awt.*;
+import java.awt.event.MouseEvent;
+
 public interface State {
-    //TODO: add implementations. figure out best arguments for handleClick(...)
-    public void handleClick();
+    //TODO: add implementations
+    public void handleClick(RoomView roomView, Point point);
 }
