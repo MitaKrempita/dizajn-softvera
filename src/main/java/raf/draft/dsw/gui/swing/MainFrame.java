@@ -5,6 +5,7 @@ import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
+import raf.draft.dsw.gui.swing.painter.Painter;
 import raf.draft.dsw.gui.swing.tree.*;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.structures.ProjectExplorer;
@@ -40,6 +41,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         this.objekatLabel = new JLabel("Objekat:");
         this.projectView = new ProjectView(projectLabel,objekatLabel,autorLabel);
         this.roomView = new RoomView(tabovi);
+
     }
 
     public static MainFrame getInstance() {
@@ -56,13 +58,14 @@ public class MainFrame extends JFrame implements ISubscriber {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         JPanel paneliLabeli = new JPanel(new GridLayout(2, 2, 10, 0));
-
+        StateBar statePanel = new StateBar(actionManager);
         JPanel desni = new JPanel(new BorderLayout());
         paneliLabeli.add(projectLabel);
         paneliLabeli.add(objekatLabel);
         paneliLabeli.add(autorLabel);
         desni.add(tabovi, BorderLayout.CENTER);
         desni.add(paneliLabeli, BorderLayout.SOUTH);
+        desni.add(statePanel,BorderLayout.EAST);
 
         Toolkit kit = Toolkit.getDefaultToolkit();
         Dimension screenSize = kit.getScreenSize();

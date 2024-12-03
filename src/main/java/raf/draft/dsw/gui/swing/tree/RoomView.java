@@ -26,18 +26,19 @@ public class RoomView extends JPanel implements ISubscriber {
                     CustomJPanel selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
 
                     if (selectedTab.isNovajlija()) {
-                        selectedTab.setNovajlija(false);
 
-                        int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
-                        int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
+                            int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
+                            int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
 
-                        selectedTab.setDimension(new Dimension(width, height));
+                            selectedTab.setDimension(new Dimension(width, height));
 
-                        ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Provera popunjenosti" + selectedTab);
+                            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Provera popunjenosti" + selectedTab);
 
-                        selectedTab.repaint();
+                            selectedTab.repaint();
+
                     }
                 }
+
             }
         });
     }

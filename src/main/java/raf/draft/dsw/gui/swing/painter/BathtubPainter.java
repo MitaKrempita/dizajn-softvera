@@ -1,4 +1,48 @@
 package raf.draft.dsw.gui.swing.painter;
 
-public class BathtubPainter {
+import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+import raf.draft.dsw.model.structures.RoomElement;
+import raf.draft.dsw.model.structures.elements.Bathtub;
+import raf.draft.dsw.model.structures.elements.Table;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.font.FontRenderContext;
+import java.awt.font.GlyphVector;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
+import java.awt.image.BufferedImageOp;
+import java.awt.image.ImageObserver;
+import java.awt.image.RenderedImage;
+import java.awt.image.renderable.RenderableImage;
+import java.text.AttributedCharacterIterator;
+import java.util.Map;
+
+public class BathtubPainter extends Painter{
+    private Bathtub bathtub;
+    private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
+    private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
+
+    public BathtubPainter(Bathtub bathtub) {
+        this.bathtub = bathtub;
+        selectedTab.setElementPainter(this);
+    }
+    @Override
+    public void paint(Graphics2D g2D) {
+        int x = bathtub.getLocation().x;
+        int y = bathtub.getLocation().y;
+        int width = bathtub.getDimension().width;
+        int height = bathtub.getDimension().height;
+
+        g2D.setColor(Color.BLUE);
+        g2D.drawRect(x, y, width, height);
+
+        g2D.setColor(Color.CYAN);
+        g2D.fillOval(x + 10, y + 10, width - 20, height - 20);
+
+    }
+
+
 }

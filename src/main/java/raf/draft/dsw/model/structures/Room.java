@@ -11,8 +11,8 @@ import java.util.List;
 
 public class Room extends DraftNodeComposite implements IPublisher {
 
-    List<RoomElement> furniture = new ArrayList<RoomElement>();
-    Dimension dimension = new Dimension();
+    public List<RoomElement> furniture = new ArrayList<RoomElement>();
+    public Dimension dimension = new Dimension();
 
     public Room(String name,DraftNode parent) {
         super(name,parent,DraftNodeType.ROOM);
