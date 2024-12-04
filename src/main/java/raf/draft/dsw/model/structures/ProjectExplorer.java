@@ -30,7 +30,6 @@ public class ProjectExplorer extends DraftNodeComposite implements IPublisher {
         for (int i=0; i<subscribers.size(); i++) {
             subscribers.get(i).updateSubscriber(subscriberMessage);
         }
-        System.out.println(subscribers.size());
     }
 
 }

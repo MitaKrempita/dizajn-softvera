@@ -1,8 +1,6 @@
 package raf.draft.dsw.gui.swing.tree;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
-import raf.draft.dsw.controller.state.State;
-import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -16,13 +14,10 @@ public class ProjectView extends JPanel implements ISubscriber {
     private JLabel objekatLabel;
     private JLabel autorLabel;
 
-    private StateManager stateManager;
-
     public ProjectView(JLabel projectLabel, JLabel objekatLabel, JLabel autorLabel) {
         this.projectLabel = projectLabel;
         this.objekatLabel = objekatLabel;
         this.autorLabel = autorLabel;
-        this.stateManager = new StateManager();
     }
 
     @Override
@@ -54,55 +49,6 @@ public class ProjectView extends JPanel implements ISubscriber {
 
         }
     }
-
-    public State getCurrentState(){
-        return stateManager.getCurrentState();
-    }
-
-    public void startAddState(){
-        this.stateManager.setAddState();
-    }
-    public void startCopyState(){
-        this.stateManager.setCopyState();
-    }
-
-    public void startPasteState(){
-        this.stateManager.setPasteState();
-    }
-
-    public void startDeleteState(){
-        this.stateManager.setDeleteState();
-    }
-
-    public void startEditElementState(){
-        this.stateManager.setEditElementState();
-    }
-
-    public void startEditRoomState(){
-        this.stateManager.setEditRoomState();
-    }
-
-    public void startMoveState(){
-        this.stateManager.setMoveState();
-    }
-
-    public void startResizeState(){
-        this.stateManager.setResizeState();
-    }
-
-    public void startRotateState(){
-        this.stateManager.setRotateState();
-    }
-
-    public void startSelectState(){
-        this.stateManager.setSelectState();
-    }
-
-    public void startZoomState(){
-        this.stateManager.setZoomState();
-    }
-
-
 }
 
 

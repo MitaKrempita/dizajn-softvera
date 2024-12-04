@@ -1,6 +1,7 @@
 package raf.draft.dsw.model.structures.elements;
 
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.gui.swing.painter.ClosetPainter;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -11,6 +12,7 @@ public class Closet extends RoomElement implements Prototype {
 
     public Closet(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Closet);
+        ClosetPainter closetPainter = new ClosetPainter(this);
     }
 
     @Override

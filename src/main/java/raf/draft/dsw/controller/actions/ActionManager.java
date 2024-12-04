@@ -2,7 +2,7 @@ package raf.draft.dsw.controller.actions;
 
 import lombok.Getter;
 import lombok.Setter;
-import raf.draft.dsw.controller.stateactions.*;
+import raf.draft.dsw.controller.actions.stateactions.*;
 
 @Getter
 @Setter

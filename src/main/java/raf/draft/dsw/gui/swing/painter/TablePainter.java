@@ -1,12 +1,34 @@
 package raf.draft.dsw.gui.swing.painter;
 
+import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.CustomJPanel;
 import raf.draft.dsw.model.structures.elements.Table;
 
 import java.awt.*;
 import java.awt.geom.GeneralPath;
 
-public class TablePainter {
-    public void paint(Graphics2D g2d, Table table) {
-        g2d.drawRect(table.getLocation().x,table.getLocation().y,table.getDimension().width,table.getDimension().height);
+public class TablePainter extends Painter {
+    private Table table;
+    private CustomJPanel selectedTab= (CustomJPanel)  MainFrame.getInstance().getTabovi().getSelectedComponent();
+    public TablePainter(Table table)
+    {
+        this.table = table;
+        selectedTab.setElementPainter(this);
+    }
+
+    @Override
+    public void paint(Graphics2D g2D) {
+        int x = Math.round(table.getLocation().x * selectedTab.getRazlikaX());
+        int y =Math.round(table.getLocation().y* selectedTab.getRazlikaY());
+        int width = Math.round(table.getDimension().width/ selectedTab.getRazlikaWid());
+        int height = Math.round(table.getDimension().height/ selectedTab.getRazlikaHei());
+
+        g2D.drawRect(x, y, width, height);
+        int dotSize = 10;
+
+        g2D.fillOval(x - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
+        g2D.fillOval(x + width - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
+        g2D.fillOval(x - dotSize / 2, y + height - dotSize / 2, dotSize, dotSize);
+        g2D.fillOval(x + width - dotSize / 2, y + height - dotSize / 2, dotSize, dotSize);
     }
 }

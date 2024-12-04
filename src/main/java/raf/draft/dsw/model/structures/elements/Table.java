@@ -1,6 +1,7 @@
 package raf.draft.dsw.model.structures.elements;
 
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.gui.swing.painter.TablePainter;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -10,6 +11,7 @@ import java.awt.*;
 public class Table extends RoomElement implements Prototype {
     public Table(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Table);
+        TablePainter tablePainter = new TablePainter(this);
     }
 
     @Override

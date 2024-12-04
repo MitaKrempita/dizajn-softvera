@@ -1,6 +1,7 @@
 package raf.draft.dsw.model.structures.elements;
 
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.gui.swing.painter.BoilerPainter;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -11,6 +12,7 @@ public class Boiler extends RoomElement implements Prototype {
 
     public Boiler(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Boiler);
+        BoilerPainter boilerPainter = new BoilerPainter(this);
     }
 
     @Override

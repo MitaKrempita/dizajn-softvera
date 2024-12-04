@@ -15,6 +15,7 @@ import java.util.List;
 public class Project extends DraftNodeComposite implements IPublisher {
     private String author;
     private String filePath;
+    private static int counter = 1;
 
     public Project(String name, DraftNode parent) {
         super(name, parent, DraftNodeType.PROJECT);

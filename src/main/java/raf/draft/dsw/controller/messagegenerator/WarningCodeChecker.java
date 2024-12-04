@@ -23,10 +23,6 @@ public class WarningCodeChecker {
                 messageText = "Za pravljenje nove sobe, mora biti izabran Projekat ili Zgrada.";
                 break;
 
-            case ROOM_ELEMENT_CREATION_MUST_HAVE_SELECTED_ROOM:
-                messageText = "Za pravljenje novog elementa u sobi, mora biti izabrana Soba.";
-                break;
-
             case NODE_MUST_BE_SELECTED:
                 messageText = "Mora biti izabran neki čvor.";
                 break;

@@ -5,7 +5,6 @@ import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
-import raf.draft.dsw.gui.swing.painter.Painter;
 import raf.draft.dsw.gui.swing.tree.*;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.structures.ProjectExplorer;
@@ -83,6 +82,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         add(toolBar, BorderLayout.NORTH);
 
 
+
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
         projectExplorer.setToggleClickCount(9999); //FIX: dupli klik da ga otvori on uzme pa ga zatvori
 
@@ -128,8 +128,6 @@ public class MainFrame extends JFrame implements ISubscriber {
                 }
             }
         });
-
-
 
     }
     public void OsvezavanjeLabela(DraftTreeItem selected) {

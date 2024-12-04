@@ -75,12 +75,13 @@ public class AddAction extends AbstractStateAction {
                 }
             }
             else{
-              /*Promeni ovo leba ti */  ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_ELEMENT_CREATION_MUST_HAVE_SELECTED_ROOM);
+              /*Promeni ovo leba ti */              ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+
             }
         }
         else
         {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_ELEMENT_CREATION_MUST_HAVE_SELECTED_ROOM);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
         }
     }
 
