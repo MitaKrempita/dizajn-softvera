@@ -9,7 +9,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Table extends RoomElement implements Prototype {
-    public Table(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Table(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Table);
         TablePainter tablePainter = new TablePainter(this);
     }

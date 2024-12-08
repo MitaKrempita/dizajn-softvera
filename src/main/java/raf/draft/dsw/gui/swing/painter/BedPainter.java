@@ -23,8 +23,10 @@ public class BedPainter extends Painter {
         int width = Math.round(bed.getDimension().width/ selectedTab.getRazlikaWid());
         int height = Math.round(bed.getDimension().height/ selectedTab.getRazlikaHei());
 
-        g2D.setColor(Color.BLACK);
         g2D.drawRect(x,y,width,height);
         g2D.drawRect(x+width/4,y+height/8,width/2,height/8);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
     }
 }

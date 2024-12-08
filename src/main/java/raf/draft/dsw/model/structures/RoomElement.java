@@ -3,6 +3,8 @@ package raf.draft.dsw.model.structures;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.CustomJPanel;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 import java.awt.*;
@@ -12,17 +14,29 @@ public abstract class RoomElement extends DraftNode {
     Opcije opcije;
     Point location = new Point();
     Dimension dimension = new Dimension();
-    int rotation = 0;
+    double rotation = 0;
+    Rectangle rectangle;
+    boolean isSelected;
+    CustomJPanel selectedTab;
 
     public RoomElement(String name, DraftNode parent) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
     }
-    public RoomElement(String name, DraftNode parent, Point location, Dimension dimension, int rotation, Opcije opcije) {
+    public RoomElement(String name, DraftNode parent, Point location, Dimension dimension, double rotation, Opcije opcije) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
         this.location = location;
         this.dimension = dimension;
         this.rotation = rotation;
         this.opcije = opcije;
+        this.isSelected = false;
+        selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+    }
+    public void refreshRectangle() {
+        rectangle = new Rectangle(
+                (int) (getLocation().x * selectedTab.getZoomFactor()),
+                (int) (getLocation().y *selectedTab.getZoomFactor()),
+                (int) ((getDimension().width*selectedTab.getZoomFactor())/selectedTab.getRazlikaWid()),
+                (int) ((getDimension().height*selectedTab.getZoomFactor())/selectedTab.getRazlikaHei()));
     }
 }
 

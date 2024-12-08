@@ -72,18 +72,23 @@ public class RenameAction extends AbstractRoomAction {
     }
 
     private void RenamingTab(String staroIme, String novoIme, DraftTreeItem selected) {
-
         for (int i = 0; i < MainFrame.getInstance().getTabovi().getTabCount(); i++) {
-
             if (MainFrame.getInstance().getTabovi().getTitleAt(i).equals(staroIme)) {
+                CustomJPanel currentPanel = (CustomJPanel) MainFrame.getInstance().getTabovi().getComponentAt(i);
 
-                MainFrame.getInstance().getTabovi().setTitleAt(i, novoIme);
+                if (currentPanel != null) {
+                    currentPanel.setName(novoIme);
 
-                MainFrame.getInstance().getTabovi().setComponentAt(i, new CustomJPanel(selected.getDraftNode(),(Building) selected.getDraftNode().getParent(),new Dimension(1,1),true));
-                break;
+                    currentPanel.updatePanelWithNewRoom(selected.getDraftNode(), (Building) selected.getDraftNode().getParent());
+
+                    MainFrame.getInstance().getTabovi().setTitleAt(i, novoIme);
+
+                    break;
+                }
             }
         }
     }
+
 
 
 }

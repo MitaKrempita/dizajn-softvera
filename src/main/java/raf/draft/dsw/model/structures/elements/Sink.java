@@ -9,7 +9,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Sink extends RoomElement implements Prototype {
-    public Sink(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Sink(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Sink);
         SinkPainter sinkPainter = new SinkPainter(this);
     }

@@ -24,11 +24,13 @@ public class ClosetPainter extends Painter{
         int width = Math.round(closet.getDimension().width/ selectedTab.getRazlikaWid());
         int height = Math.round(closet.getDimension().height/ selectedTab.getRazlikaHei());
 
-        g2D.setColor(Color.BLACK);
         g2D.drawRect(x,y,width,height);
         int fontSize = (int) (Math.min(width, height) * 0.1f);
         g2D.setFont(new Font("Arial", Font.PLAIN, fontSize));
 
         g2D.drawString("X", x + width / 2 - fontSize / 2, y + height / 2 + fontSize / 4);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
     }
 }

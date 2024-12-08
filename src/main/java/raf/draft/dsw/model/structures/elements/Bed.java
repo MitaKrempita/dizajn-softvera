@@ -10,7 +10,7 @@ import java.awt.*;
 
 public class Bed extends RoomElement implements Prototype {
 
-    public Bed(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Bed(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Bed);
         BedPainter bedPainter = new BedPainter(this);
     }

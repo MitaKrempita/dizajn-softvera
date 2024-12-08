@@ -23,8 +23,11 @@ public class DoorPainter extends Painter{
         int y =Math.round(door.getLocation().y* selectedTab.getRazlikaY());
         int width = Math.round(door.getDimension().width/ selectedTab.getRazlikaWid());
         int height = Math.round(door.getDimension().height/ selectedTab.getRazlikaHei());
-        g2D.drawArc(x,y,width,height,0,90);
-        g2D.drawLine(x+width/2,y,x+width/2,y+height/2);
+        g2D.drawArc(x-width,y,width*2,height*2,0,90);
+        g2D.drawLine(x,y,x,y+height);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
 
     }
 }

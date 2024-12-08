@@ -9,7 +9,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Toilet extends RoomElement implements Prototype {
-    public Toilet(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Toilet(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Toilet);
         ToiletPainter toiletPainter = new ToiletPainter(this);
     }

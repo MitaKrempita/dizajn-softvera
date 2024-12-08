@@ -30,5 +30,8 @@ public class TablePainter extends Painter {
         g2D.fillOval(x + width - dotSize / 2, y - dotSize / 2, dotSize, dotSize);
         g2D.fillOval(x - dotSize / 2, y + height - dotSize / 2, dotSize, dotSize);
         g2D.fillOval(x + width - dotSize / 2, y + height - dotSize / 2, dotSize, dotSize);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
     }
 }

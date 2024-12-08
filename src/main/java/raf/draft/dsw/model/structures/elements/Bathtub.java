@@ -10,7 +10,7 @@ import java.awt.*;
 
 public class Bathtub extends RoomElement implements Prototype {
 
-    public Bathtub(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Bathtub(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Bathtub);
         BathtubPainter bathtubPainter = new BathtubPainter(this);
     }

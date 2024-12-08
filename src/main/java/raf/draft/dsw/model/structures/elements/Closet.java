@@ -10,7 +10,7 @@ import java.awt.*;
 
 public class Closet extends RoomElement implements Prototype {
 
-    public Closet(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public Closet(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.Closet);
         ClosetPainter closetPainter = new ClosetPainter(this);
     }

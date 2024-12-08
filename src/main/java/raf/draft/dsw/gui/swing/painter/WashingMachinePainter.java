@@ -25,7 +25,9 @@ public class WashingMachinePainter extends Painter {
 
         g2D.drawRect(x, y, width, height);
         g2D.drawOval(x+width/4, y+height/4, width/2, height/2);
-
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
 
     }
 }

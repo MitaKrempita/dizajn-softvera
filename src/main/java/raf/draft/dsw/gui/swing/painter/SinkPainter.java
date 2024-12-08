@@ -39,5 +39,8 @@ public class SinkPainter extends Painter{
         int textX = centerX - stringWidth / 2;
         int textY = centerY + stringHeight / 4;
         g2D.drawString("●", textX, textY);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
     }
 }

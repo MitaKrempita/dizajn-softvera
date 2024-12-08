@@ -27,5 +27,8 @@ public class ToiletPainter extends Painter{
 
             g2D.drawLine(x+(3*width)/8,y+(3*height)/8,x+(5*width)/8,y+(3*height)/8);
             g2D.drawArc(x+(3*width)/8,y+(2*height)/8,(width)/4,(height)/4,180,180);
+        if (selectedTab != null) {
+            selectedTab.repaint();
+        }
     }
 }

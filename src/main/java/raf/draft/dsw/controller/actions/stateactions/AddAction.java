@@ -13,9 +13,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Random;
@@ -23,8 +21,11 @@ import java.util.Random;
 public class AddAction extends AbstractStateAction {
 
     private JTabbedPane tabovi;
-    CustomJPanel selectedTab;
-    Random random = new Random();
+    private CustomJPanel selectedTab;
+    private Random random = new Random();
+    private Point point;
+    private JMenuItem selectedOption;
+    private Room room;
 
     public AddAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_F1, ActionEvent.ALT_MASK));
@@ -37,8 +38,8 @@ public class AddAction extends AbstractStateAction {
     public void actionPerformed(ActionEvent e) {
         JButton sourceButton = (JButton) e.getSource();
         JPopupMenu popupMenu = new JPopupMenu();
-        popunjavanje(sourceButton, popupMenu);
 
+        popunjavanje(sourceButton, popupMenu);
         popupMenu.show(sourceButton, -popupMenu.getPreferredSize().width, sourceButton.getHeight() / 2);
     }
 
@@ -47,41 +48,80 @@ public class AddAction extends AbstractStateAction {
             JMenuItem option = new JMenuItem(Opcije.values()[i].name());
             option.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                   tabovi= MainFrame.getInstance().getTabovi();
-                    selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
-                    addingRoomElement(option);
+                    selectedOption = option;
+
+                    String widthStr = JOptionPane.showInputDialog(null, "Unesite širinu");
+                    String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu");
+
+                    try {
+                        int width = Integer.parseInt(widthStr);
+                        int height = Integer.parseInt(heightStr);
+
+                        tabovi = MainFrame.getInstance().getTabovi();
+                        selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
+
+                        selectedTab.addMouseListener(new MouseAdapter() {
+                            @Override
+                            public void mouseClicked(MouseEvent mis) {
+                                point = new Point((int) (mis.getX()/selectedTab.getZoomFactor()), (int) (mis.getY()/selectedTab.getZoomFactor()));
+                                addingRoomElement(selectedOption, width, height);
+                                selectedTab.removeMouseListener(this);
+                            }
+                        });
+                    } catch (NumberFormatException ex) {
+                        JOptionPane.showMessageDialog(null, "Neispravan unos za širinu ili visinu!");
+                    }
                 }
             });
             popupMenu.add(option);
         }
     }
 
-    public void addingRoomElement(JMenuItem option) {
-
+    public void addingRoomElement(JMenuItem option, int width, int height) {
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
 
-        if (selected!=null) {
+
+        if (selected != null) {
             DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
-            Room room = (Room) selected.getDraftNode();
+            room = (Room) selected.getDraftNode();
 
-
-            if (selectedType== DraftNode.DraftNodeType.ROOM) {
+            if (selectedType == DraftNode.DraftNodeType.ROOM) {
                 RoomElement element = null;
-
 
                 for (Opcije opcija : Opcije.values()) {
                     if (option.getText().equals(opcija.name())) {
                         try {
                             Class<? extends RoomElement> clazz = opcija.getRoomElementClass();
                             Constructor<? extends RoomElement> constructor = clazz.getConstructor(
-                                    String.class, DraftNode.class, Point.class, Dimension.class, int.class);
+                                    String.class, DraftNode.class, Point.class, Dimension.class, double.class);
+                            int flag =0;
 
-                            int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
-                            int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
-                            element = constructor.newInstance(
-                                    "New Element" + random.nextInt(0,50000), selected.getDraftNode(),
-                                    new Point(selectedTab.getWidth()/4, selectedTab.getHeight()/4),
-                                    new Dimension(width, height), 0);
+                            for(RoomElement roomElement : room.furniture)
+                            {
+                                    System.out.println("Uso");
+
+                                if (roomElement.getRectangle().intersects(new Rectangle( (int) (point.x * selectedTab.getZoomFactor()),
+                                    (int) (point.y *selectedTab.getZoomFactor()),
+                                    (int) ((width*selectedTab.getZoomFactor())/selectedTab.getRazlikaWid()),
+                                    (int) ((height*selectedTab.getZoomFactor())/selectedTab.getRazlikaHei()))))  {
+                                        System.out.println("Preklapa se");
+                                        flag++;
+                                }
+
+                            }
+                            if(flag==0)
+                            {
+                                element = constructor.newInstance(
+                                        "New Element" + random.nextInt(0, 50000), selected.getDraftNode(), new Point(
+                                                (int) (point.x / selectedTab.getRazlikaX()),
+                                                (int) (point.y / selectedTab.getRazlikaY())
+                                        ),
+                                        new Dimension(width, height), 0);
+                                System.out.println(point);
+                                System.out.println(element.getRectangle());
+                            }
+                            else System.out.println("PREKLAPA SE MAJMUNEEEE");
+
 
                         } catch (Exception ex) {
                             ex.printStackTrace();
@@ -91,19 +131,16 @@ public class AddAction extends AbstractStateAction {
                 }
 
                 if (element != null) {
-
                     element.setOpcije(Opcije.valueOf(option.getText()));
-                    int flag=0;
-                    for(int i=0; i<room.furniture.size();i++)
-                    {
-                       if(room.furniture.get(i).equals(element))
-                       {
-                           flag++;
-                       }
 
+                    int flag = 0;
+                    for (int i = 0; i < room.furniture.size(); i++) {
+                        if (room.furniture.get(i).equals(element)) {
+                            flag++;
+                        }
                     }
-                    if(flag==0)
-                    {
+
+                    if (flag == 0) {
                         room.furniture.add(element);
                     }
 

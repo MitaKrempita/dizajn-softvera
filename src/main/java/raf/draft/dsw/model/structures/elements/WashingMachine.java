@@ -9,7 +9,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class WashingMachine extends RoomElement implements Prototype {
-    public WashingMachine(String name, DraftNode parent, Point location, Dimension dimension, int rotation) {
+    public WashingMachine(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
         super(name, parent, location, dimension, rotation, Opcije.WashingMachine);
         WashingMachinePainter washingMachinePainter = new WashingMachinePainter(this);
     }

@@ -19,29 +19,6 @@ public class RoomView extends JPanel implements ISubscriber {
     private JTabbedPane tabovi;
     public RoomView(JTabbedPane tabovi) {
         this.tabovi = tabovi;
-        tabovi.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (tabovi.getSelectedComponent() != null) {
-                    CustomJPanel selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
-                    if (selectedTab.isNovajlija()) {
-
-                            int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
-                            int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
-
-                            selectedTab.setDimension(new Dimension(width, height));
-
-                            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Provera popunjenosti" + selectedTab);
-
-                            selectedTab.repaint();
-
-                    }
-                    selectedTab.setNovajlija(false);
-
-                }
-
-            }
-        });
     }
 
 
