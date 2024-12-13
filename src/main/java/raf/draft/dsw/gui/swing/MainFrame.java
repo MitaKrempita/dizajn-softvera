@@ -3,7 +3,7 @@ package raf.draft.dsw.gui.swing;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
-import raf.draft.dsw.controller.actions.stateactions.ZoomAction;
+import raf.draft.dsw.controller.stateactions.ZoomAction;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.*;
