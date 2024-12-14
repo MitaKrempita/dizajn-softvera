@@ -8,13 +8,14 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
 
 public class RotateState implements State {
     private Room room;
     private CustomJPanel panel;
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
         panel = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = panel.getRoom();
         for(RoomElement roomElement: room.getFurniture())
@@ -25,5 +26,9 @@ public class RotateState implements State {
 
             }
         }
+    }
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
+
     }
 }

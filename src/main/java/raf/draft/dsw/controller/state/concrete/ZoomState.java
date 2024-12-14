@@ -10,17 +10,19 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 
 public class ZoomState implements State {
-    @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
 
-    }
-
-    private float zoomFactor = 1.0f;
     private final float MIN_ZOOM = 0.5f;
     private final float MAX_ZOOM = 2.0f;
 
+    private float zoomFactor = 1.0f;
+
     @Override
-    public void handleClick(RoomView roomView, MouseWheelEvent e) {
+    public void handleClick(MouseEvent e) {
+
+    }
+
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
 
         int notches = e.getWheelRotation();
 

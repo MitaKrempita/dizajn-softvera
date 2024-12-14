@@ -8,5 +8,9 @@ import java.awt.event.MouseWheelEvent;
 
 public interface State {
     //TODO: add implementations. figure out best arguments for handleClick(...)
-    public void handleClick(RoomView roomView, MouseEvent e);
-    public void handleScroll(RoomView roomView, MouseWheelEvent e);
+    public void handleClick(MouseEvent e);
+
+    public void handleScroll(MouseWheelEvent e);
+
+}
+

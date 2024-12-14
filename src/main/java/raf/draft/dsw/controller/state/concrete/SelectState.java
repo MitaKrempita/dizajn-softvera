@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.event.MouseWheelEvent;
 
 public class SelectState implements State {
     private Point pressPoint;
@@ -29,7 +30,7 @@ public class SelectState implements State {
     }
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
 
         tabovi = MainFrame.getInstance().getTabovi();
         selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
@@ -107,5 +108,9 @@ public class SelectState implements State {
 
         selectedTab.addMouseListener(mouseAdapter);
         selectedTab.addMouseMotionListener(mouseMotionAdapter);
+    }
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
+
     }
 }

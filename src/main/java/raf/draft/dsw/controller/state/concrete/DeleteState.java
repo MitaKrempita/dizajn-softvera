@@ -9,6 +9,7 @@ import raf.draft.dsw.model.structures.RoomElement;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
 import java.util.Iterator;
 
 public class DeleteState implements State {
@@ -16,8 +17,9 @@ public class DeleteState implements State {
     private CustomJPanel selectedTab;
     private Room room;
 
+
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
         selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = selectedTab.getRoom();
         int flag =0;
@@ -67,5 +69,9 @@ public class DeleteState implements State {
             }
         }
         selectedTab.repaint();
+    }
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
+
     }
 }

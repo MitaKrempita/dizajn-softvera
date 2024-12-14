@@ -3,7 +3,6 @@ package raf.draft.dsw.gui.swing;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.actions.ActionManager;
-import raf.draft.dsw.controller.stateactions.ZoomAction;
 import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.*;
@@ -31,7 +30,6 @@ public class MainFrame extends JFrame implements ISubscriber {
     private JTabbedPane tabovi = new JTabbedPane();
     private ProjectView projectView;
     private RoomView roomView;
-    private ZoomAction zoomAction = new ZoomAction();
 
 
     private MainFrame() {

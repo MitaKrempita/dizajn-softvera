@@ -8,10 +8,7 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
+import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,8 +22,7 @@ public class MoveState implements State {
     private java.util.List<Point> pravogaonici = new ArrayList<>();
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
-
+    public void handleClick(MouseEvent e) {
 
         selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = selectedTab.getRoom();
@@ -36,14 +32,14 @@ public class MoveState implements State {
                 pravogaonici.add(element.getLocation());
             }
         }
-        if(selectedElements.isEmpty())
-        {
-            MoveRoom((ActionEvent) e);
-        }
-        else
-        {
-            MoveElement((ActionEvent) e);
-        }
+//        if(selectedElements.isEmpty())
+//        {
+//            MoveRoom((ActionEvent) e);
+//        }
+//        else
+//        {
+//            MoveElement((ActionEvent) e);
+//        }
 
     }
     public void MoveElement(ActionEvent e) {
@@ -142,5 +138,8 @@ public class MoveState implements State {
         }
         return false;
     }
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
 
+    }
 }

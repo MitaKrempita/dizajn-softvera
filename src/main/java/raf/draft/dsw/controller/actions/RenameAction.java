@@ -19,7 +19,7 @@ import java.awt.event.KeyEvent;
 
 public class RenameAction extends AbstractRoomAction {
     public RenameAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/rename.png"));
         putValue(NAME, "Rename Selected");
         putValue(SHORT_DESCRIPTION, "Rename Selected");

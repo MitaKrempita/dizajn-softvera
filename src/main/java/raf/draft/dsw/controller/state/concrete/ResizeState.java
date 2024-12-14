@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.event.MouseWheelEvent;
 
 public class ResizeState implements State {
     private Point pressPoint;
@@ -30,7 +31,7 @@ public class ResizeState implements State {
     }
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
 
 
         tabovi = MainFrame.getInstance().getTabovi();
@@ -109,5 +110,8 @@ public class ResizeState implements State {
         selectedTab.addMouseListener(mouseAdapter);
         selectedTab.addMouseMotionListener(mouseMotionAdapter);
     }
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
 
+    }
 }

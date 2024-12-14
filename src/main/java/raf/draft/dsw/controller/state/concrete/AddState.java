@@ -28,17 +28,21 @@ public class AddState implements State {
     private Room room;
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
+        input(e);
+    }
+
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
+
+    }
+
+    private void input(MouseEvent e){
         JButton sourceButton = (JButton) e.getSource();
         JPopupMenu popupMenu = new JPopupMenu();
 
         popunjavanje(sourceButton, popupMenu);
         popupMenu.show(sourceButton, -popupMenu.getPreferredSize().width, sourceButton.getHeight() / 2);
-    }
-
-    @Override
-    public void handleScroll(RoomView roomView, MouseWheelEvent e) {
-
     }
 
     private void popunjavanje(JButton sourceButton, JPopupMenu popupMenu) {

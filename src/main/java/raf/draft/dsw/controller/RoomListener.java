@@ -13,30 +13,22 @@ public class RoomListener extends MouseAdapter {
 
 
     // TODO: fix inf loop/ program not starting
-//    ProjectView projectView;
-//    RoomView roomView;
-//    public RoomListener() {
-//        this.projectView = MainFrame.getInstance().getProjectView();
-//        this.roomView = MainFrame.getInstance().getRoomView();
-//    }
+
+    private ProjectView projectView;
+    public RoomListener() {
+        this.projectView = MainFrame.getInstance().getProjectView();
+    }
 
     @Override
     public void mouseClicked(MouseEvent e) {
 
-        //projectView.getCurrentState().handleClick(roomView, e.getPoint());
+        projectView.getCurrentState().handleClick(e);
 
-    }
-
-    @Override
-    public void mouseDragged(MouseEvent e) {
-        super.mouseDragged(e);
     }
 
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
-        int rotation = e.getWheelRotation();
-
-        super.mouseWheelMoved(e);
+        projectView.getCurrentState().handleScroll(e);
     }
 
 

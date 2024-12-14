@@ -7,15 +7,22 @@ import raf.draft.dsw.gui.swing.tree.RoomView;
 
 import javax.swing.*;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
 
 public class EditRoomState implements State {
-    JTabbedPane tabovi;
-    CustomJPanel selectedTab;
+    private JTabbedPane tabovi;
+    private CustomJPanel selectedTab;
 
     @Override
-    public void handleClick(RoomView roomView, MouseEvent e) {
+    public void handleClick(MouseEvent e) {
         tabovi= MainFrame.getInstance().getTabovi();
         selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
         selectedTab.setNovajlija(true);
+    }
+
+
+    @Override
+    public void handleScroll(MouseWheelEvent e) {
+
     }
 }
