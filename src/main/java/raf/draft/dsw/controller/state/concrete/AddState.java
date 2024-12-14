@@ -29,21 +29,41 @@ public class AddState implements State {
 
     @Override
     public void handleClick(MouseEvent e) {
-        input(e);
+//        selectedOption = option;
+//
+//        String widthStr = JOptionPane.showInputDialog(null, "Unesite širinu");
+//        String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu");
+//
+//        int width = Integer.parseInt(widthStr);
+//        int height = Integer.parseInt(heightStr);
+//
+//        tabovi = MainFrame.getInstance().getTabovi();
+//        selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
+//
+//        selectedTab.addMouseListener(new MouseAdapter() {
+//            @Override
+//            public void mouseClicked(MouseEvent mis) {
+//                point = new Point((int) (mis.getX()/selectedTab.getZoomFactor()), (int) (mis.getY()/selectedTab.getZoomFactor()));
+//                addingRoomElement(selectedOption, width, height);
+//                selectedTab.removeMouseListener(this);
+//            }
+//        });
+
+
     }
 
     @Override
     public void handleScroll(MouseWheelEvent e) {
 
     }
-
-    private void input(MouseEvent e){
-        JButton sourceButton = (JButton) e.getSource();
-        JPopupMenu popupMenu = new JPopupMenu();
-
-        popunjavanje(sourceButton, popupMenu);
-        popupMenu.show(sourceButton, -popupMenu.getPreferredSize().width, sourceButton.getHeight() / 2);
-    }
+//
+//    private void input(MouseEvent e){
+//        JButton sourceButton = (JButton) e.getSource();
+//        JPopupMenu popupMenu = new JPopupMenu();
+//
+//        popunjavanje(sourceButton, popupMenu);
+//        popupMenu.show(sourceButton, -popupMenu.getPreferredSize().width, sourceButton.getHeight() / 2);
+//    }
 
     private void popunjavanje(JButton sourceButton, JPopupMenu popupMenu) {
         for (int i = 0; i < Opcije.values().length; i++) {

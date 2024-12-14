@@ -25,6 +25,7 @@ public class ActionManager {
     private MoveAction moveAction = new MoveAction();
     private PasteAction pasteAction = new PasteAction();
     private ResizeAction resizeAction = new ResizeAction();
-    private RotateAction rotateAction = new RotateAction();
+    private RotateRightAction rotateRightAction = new RotateRightAction();
+    private RotateLeftAction rotateLeftAction = new RotateLeftAction();
     private SelectAction selectAction = new SelectAction();
 }

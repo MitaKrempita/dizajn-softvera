@@ -52,9 +52,6 @@ public class ProjectView extends JPanel implements ISubscriber {
     public void startResizeState(){
         this.stateManager.setResizeState();
     }
-    public void startRotateState(){
-        this.stateManager.setRotateState();
-    }
     public void startSelectState(){
         this.stateManager.setSelectState();
     }

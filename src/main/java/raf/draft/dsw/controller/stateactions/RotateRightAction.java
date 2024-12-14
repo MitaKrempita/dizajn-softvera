@@ -1,21 +1,27 @@
-package raf.draft.dsw.controller.state.concrete;
+package raf.draft.dsw.controller.stateactions;
 
-import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.CustomJPanel;
-import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseWheelEvent;
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 
-public class RotateState implements State {
+public class RotateRightAction extends AbstractStateAction {
+    public RotateRightAction() {
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.ALT_MASK));
+        putValue(SMALL_ICON, loadIcon("/images/rotate.png"));
+        putValue(NAME, "Rotate Right");
+        putValue(SHORT_DESCRIPTION, "Rotate Right");
+    }
+
     private Room room;
     private CustomJPanel panel;
 
     @Override
-    public void handleClick(MouseEvent e) {
+    public void actionPerformed(ActionEvent e) {
         panel = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = panel.getRoom();
         for(RoomElement roomElement: room.getFurniture())
@@ -27,8 +33,5 @@ public class RotateState implements State {
             }
         }
     }
-    @Override
-    public void handleScroll(MouseWheelEvent e) {
 
-    }
 }

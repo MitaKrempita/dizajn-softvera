@@ -11,13 +11,14 @@ public class StateBar extends JToolBar {
         setFloatable(false);
 
         add(am.getAddAction());
-        add(am.getCopyAction());
-        add(am.getDeleteAction());
-        add(am.getEditElementAction());
-        add(am.getMoveAction());
-        add(am.getPasteAction());
-        add(am.getResizeAction());
-        add(am.getRotateAction());
         add(am.getSelectAction());
+        add(am.getMoveAction());
+        add(am.getEditElementAction());
+        add(am.getResizeAction());
+        add(am.getRotateRightAction());
+        add(am.getRotateLeftAction());
+        add(am.getCopyAction());
+        add(am.getPasteAction());
+        add(am.getDeleteAction());
     }
 }

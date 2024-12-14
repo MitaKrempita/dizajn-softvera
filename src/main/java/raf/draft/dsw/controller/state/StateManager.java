@@ -15,7 +15,6 @@ public class StateManager {
     private EditRoomState editRoomState;
     private MoveState moveState;
     private ResizeState resizeState;
-    private RotateState rotateState;
     private SelectState selectState;
     private ZoomState zoomState;
 
@@ -31,7 +30,6 @@ public class StateManager {
         editRoomState = new EditRoomState();
         moveState = new MoveState();
         resizeState = new ResizeState();
-        rotateState = new RotateState();
         selectState = new SelectState();
         zoomState = new ZoomState();
         currentState = editRoomState;
@@ -65,9 +63,6 @@ public class StateManager {
         currentState = resizeState;
     }
 
-    public void setRotateState(){
-        currentState = rotateState;
-    }
     public void setSelectState(){
         currentState = selectState;
     }
