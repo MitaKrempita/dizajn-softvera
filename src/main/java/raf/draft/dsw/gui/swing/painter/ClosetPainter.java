@@ -10,6 +10,16 @@ import java.awt.*;
 public class ClosetPainter extends Painter{
     Closet closet;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
+    /*
+    Component selectedComponent = tabovi.getSelectedComponent();
+    if (selectedComponent instanceof JScrollPane) {
+                    JScrollPane scrollPane = (JScrollPane) selectedComponent;
+                    selectedTab = (CustomJPanel) scrollPane.getViewport().getView();
+                } else if (selectedComponent instanceof CustomJPanel) {
+                    selectedTab = (CustomJPanel) selectedComponent;
+                } else {
+                    throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+                } */
     private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
     public ClosetPainter(Closet closet)
     {

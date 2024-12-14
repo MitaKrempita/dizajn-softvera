@@ -1,6 +1,7 @@
 package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.controller.state.concrete.AddState;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.CustomJPanel;
@@ -25,8 +26,6 @@ public class AddAction extends AbstractStateAction {
     private JMenuItem selectedOption;
     private Room room;
 
-//    private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
-//    CustomJPanel selectedTab= (CustomJPanel) this.tabovi.getSelectedComponent();
     public AddAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_D, ActionEvent.ALT_MASK));
         putValue(SMALL_ICON, loadIcon("/images/add.png"));
@@ -38,105 +37,23 @@ public class AddAction extends AbstractStateAction {
     public void actionPerformed(ActionEvent e) {
         JButton sourceButton = (JButton) e.getSource();
         JPopupMenu popupMenu = new JPopupMenu();
-        popunjavanje(sourceButton,popupMenu);
-
+        populatePopupMenu(sourceButton, popupMenu);
         popupMenu.show(sourceButton, -popupMenu.getPreferredSize().width, sourceButton.getHeight() / 2);
-
         MainFrame.getInstance().getProjectView().startAddState();
-
     }
-    private void popunjavanje(JButton sourceButton, JPopupMenu popupMenu) {
+
+    private void populatePopupMenu(JButton sourceButton, JPopupMenu popupMenu) {
         for (int i = 0; i < Opcije.values().length; i++) {
             JMenuItem option = new JMenuItem(Opcije.values()[i].name());
             option.addActionListener(new ActionListener() {
+                @Override
                 public void actionPerformed(ActionEvent e) {
-                    try{
-                        MainFrame.getInstance().getProjectView().startAddState();
-                    } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(null, "Neispravan unos za širinu ili visinu!");
-                    }
+                    selectedOption = option;
+                    AddState.setSelectedOption(selectedOption);
+                    System.out.println("Selected option: " + selectedOption.getText());
                 }
             });
             popupMenu.add(option);
         }
     }
-//
-//    private void addingRoomElement(JMenuItem option, int width, int height) {
-//        DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
-//
-//
-//        if (selected != null) {
-//            DraftNode.DraftNodeType selectedType = selected.getDraftNode().getDraftNodeType();
-//            room = (Room) selected.getDraftNode();
-//
-//            if (selectedType == DraftNode.DraftNodeType.ROOM) {
-//                RoomElement element = null;
-//
-//                for (Opcije opcija : Opcije.values()) {
-//                    if (option.getText().equals(opcija.name())) {
-//                        try {
-//                            Class<? extends RoomElement> clazz = opcija.getRoomElementClass();
-//                            Constructor<? extends RoomElement> constructor = clazz.getConstructor(
-//                                    String.class, DraftNode.class, Point.class, Dimension.class, double.class);
-//                            int flag =0;
-//
-//                            for(RoomElement roomElement : room.furniture)
-//                            {
-//                                System.out.println("Uso");
-//
-//                                if (roomElement.getRectangle().intersects(new Rectangle( (int) (point.x * selectedTab.getZoomFactor()),
-//                                        (int) (point.y *selectedTab.getZoomFactor()),
-//                                        (int) ((width*selectedTab.getZoomFactor())/selectedTab.getRazlikaWid()),
-//                                        (int) ((height*selectedTab.getZoomFactor())/selectedTab.getRazlikaHei()))))  {
-//                                    System.out.println("Preklapa se");
-//                                    flag++;
-//                                }
-//
-//                            }
-//                            if(flag==0)
-//                            {
-//                                element = constructor.newInstance(
-//                                        "New Element" + random.nextInt(0, 50000), selected.getDraftNode(), new Point(
-//                                                (int) (point.x / selectedTab.getRazlikaX()),
-//                                                (int) (point.y / selectedTab.getRazlikaY())
-//                                        ),
-//                                        new Dimension(width, height), 0);
-//                                System.out.println(point);
-//                                System.out.println(element.getRectangle());
-//                            }
-//                            else System.out.println("PREKLAPA SE MAJMUNEEEE");
-//
-//
-//                        } catch (Exception ex) {
-//                            ex.printStackTrace();
-//                        }
-//                        break;
-//                    }
-//                }
-//
-//                if (element != null) {
-//                    element.setOpcije(Opcije.valueOf(option.getText()));
-//
-//                    int flag = 0;
-//                    for (int i = 0; i < room.furniture.size(); i++) {
-//                        if (room.furniture.get(i).equals(element)) {
-//                            flag++;
-//                        }
-//                    }
-//
-//                    if (flag == 0) {
-//                        room.furniture.add(element);
-//                    }
-//
-//                    MainFrame.getInstance().getDraftTree().addChild(selected, DraftNode.DraftNodeType.ROOM_ELEMENT);
-//                }
-//            } else {
-//                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
-//            }
-//        } else {
-//            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
-//        }
-//    }
-
 }
-

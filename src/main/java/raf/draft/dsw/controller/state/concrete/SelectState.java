@@ -33,7 +33,15 @@ public class SelectState implements State {
     public void handleClick(MouseEvent e) {
 
         tabovi = MainFrame.getInstance().getTabovi();
-        selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
+        Component selectedComponent = tabovi.getSelectedComponent();
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            selectedTab = (CustomJPanel) scrollPane.getViewport().getView();
+        } else if (selectedComponent instanceof CustomJPanel) {
+            selectedTab = (CustomJPanel) selectedComponent;
+        } else {
+            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+        }
         room = (Room) MainFrame.getInstance().getDraftTree().getSelectedNode().getDraftNode();
 
         if (mouseAdapter != null) {

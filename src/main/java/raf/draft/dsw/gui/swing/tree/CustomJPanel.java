@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.tree;
 
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.controller.RoomListener;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.painter.*;
@@ -60,12 +61,13 @@ public class CustomJPanel extends JPanel {
 
         Timer zoomStopTimer = new Timer(500, e -> stopZooming());
         zoomStopTimer.setRepeats(false);
-
+        this.addMouseListener(new RoomListener());
 
     }
 
     public CustomJPanel(Painter elementPainter) {
         this.elementPainter = elementPainter;
+        setLayout(null);
     }
 
     @Override
@@ -178,6 +180,7 @@ public class CustomJPanel extends JPanel {
     }
 private void handleMouseClicked(MouseEvent e) {
     if (isNovajlija()) {
+        System.out.println("uso odje");
         int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
         int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
         setDimension(new Dimension(width, height));

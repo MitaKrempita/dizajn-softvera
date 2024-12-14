@@ -6,6 +6,7 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 
@@ -22,7 +23,15 @@ public class RotateRightAction extends AbstractStateAction {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        panel = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        Component selectedComponent = MainFrame.getInstance().getTabovi().getSelectedComponent();
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            panel = (CustomJPanel) scrollPane.getViewport().getView();
+        } else if (selectedComponent instanceof CustomJPanel) {
+            panel = (CustomJPanel) selectedComponent;
+        } else {
+            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+        }
         room = panel.getRoom();
         for(RoomElement roomElement: room.getFurniture())
         {

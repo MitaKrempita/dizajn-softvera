@@ -7,6 +7,7 @@ import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.CustomJPanel;
 import raf.draft.dsw.model.nodes.DraftNode;
 
+import javax.swing.*;
 import java.awt.*;
 @Getter
 @Setter
@@ -29,7 +30,16 @@ public abstract class RoomElement extends DraftNode {
         this.rotation = rotation;
         this.opcije = opcije;
         this.isSelected = false;
-        selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        Component selectedComponent = MainFrame.getInstance().getTabovi().getSelectedComponent();
+
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            selectedTab = (CustomJPanel) scrollPane.getViewport().getView();
+        } else if (selectedComponent instanceof CustomJPanel) {
+            selectedTab = (CustomJPanel) selectedComponent;
+        } else {
+            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+        }
     }
     public void refreshRectangle() {
         rectangle = new Rectangle(

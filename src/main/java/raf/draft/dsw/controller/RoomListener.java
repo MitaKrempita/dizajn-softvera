@@ -21,7 +21,7 @@ public class RoomListener extends MouseAdapter {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        System.out.println("mouseClicked");
         projectView.getCurrentState().handleClick(e);
 
     }

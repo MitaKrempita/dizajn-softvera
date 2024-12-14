@@ -24,11 +24,22 @@ import java.util.Map;
 public class BathtubPainter extends Painter{
     private Bathtub bathtub;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
-    private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
+    private CustomJPanel selectedTab;
     private Room room;
 
     public BathtubPainter(Bathtub bathtub) {
         this.bathtub = bathtub;
+        Component selectedComponent = tabovi.getSelectedComponent();
+
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            selectedTab = (CustomJPanel) scrollPane.getViewport().getView();
+        } else if (selectedComponent instanceof CustomJPanel) {
+            selectedTab = (CustomJPanel) selectedComponent;
+        } else {
+            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+        }
+
         selectedTab.setElementPainter(this);
     }
     @Override

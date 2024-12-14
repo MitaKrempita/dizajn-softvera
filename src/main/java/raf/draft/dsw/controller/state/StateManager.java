@@ -22,17 +22,18 @@ public class StateManager {
         initStates();
     }
     private void initStates(){
-        addState = new AddState();
-        copyState = new CopyState();
-        pasteState = new PasteState();
-        deleteState = new DeleteState();
-        editElementState = new EditElementState();
-        editRoomState = new EditRoomState();
-        moveState = new MoveState();
-        resizeState = new ResizeState();
-        selectState = new SelectState();
-        zoomState = new ZoomState();
-        currentState = editRoomState;
+        this.addState = new AddState();
+        this.copyState = new CopyState();
+        this.pasteState = new PasteState();
+        this.deleteState = new DeleteState();
+        this.editElementState = new EditElementState();
+        this.editRoomState = new EditRoomState();
+        this.moveState = new MoveState();
+        this.resizeState = new ResizeState();
+        this.selectState = new SelectState();
+        this.zoomState = new ZoomState();
+        this.currentState = editRoomState;
+
     }
     public State getCurrentState(){
         return currentState;

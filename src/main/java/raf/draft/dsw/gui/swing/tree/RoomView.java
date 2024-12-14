@@ -52,7 +52,10 @@ public class RoomView extends JPanel implements ISubscriber {
                     String tabIme = unuce.getDraftNode().getName();
                     if (!daLiVecPostojiTab(tabIme)) {
                         CustomJPanel tab = new CustomJPanel(unuce.getDraftNode(),(Building) dete.getDraftNode(), new Dimension(1,1),true);
-                        tabovi.addTab(tabIme, tab);
+                        JScrollPane scrollPane = new JScrollPane(tab);
+                        scrollPane.setPreferredSize(new Dimension(800, 600));
+
+                        tabovi.addTab(tabIme, scrollPane);
                         tabovi.setBackgroundAt(j, buildingColor);
 
                     }
@@ -62,11 +65,15 @@ public class RoomView extends JPanel implements ISubscriber {
                 if (!daLiVecPostojiTab(dete.getDraftNode().getName())) {
                     String tabIme = dete.getDraftNode().getName();
                     CustomJPanel tab = new CustomJPanel(dete.getDraftNode(),null,new Dimension(0,0),true);
+                    JScrollPane scrollPane = new JScrollPane();
+
                     if (dete.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
                         dete.getDraftNode().getParent();
                         tab = new CustomJPanel(dete.getDraftNode(),(Building) dete.getDraftNode().getParent(),new Dimension(0,0),true);
+                        scrollPane = new JScrollPane(tab);
+                        scrollPane.setPreferredSize(new Dimension(800, 600));
                     }
-                    tabovi.addTab(tabIme, tab);
+                    tabovi.addTab(tabIme, scrollPane);
                     ObojiTabove();
                 }
             }
@@ -76,14 +83,22 @@ public class RoomView extends JPanel implements ISubscriber {
 
     public void ObojiTabove() {
         for (int i = 0; i < tabovi.getTabCount(); i++) {
-
             Component component = tabovi.getComponentAt(i);
-            CustomJPanel jp = (CustomJPanel) component;
-            if (jp.otac != null)
-                tabovi.setBackgroundAt(i, jp.otac.getColor());
-            else tabovi.setBackgroundAt(i, Color.white);
+            if (component instanceof JScrollPane) {
+                JScrollPane scrollPane = (JScrollPane) component;
+                Component viewportComponent = scrollPane.getViewport().getView();
+                if (viewportComponent instanceof CustomJPanel) {
+                    CustomJPanel jp = (CustomJPanel) viewportComponent;
+                    if (jp.otac != null) {
+                        tabovi.setBackgroundAt(i, jp.otac.getColor());
+                    } else {
+                        tabovi.setBackgroundAt(i, Color.white);
+                    }
+                }
+            }
         }
     }
+
     private Boolean daLiVecPostojiTab(String ime) {
         for (int i = 0; i < tabovi.getTabCount(); i++) {
             if (tabovi.getTitleAt(i).equals(ime)) {

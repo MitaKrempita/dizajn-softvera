@@ -94,7 +94,6 @@ public class ResizeState implements State {
 
                     newWidth = Math.max(newWidth, minWidth);
                     newHeight = Math.max(newHeight, minHeight);
-                    System.out.println(newHeight + "   " + newWidth);
 
                     roomElement.setDimension(new Dimension(newWidth, newHeight));
 

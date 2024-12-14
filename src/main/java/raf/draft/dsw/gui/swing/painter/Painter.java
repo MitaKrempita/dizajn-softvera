@@ -18,7 +18,17 @@ public abstract class Painter {
     public abstract void paint(Graphics2D g2D);
 
     public Graphics2D RotateDrawing(Graphics2D g2D, RoomElement model) {
-        panel = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        Component selectedComponent = MainFrame.getInstance().getTabovi().getSelectedComponent();
+
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            panel = (CustomJPanel) scrollPane.getViewport().getView();
+        } else if (selectedComponent instanceof CustomJPanel) {
+            panel = (CustomJPanel) selectedComponent;
+        } else {
+            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
+        }
+
         this.model = model;
         model.refreshRectangle();
         AffineTransform af = new AffineTransform();

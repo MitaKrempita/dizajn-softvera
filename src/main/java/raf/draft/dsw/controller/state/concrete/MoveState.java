@@ -3,10 +3,10 @@ package raf.draft.dsw.controller.state.concrete;
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.CustomJPanel;
-import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
@@ -20,11 +20,27 @@ public class MoveState implements State {
     private Room room;
     private CustomJPanel selectedTab;
     private java.util.List<Point> pravogaonici = new ArrayList<>();
+    private JScrollPane scrollPane;
+    private JTabbedPane tabovi;
+    JViewport viewport;
 
     @Override
     public void handleClick(MouseEvent e) {
 
-        selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        tabovi = MainFrame.getInstance().getTabovi();
+        Component selectedComponent = tabovi.getSelectedComponent();
+
+        if (selectedComponent instanceof JScrollPane) {
+            JScrollPane scrollPane = (JScrollPane) selectedComponent;
+            Component viewportComponent = scrollPane.getViewport().getView();
+
+            if (viewportComponent instanceof CustomJPanel) {
+                selectedTab = (CustomJPanel) viewportComponent;
+                selectedTab.setNovajlija(true);
+            }
+        }
+         viewport = (JViewport) selectedTab.getParent();
+         scrollPane = (JScrollPane) viewport.getParent();
         room = selectedTab.getRoom();
         for(RoomElement element : room.getFurniture()) {
             if(element.isSelected()) {
@@ -32,17 +48,17 @@ public class MoveState implements State {
                 pravogaonici.add(element.getLocation());
             }
         }
-//        if(selectedElements.isEmpty())
-//        {
-//            MoveRoom((ActionEvent) e);
-//        }
-//        else
-//        {
-//            MoveElement((ActionEvent) e);
-//        }
+        if(selectedElements.isEmpty())
+        {
+            MoveRoom(e);
+        }
+        else
+        {
+            MoveElement(e);
+        }
 
     }
-    public void MoveElement(ActionEvent e) {
+    public void MoveElement(MouseEvent e) {
         selectedTab.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent me) {
@@ -96,7 +112,7 @@ public class MoveState implements State {
             }
         });
     }
-    public void MoveRoom(ActionEvent e) {
+    public void MoveRoom(MouseEvent e) {
         selectedTab.addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent me) {
@@ -109,8 +125,6 @@ public class MoveState implements State {
                 if (isDragging) {
                     isDragging = false;
                     selectedTab.repaint();
-
-                    selectedElements.clear();
                 }
             }
         });
@@ -119,7 +133,17 @@ public class MoveState implements State {
             @Override
             public void mouseDragged(MouseEvent me) {
                 if (isDragging) {
+                    int deltaX = me.getX() - point.x;
+                    int deltaY = me.getY() - point.y;
 
+                    Point currentViewPosition = scrollPane.getViewport().getViewPosition();
+                    int newX = currentViewPosition.x - deltaX;
+                    int newY = currentViewPosition.y - deltaY;
+                    scrollPane.getViewport().setViewPosition(new Point(newX, newY));
+
+                    point = me.getPoint();
+
+                    selectedTab.repaint();
                 }
             }
         });
