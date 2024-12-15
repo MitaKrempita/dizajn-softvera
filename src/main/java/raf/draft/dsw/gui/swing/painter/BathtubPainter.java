@@ -5,7 +5,6 @@ import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Bathtub;
 
-import javax.swing.Painter;
 import javax.swing.*;
 import java.awt.*;
 

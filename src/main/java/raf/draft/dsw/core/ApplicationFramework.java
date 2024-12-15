@@ -1,12 +1,12 @@
 package raf.draft.dsw.core;
 
-import raf.draft.dsw.controller.messagegenerator.loggers.LoggerFactory;
+import lombok.Getter;
+import lombok.Setter;
 import raf.draft.dsw.controller.messagegenerator.MessageGenerator;
+import raf.draft.dsw.controller.messagegenerator.loggers.LoggerFactory;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.model.repository.DraftRoomExplorerImplementation;
 import raf.draft.dsw.model.repository.DraftRoomRepository;
-import lombok.Getter;
-import lombok.Setter;
 
 @Getter
 @Setter

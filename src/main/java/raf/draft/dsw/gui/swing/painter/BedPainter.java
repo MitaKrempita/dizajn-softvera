@@ -4,7 +4,6 @@ import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Bed;
 
-import javax.swing.Painter;
 import javax.swing.*;
 import java.awt.*;
 

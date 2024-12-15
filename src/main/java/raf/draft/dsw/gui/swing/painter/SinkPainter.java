@@ -4,10 +4,9 @@ import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Sink;
 
-import javax.swing.Painter;
 import java.awt.*;
 
-public class SinkPainter extends Painter {
+public class SinkPainter extends Painter{
     Sink sink;
     private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
     public SinkPainter(Sink sink)

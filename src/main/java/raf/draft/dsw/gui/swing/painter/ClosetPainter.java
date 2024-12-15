@@ -4,11 +4,10 @@ import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Closet;
 
-import javax.swing.Painter;
 import javax.swing.*;
 import java.awt.*;
 
-public class ClosetPainter extends Painter {
+public class ClosetPainter extends Painter{
     Closet closet;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
     private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();

@@ -4,11 +4,10 @@ import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Door;
 
-import javax.swing.Painter;
 import javax.swing.*;
 import java.awt.*;
 
-public class DoorPainter extends Painter {
+public class DoorPainter extends Painter{
 
     Door door;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
