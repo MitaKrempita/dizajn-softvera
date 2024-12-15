@@ -54,8 +54,8 @@ public class AddState implements State {
                 point = new Point((int) (e.getX() / selectedTab.getZoomFactor()), (int) (e.getY() / selectedTab.getZoomFactor()));
                 System.out.println(point);
 
-                String widthStr = JOptionPane.showInputDialog(null, "Unesite širinu elementa (cm)");
-                String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu elementa (cm)");
+                String widthStr = JOptionPane.showInputDialog(null, "Unesite širinu elementa");
+                String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu elementas");
 
                 try {
                     int width = Integer.parseInt(widthStr);
