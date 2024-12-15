@@ -2,13 +2,15 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,9 +20,8 @@ public class MoveState implements State {
     private Point point = null;
     private java.util.List<RoomElement> selectedElements = new ArrayList<>();
     private Room room;
-    private CustomJPanel selectedTab;
+    private RoomView selectedTab;
     private java.util.List<Point> pravogaonici = new ArrayList<>();
-    private JScrollPane scrollPane;
     private JTabbedPane tabovi;
     JViewport viewport;
 
@@ -29,18 +30,7 @@ public class MoveState implements State {
 
         tabovi = MainFrame.getInstance().getTabovi();
         Component selectedComponent = tabovi.getSelectedComponent();
-
-        if (selectedComponent instanceof JScrollPane) {
-            JScrollPane scrollPane = (JScrollPane) selectedComponent;
-            Component viewportComponent = scrollPane.getViewport().getView();
-
-            if (viewportComponent instanceof CustomJPanel) {
-                selectedTab = (CustomJPanel) viewportComponent;
-                selectedTab.setNovajlija(true);
-            }
-        }
-         viewport = (JViewport) selectedTab.getParent();
-         scrollPane = (JScrollPane) viewport.getParent();
+        selectedTab = (RoomView) tabovi.getSelectedComponent();
         room = selectedTab.getRoom();
         for(RoomElement element : room.getFurniture()) {
             if(element.isSelected()) {
@@ -92,6 +82,7 @@ public class MoveState implements State {
 
                         if (!checkCollision(element, newLocation)) {
                             element.setLocation(newLocation);
+
                         } else {
                             revertedElements.add(element);
 
@@ -135,30 +126,57 @@ public class MoveState implements State {
                 if (isDragging) {
                     int deltaX = me.getX() - point.x;
                     int deltaY = me.getY() - point.y;
-
-                    Point currentViewPosition = scrollPane.getViewport().getViewPosition();
-                    int newX = currentViewPosition.x - deltaX;
-                    int newY = currentViewPosition.y - deltaY;
-                    scrollPane.getViewport().setViewPosition(new Point(newX, newY));
-
+                    for (RoomElement element : room.getFurniture()) {
+                        Point currentLocation = element.getLocation();
+                        Point newLocation = new Point(currentLocation.x + deltaX, currentLocation.y + deltaY);
+                        element.setLocation(newLocation);
+                    }
+                    Rectangle2D bounds = selectedTab.getRootRect();
+                    selectedTab.getRootRect().setRect(bounds.getX()+ deltaX,bounds.getY()+deltaY,bounds.getWidth(),bounds.getHeight());
                     point = me.getPoint();
-
                     selectedTab.repaint();
                 }
             }
         });
     }
 
-    public void snapToEdges()
-    {
+    public void snapToEdges() {
+        int snapThreshold = 10;
+        int bufferDistance = 1;
 
+        for (RoomElement element : selectedElements) {
+            Rectangle elementRect = element.getRectangle();
+            Rectangle rootBounds = selectedTab.getRootRect().getBounds();
+
+            int elementX = elementRect.x;
+            int elementY = elementRect.y;
+            int elementWidth = elementRect.width;
+            int elementHeight = elementRect.height;
+            if (Math.abs(elementX - rootBounds.x) <= snapThreshold) {
+                element.setLocation(new Point(rootBounds.x + bufferDistance, elementY));
+            }
+            else if (Math.abs(elementX + elementWidth - rootBounds.x - rootBounds.width) <= snapThreshold) {
+                element.setLocation(new Point(rootBounds.x + rootBounds.width - elementWidth - bufferDistance, elementY));
+            }
+            if (Math.abs(elementY - rootBounds.y) <= snapThreshold) {
+                element.setLocation(new Point(elementX, rootBounds.y + bufferDistance));
+            }
+            else if (Math.abs(elementY + elementHeight - rootBounds.y - rootBounds.height) <= snapThreshold) {
+                element.setLocation(new Point(elementX, rootBounds.y + rootBounds.height - elementHeight - bufferDistance));
+            }
+        }
     }
+
     private boolean checkCollision(RoomElement movingElement, Point newLocation) {
         for (RoomElement otherElement : room.getFurniture()) {
             if (!otherElement.equals(movingElement)) {
                 if(otherElement.getRectangle().intersects(movingElement.getRectangle()))
                     return true;
             }
+        }
+        if(!selectedTab.getRootRect().contains(movingElement.getRectangle()))
+        {
+            return true;
         }
         return false;
     }

@@ -1,7 +1,8 @@
 package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Table;
 
 import java.awt.*;
@@ -9,7 +10,7 @@ import java.awt.geom.GeneralPath;
 
 public class TablePainter extends Painter {
     private Table table;
-    private CustomJPanel selectedTab= (CustomJPanel)  MainFrame.getInstance().getTabovi().getSelectedComponent();
+    private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
     public TablePainter(Table table)
     {
         this.table = table;

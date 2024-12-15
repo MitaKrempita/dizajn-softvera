@@ -3,7 +3,7 @@ package raf.draft.dsw.controller.actions;
 import com.sun.tools.javac.Main;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.messages.WarningCode;
@@ -74,7 +74,7 @@ public class RenameAction extends AbstractRoomAction {
     private void RenamingTab(String staroIme, String novoIme, DraftTreeItem selected) {
         for (int i = 0; i < MainFrame.getInstance().getTabovi().getTabCount(); i++) {
             if (MainFrame.getInstance().getTabovi().getTitleAt(i).equals(staroIme)) {
-                CustomJPanel currentPanel = (CustomJPanel) MainFrame.getInstance().getTabovi().getComponentAt(i);
+                RoomView currentPanel = (RoomView) MainFrame.getInstance().getTabovi().getComponentAt(i);
 
                 if (currentPanel != null) {
                     currentPanel.setName(novoIme);

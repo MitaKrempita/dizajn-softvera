@@ -2,7 +2,7 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
 import raf.draft.dsw.gui.swing.tree.RoomView;
 
 import javax.swing.*;
@@ -34,14 +34,14 @@ public class ZoomState implements State {
 
         zoomFactor = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoomFactor));
 
-        CustomJPanel selectedPanel = getSelectedPanel();
+        RoomView selectedPanel = getSelectedPanel();
         selectedPanel.setZoomFactor(zoomFactor);
         selectedPanel.repaint();
     }
 
-    private CustomJPanel getSelectedPanel() {
+    private RoomView getSelectedPanel() {
         JTabbedPane tabbedPane = MainFrame.getInstance().getTabovi();
-        return (CustomJPanel) tabbedPane.getSelectedComponent();
+        return (RoomView) tabbedPane.getSelectedComponent();
     }
 
 }

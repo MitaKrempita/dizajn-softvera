@@ -1,7 +1,7 @@
 package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Toilet;
 
 import java.awt.*;
@@ -9,7 +9,7 @@ import java.awt.*;
 public class ToiletPainter extends Painter{
 
     Toilet toilet;
-    private CustomJPanel selectedTab= (CustomJPanel)  MainFrame.getInstance().getTabovi().getSelectedComponent();
+    private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
     public ToiletPainter(Toilet toilet)
     {
         this.toilet = toilet;

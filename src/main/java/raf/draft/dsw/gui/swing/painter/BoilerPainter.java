@@ -1,7 +1,8 @@
 package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Boiler;
 
 import javax.swing.*;
@@ -10,7 +11,7 @@ import java.awt.*;
 public class BoilerPainter extends Painter {
     private Boiler boiler;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
-    private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
+    private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
     public BoilerPainter(Boiler boiler)
     {
         this.boiler = boiler;

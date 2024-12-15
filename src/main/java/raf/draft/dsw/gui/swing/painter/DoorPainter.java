@@ -1,7 +1,8 @@
 package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Door;
 
 import javax.swing.*;
@@ -11,7 +12,7 @@ public class DoorPainter extends Painter{
 
     Door door;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
-    private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
+    private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
     public DoorPainter(Door door)
     {
         this.door = door;

@@ -2,7 +2,7 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -14,13 +14,13 @@ import java.util.Iterator;
 
 public class DeleteState implements State {
 
-    private CustomJPanel selectedTab;
+    private RoomView selectedTab;
     private Room room;
 
 
     @Override
     public void handleClick(MouseEvent e) {
-        selectedTab = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        selectedTab = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = selectedTab.getRoom();
         int flag =0;
         for(RoomElement roomElement: room.getFurniture())

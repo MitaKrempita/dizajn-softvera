@@ -4,7 +4,8 @@ import raf.draft.dsw.Opcije;
 import raf.draft.dsw.controller.state.concrete.AddState;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -20,7 +21,7 @@ import java.util.Random;
 public class AddAction extends AbstractStateAction {
 
     private JTabbedPane tabovi;
-    private CustomJPanel selectedTab;
+    private RoomView selectedTab;
     private Random random = new Random();
     private Point point;
     private JMenuItem selectedOption;

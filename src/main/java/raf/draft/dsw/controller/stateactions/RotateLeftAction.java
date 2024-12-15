@@ -1,7 +1,8 @@
 package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
@@ -18,11 +19,11 @@ public class RotateLeftAction extends AbstractStateAction{
     }
 
     private Room room;
-    private CustomJPanel panel;
+    private RoomView panel;
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        panel = (CustomJPanel) MainFrame.getInstance().getTabovi().getSelectedComponent();
+        panel = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
         room = panel.getRoom();
         for(RoomElement roomElement: room.getFurniture())
         {

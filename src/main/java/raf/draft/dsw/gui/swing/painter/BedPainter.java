@@ -1,7 +1,7 @@
 package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.elements.Bed;
 
 import javax.swing.*;
@@ -10,7 +10,7 @@ import java.awt.*;
 public class BedPainter extends Painter {
     private Bed bed;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
-    private CustomJPanel selectedTab= (CustomJPanel) tabovi.getSelectedComponent();
+    private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
     public BedPainter(Bed bed)
     {
         this.bed = bed;

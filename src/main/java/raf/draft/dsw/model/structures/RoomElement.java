@@ -1,10 +1,11 @@
 package raf.draft.dsw.model.structures;
 
+import com.sun.tools.javac.Main;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.Opcije;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.nodes.DraftNode;
 
 import javax.swing.*;
@@ -18,7 +19,7 @@ public abstract class RoomElement extends DraftNode {
     double rotation = 0;
     Rectangle rectangle;
     boolean isSelected;
-    CustomJPanel selectedTab;
+    RoomView selectedTab;
 
     public RoomElement(String name, DraftNode parent) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
@@ -30,16 +31,8 @@ public abstract class RoomElement extends DraftNode {
         this.rotation = rotation;
         this.opcije = opcije;
         this.isSelected = false;
-        Component selectedComponent = MainFrame.getInstance().getTabovi().getSelectedComponent();
+        selectedTab = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
 
-        if (selectedComponent instanceof JScrollPane) {
-            JScrollPane scrollPane = (JScrollPane) selectedComponent;
-            selectedTab = (CustomJPanel) scrollPane.getViewport().getView();
-        } else if (selectedComponent instanceof CustomJPanel) {
-            selectedTab = (CustomJPanel) selectedComponent;
-        } else {
-            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
-        }
     }
     public void refreshRectangle() {
         rectangle = new Rectangle(
@@ -48,5 +41,6 @@ public abstract class RoomElement extends DraftNode {
                 (int) ((getDimension().width*selectedTab.getZoomFactor())/selectedTab.getRazlikaWid()),
                 (int) ((getDimension().height*selectedTab.getZoomFactor())/selectedTab.getRazlikaHei()));
     }
+
 }
 

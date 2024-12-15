@@ -2,7 +2,7 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -19,7 +19,7 @@ public class ResizeState implements State {
     private boolean isResizing;
     private Room room;
     private JTabbedPane tabovi;
-    private CustomJPanel selectedTab;
+    private RoomView selectedTab;
     private RoomElement roomElement;
 
     private MouseAdapter mouseAdapter;
@@ -35,7 +35,7 @@ public class ResizeState implements State {
 
 
         tabovi = MainFrame.getInstance().getTabovi();
-        selectedTab = (CustomJPanel) tabovi.getSelectedComponent();
+        selectedTab = (RoomView) tabovi.getSelectedComponent();
         room = (Room) MainFrame.getInstance().getDraftTree().getSelectedNode().getDraftNode();
         if (mouseAdapter != null) {
             selectedTab.removeMouseListener(mouseAdapter);

@@ -1,7 +1,8 @@
 package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.gui.swing.MainFrame;
-import raf.draft.dsw.gui.swing.tree.CustomJPanel;
+
+import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 
@@ -19,25 +20,24 @@ public class RotateRightAction extends AbstractStateAction {
     }
 
     private Room room;
-    private CustomJPanel panel;
+    private RoomView panel;
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Component selectedComponent = MainFrame.getInstance().getTabovi().getSelectedComponent();
-        if (selectedComponent instanceof JScrollPane) {
-            JScrollPane scrollPane = (JScrollPane) selectedComponent;
-            panel = (CustomJPanel) scrollPane.getViewport().getView();
-        } else if (selectedComponent instanceof CustomJPanel) {
-            panel = (CustomJPanel) selectedComponent;
-        } else {
-            throw new IllegalStateException("Selected component is not a JScrollPane or CustomJPanel.");
-        }
+        panel = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
+
         room = panel.getRoom();
         for(RoomElement roomElement: room.getFurniture())
         {
             if(roomElement.isSelected())
             {
                 roomElement.setRotation(roomElement.getRotation() + (90* (Math.PI / 180)));
+                double radiants = Math.toRadians(roomElement.getRotation());
+                System.out.println(roomElement.getRectangle());
+                roomElement.setLocation(new Point((int) (roomElement.getLocation().x*Math.cos(radiants)-roomElement.getLocation().y*Math.sin(radiants))
+                        ,  (int) ((roomElement.getLocation().x*Math.sin(radiants))-roomElement.getLocation().y*Math.cos(radiants))));
+                roomElement.setDimension(new Dimension(roomElement.getDimension().height,roomElement.getDimension().width));
+                roomElement.refreshRectangle();
 
             }
         }
