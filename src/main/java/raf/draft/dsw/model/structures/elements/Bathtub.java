@@ -17,7 +17,7 @@ public class Bathtub extends RoomElement implements Prototype {
 
     @Override
     public Prototype clone() {
-        return new Bathtub(this.getName(),this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
+        return new Bathtub(this.getName(), this.getParent(), this.getLocation(), this.getDimension(), this.getRotation());
     }
 
 }

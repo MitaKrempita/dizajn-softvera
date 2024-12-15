@@ -22,7 +22,7 @@ import java.awt.image.renderable.RenderableImage;
 import java.text.AttributedCharacterIterator;
 import java.util.Map;
 
-public class BathtubPainter extends Painter{
+public class BathtubPainter extends Painter {
     private Bathtub bathtub;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
     private RoomView selectedTab;
@@ -34,22 +34,22 @@ public class BathtubPainter extends Painter{
 
         selectedTab.setElementPainter(this);
     }
+
     @Override
     public void paint(Graphics2D g2D) {
         int x = Math.round(bathtub.getLocation().x * selectedTab.getRazlikaX());
-        int y =Math.round(bathtub.getLocation().y* selectedTab.getRazlikaY());
-        int width = Math.round(bathtub.getDimension().width/ selectedTab.getRazlikaWid());
-        int height = Math.round(bathtub.getDimension().height/ selectedTab.getRazlikaHei());
+        int y = Math.round(bathtub.getLocation().y * selectedTab.getRazlikaY());
+        int width = Math.round(bathtub.getDimension().width / selectedTab.getRazlikaWid());
+        int height = Math.round(bathtub.getDimension().height / selectedTab.getRazlikaHei());
         g2D.drawRect(x, y, width, height);
 
 
-        g2D.drawOval(x+width/4, y+height/8, width/2, (3*height)/4);
+        g2D.drawOval(x + width / 4, y + height / 8, width / 2, (3 * height) / 4);
         if (selectedTab != null) {
             selectedTab.repaint();
         }
 
     }
-
 
 
 }

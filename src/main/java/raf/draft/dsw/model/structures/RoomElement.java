@@ -13,13 +13,13 @@ import java.awt.*;
 @Getter
 @Setter
 public abstract class RoomElement extends DraftNode {
-    Opcije opcije;
-    Point location = new Point();
-    Dimension dimension = new Dimension();
-    double rotation = 0;
-    Rectangle rectangle;
-    boolean isSelected;
-    RoomView selectedTab;
+    private Opcije opcije;
+    private Point location = new Point();
+    private Dimension dimension = new Dimension();
+    private double rotation = 0;
+    private Rectangle rectangle;
+    private boolean isSelected;
+    private RoomView selectedTab;
 
     public RoomElement(String name, DraftNode parent) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);

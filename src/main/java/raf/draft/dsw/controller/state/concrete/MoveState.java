@@ -23,13 +23,13 @@ public class MoveState implements State {
     private RoomView selectedTab;
     private java.util.List<Point> pravogaonici = new ArrayList<>();
     private JTabbedPane tabovi;
-    JViewport viewport;
+    private MouseAdapter mouseAdapter;
+    private MouseMotionAdapter mouseMotionAdapter;
 
     @Override
     public void handleClick(MouseEvent e) {
 
         tabovi = MainFrame.getInstance().getTabovi();
-        Component selectedComponent = tabovi.getSelectedComponent();
         selectedTab = (RoomView) tabovi.getSelectedComponent();
         room = selectedTab.getRoom();
         for(RoomElement element : room.getFurniture()) {
@@ -48,8 +48,12 @@ public class MoveState implements State {
         }
 
     }
-    public void MoveElement(MouseEvent e) {
-        selectedTab.addMouseListener(new MouseAdapter() {
+
+    private void MoveElement(MouseEvent e) {
+        selectedTab.removeMouseListener(mouseAdapter);
+        selectedTab.removeMouseMotionListener(mouseMotionAdapter);
+
+        mouseAdapter = new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent me) {
                 point = me.getPoint();
@@ -68,8 +72,9 @@ public class MoveState implements State {
                     pravogaonici.clear();
                 }
             }
-        });
-        selectedTab.addMouseMotionListener(new MouseMotionAdapter() {
+        };
+
+        mouseMotionAdapter = new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent me) {
                 if (isDragging) {
@@ -101,10 +106,16 @@ public class MoveState implements State {
                 }
 
             }
-        });
+        };
+        selectedTab.addMouseListener(mouseAdapter);
+        selectedTab.addMouseMotionListener(mouseMotionAdapter);
+
     }
-    public void MoveRoom(MouseEvent e) {
-        selectedTab.addMouseListener(new MouseAdapter() {
+    private void MoveRoom(MouseEvent e) {
+        selectedTab.removeMouseListener(mouseAdapter);
+        selectedTab.removeMouseMotionListener(mouseMotionAdapter);
+
+        mouseAdapter = new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent me) {
                 point = me.getPoint();
@@ -118,9 +129,9 @@ public class MoveState implements State {
                     selectedTab.repaint();
                 }
             }
-        });
+        };
 
-        selectedTab.addMouseMotionListener(new MouseMotionAdapter() {
+        mouseMotionAdapter = new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent me) {
                 if (isDragging) {
@@ -137,10 +148,13 @@ public class MoveState implements State {
                     selectedTab.repaint();
                 }
             }
-        });
+        };
+
+        selectedTab.addMouseListener(mouseAdapter);
+        selectedTab.addMouseMotionListener(mouseMotionAdapter);
     }
 
-    public void snapToEdges() {
+    private void snapToEdges() {
         int snapThreshold = 10;
         int bufferDistance = 1;
 
