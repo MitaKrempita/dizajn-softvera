@@ -3,7 +3,6 @@ package raf.draft.dsw.gui.swing;
 import raf.draft.dsw.controller.actions.ActionManager;
 
 import javax.swing.*;
-import java.awt.event.KeyEvent;
 
 public class MyToolBar extends JToolBar {
     public MyToolBar(ActionManager am){

@@ -1,12 +1,10 @@
 package raf.draft.dsw.gui.swing.tree.controller;
 
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellEditor;
 import javax.swing.tree.DefaultTreeCellRenderer;
-import javax.swing.tree.TreeCellEditor;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -42,21 +40,21 @@ public class DraftTreeCellEditor extends DefaultTreeCellEditor implements Action
 
 
 
-    public void actionPerformed(ActionEvent e){
+    public void actionPerformed(ActionEvent e) {
         if (!(clickedOn instanceof DraftTreeItem)) {
             return;
         }
 
         DraftTreeItem clicked = (DraftTreeItem) clickedOn;
+        if (clicked.getParent().equals(null)) {
+//            return;
+//        }
+            clicked.setName(e.getActionCommand());
 //        if(clicked.getParent().equals(null)){
 //            return;
 //        }
-        clicked.setName(e.getActionCommand());
-//        if(clicked.getParent().equals(null)){
-//            return;
-//        }
+        }
+
+
     }
-
-
-
 }

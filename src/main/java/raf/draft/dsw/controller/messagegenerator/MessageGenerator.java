@@ -1,20 +1,19 @@
 package raf.draft.dsw.controller.messagegenerator;
 
-import raf.draft.dsw.controller.messagegenerator.loggers.ConsoleLogger;
-import raf.draft.dsw.controller.messagegenerator.loggers.FileLogger;
-import raf.draft.dsw.controller.observer.IPublisher;
-import raf.draft.dsw.controller.observer.ISubscriber;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import lombok.Getter;
 import lombok.Setter;
+import raf.draft.dsw.controller.messagegenerator.loggers.ConsoleLogger;
+import raf.draft.dsw.controller.messagegenerator.loggers.FileLogger;
+import raf.draft.dsw.controller.messagegenerator.loggers.LoggerFactory;
+import raf.draft.dsw.controller.observer.IPublisher;
+import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.messages.Message;
-import raf.draft.dsw.controller.messagegenerator.loggers.LoggerFactory;
 import raf.draft.dsw.model.messages.WarningCode;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -65,19 +64,19 @@ public class MessageGenerator implements IPublisher {
         String messageText = warningCodeChecker.checkWarningCode(warningCode);
 
         Message message = new Message(messageText, Message.MessageType.WARNING);
-        mainFrame.updateSubscribers(message.toString());
+        mainFrame.updateSubscriber(message.toString());
     }
     public void generateMessage(WarningCode warningCode,String extraDetails) {
         String messageText = warningCodeChecker.checkWarningCode(warningCode);
 
         Message message = new Message(messageText + " " + extraDetails, Message.MessageType.WARNING);
-        mainFrame.updateSubscribers(message.toString());
+        mainFrame.updateSubscriber(message.toString());
     }
 
 
     public void generateMessage(String messageText) {
         Message message = new Message(messageText, Message.MessageType.INFO);
-        mainFrame.updateSubscribers(message.toString());
+        mainFrame.updateSubscriber(message.toString());
     }
 
     @Override
@@ -93,7 +92,7 @@ public class MessageGenerator implements IPublisher {
     @Override
     public void notifySubscribers(String subscriberMessage) {
         for (ISubscriber subscriber : subscribers) {
-            subscriber.updateSubscribers(subscriberMessage);
+            subscriber.updateSubscriber(subscriberMessage);
         }
     }
 

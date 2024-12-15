@@ -26,7 +26,8 @@ public abstract class DraftNode {
         PROJECT_EXPLORER,
         PROJECT,
         BUILDING,
-        ROOM
+        ROOM,
+        ROOM_ELEMENT
 
     }
 

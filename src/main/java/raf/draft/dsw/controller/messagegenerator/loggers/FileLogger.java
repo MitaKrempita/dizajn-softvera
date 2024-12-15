@@ -1,11 +1,13 @@
 package raf.draft.dsw.controller.messagegenerator.loggers;
 
-import java.io.*;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class FileLogger implements Logger {
 
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("log.txt",true))) {
             writer.write(subscriberMessage +'\n');

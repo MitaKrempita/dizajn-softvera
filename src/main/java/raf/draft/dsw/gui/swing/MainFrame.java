@@ -7,9 +7,6 @@ import raf.draft.dsw.controller.observer.ISubscriber;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.tree.*;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.nodes.DraftNode;
-import raf.draft.dsw.model.structures.Building;
-import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
 
 import javax.swing.*;
@@ -34,6 +31,7 @@ public class MainFrame extends JFrame implements ISubscriber {
     private ProjectView projectView;
     private RoomView roomView;
 
+
     private MainFrame() {
         this.actionManager = new ActionManager();
         this.draftTree = new DraftTreeImplementation();
@@ -43,6 +41,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         this.objekatLabel = new JLabel("Objekat:");
         this.projectView = new ProjectView(projectLabel,objekatLabel,autorLabel);
         this.roomView = new RoomView(tabovi);
+
     }
 
     public static MainFrame getInstance() {
@@ -59,13 +58,14 @@ public class MainFrame extends JFrame implements ISubscriber {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         JPanel paneliLabeli = new JPanel(new GridLayout(2, 2, 10, 0));
-
+        StateBar statePanel = new StateBar(actionManager);
         JPanel desni = new JPanel(new BorderLayout());
         paneliLabeli.add(projectLabel);
         paneliLabeli.add(objekatLabel);
         paneliLabeli.add(autorLabel);
         desni.add(tabovi, BorderLayout.CENTER);
         desni.add(paneliLabeli, BorderLayout.SOUTH);
+        desni.add(statePanel,BorderLayout.EAST);
 
         Toolkit kit = Toolkit.getDefaultToolkit();
         Dimension screenSize = kit.getScreenSize();
@@ -81,6 +81,7 @@ public class MainFrame extends JFrame implements ISubscriber {
 
         MyToolBar toolBar = new MyToolBar(actionManager);
         add(toolBar, BorderLayout.NORTH);
+
 
 
         JTree projectExplorer = draftTree.generateTree(ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer());
@@ -155,7 +156,7 @@ public class MainFrame extends JFrame implements ISubscriber {
         tree.collapsePath(path);
     }
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
         if (subscriberMessage.contains("ERROR")) {
             JOptionPane.showMessageDialog(null, subscriberMessage, "Error", JOptionPane.ERROR_MESSAGE);
         } else if (subscriberMessage.contains("WARNING")) {

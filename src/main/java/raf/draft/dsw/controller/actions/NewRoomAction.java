@@ -12,7 +12,7 @@ import java.awt.event.KeyEvent;
 
 public class NewRoomAction extends AbstractRoomAction{
     public NewRoomAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/novaSoba.png"));
         putValue(NAME, "New Room");
         putValue(SHORT_DESCRIPTION, "New Room");

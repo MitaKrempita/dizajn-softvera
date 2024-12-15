@@ -1,7 +1,5 @@
 package raf.draft.dsw.controller.actions;
 
-import com.sun.tools.javac.Main;
-import raf.draft.dsw.controller.observer.IPublisher;
 import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
@@ -16,7 +14,7 @@ import java.awt.event.KeyEvent;
 
 public class AutorAction extends AbstractRoomAction {
     public AutorAction() {
-        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+        putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
         putValue(SMALL_ICON, loadIcon("/images/author.png"));
         putValue(NAME, "Autor Name");
         putValue(SHORT_DESCRIPTION, "Autor Name");

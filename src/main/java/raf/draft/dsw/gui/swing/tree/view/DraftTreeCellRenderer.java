@@ -1,13 +1,11 @@
 package raf.draft.dsw.gui.swing.tree.view;
 
+import lombok.NoArgsConstructor;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
-import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.ProjectExplorer;
-import raf.draft.dsw.model.structures.*;
-
-import lombok.NoArgsConstructor;
+import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import javax.swing.tree.DefaultTreeCellRenderer;

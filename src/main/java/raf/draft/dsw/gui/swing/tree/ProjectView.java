@@ -1,27 +1,61 @@
 package raf.draft.dsw.gui.swing.tree;
 
 import raf.draft.dsw.controller.observer.ISubscriber;
+import raf.draft.dsw.controller.state.*;
+import raf.draft.dsw.controller.state.StateManager;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Project;
 
 import javax.swing.*;
-import java.awt.*;
 
 public class ProjectView extends JPanel implements ISubscriber {
     private JLabel projectLabel;
     private JLabel objekatLabel;
     private JLabel autorLabel;
+    private StateManager stateManager;
 
     public ProjectView(JLabel projectLabel, JLabel objekatLabel, JLabel autorLabel) {
         this.projectLabel = projectLabel;
         this.objekatLabel = objekatLabel;
         this.autorLabel = autorLabel;
+        this.stateManager = new StateManager();
     }
 
+
+    public State getCurrentState(){
+        return stateManager.getCurrentState();
+    }
+    public void startAddState(){
+        System.out.println("mjau");
+        this.stateManager.setAddState();
+    }
+    public void startDeleteState(){
+        this.stateManager.setDeleteState();
+    }
+    public void startEditElementState(){
+        this.stateManager.setEditElementState();
+    }
+    public void startEditRoomState(){
+        this.stateManager.setEditRoomState();
+    }
+    public void startMoveState(){
+        this.stateManager.setMoveState();
+    }
+    public void startResizeState(){
+        this.stateManager.setResizeState();
+    }
+    public void startSelectState(){
+        this.stateManager.setSelectState();
+    }
+    public void startZoomState(){
+        this.stateManager.setZoomState();
+    }
+
+
     @Override
-    public void updateSubscribers(String subscriberMessage) {
+    public void updateSubscriber(String subscriberMessage) {
         if (subscriberMessage.contains("Update on")) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             if (selected.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
