@@ -1,6 +1,7 @@
 package raf.draft.dsw.controller.stateactions;
 
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.tree.RoomView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -15,6 +16,6 @@ public class PasteAction extends AbstractStateAction {
     }
     @Override
     public void actionPerformed(ActionEvent e) {
-        MainFrame.getInstance().getProjectView().startPasteState();
+        MainFrame.getInstance().getRoomView().pasteCopiedItems();
     }
 }

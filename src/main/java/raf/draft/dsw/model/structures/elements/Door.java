@@ -9,13 +9,16 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Door extends RoomElement implements Prototype {
+
+    private static int counter = 0;
+
     public Door(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
-        super(name, parent, location, dimension, rotation, Opcije.Door);
+        super(name + (counter++), parent, location, dimension, rotation, Opcije.Door);
         DoorPainter doorPainter = new DoorPainter(this);
     }
 
     @Override
     public Prototype clone() {
-        return new Door(this.getName(),this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
+        return new Door(this.getName()+"-",this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
     }
 }

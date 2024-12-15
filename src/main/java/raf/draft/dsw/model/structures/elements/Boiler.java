@@ -10,13 +10,14 @@ import java.awt.*;
 
 public class Boiler extends RoomElement implements Prototype {
 
+    private static int counter = 0;
     public Boiler(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
-        super(name, parent, location, dimension, rotation, Opcije.Boiler);
+        super(name + (counter++), parent, location, dimension, rotation, Opcije.Boiler);
         BoilerPainter boilerPainter = new BoilerPainter(this);
     }
 
     @Override
     public Prototype clone() {
-        return new Boiler(this.getName(),this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
+        return new Boiler(this.getName()+"-",this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
     }
 }

@@ -9,13 +9,16 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Sink extends RoomElement implements Prototype {
+
+    private static int counter = 0;
+
     public Sink(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
-        super(name, parent, location, dimension, rotation, Opcije.Sink);
+        super(name + (counter++), parent, location, dimension, rotation, Opcije.Sink);
         SinkPainter sinkPainter = new SinkPainter(this);
     }
 
     @Override
     public Prototype clone() {
-        return new Sink(this.getName(),this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
+        return new Sink(this.getName()+"-",this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
     }
 }

@@ -37,12 +37,8 @@ public class ResizeState implements State {
         tabovi = MainFrame.getInstance().getTabovi();
         selectedTab = (RoomView) tabovi.getSelectedComponent();
         room = (Room) MainFrame.getInstance().getDraftTree().getSelectedNode().getDraftNode();
-        if (mouseAdapter != null) {
-            selectedTab.removeMouseListener(mouseAdapter);
-        }
-        if (mouseMotionAdapter != null) {
-            selectedTab.removeMouseMotionListener(mouseMotionAdapter);
-        }
+        selectedTab.removeMouseListener(mouseAdapter);
+        selectedTab.removeMouseMotionListener(mouseMotionAdapter);
 
         mouseAdapter = new MouseAdapter() {
             @Override
@@ -55,8 +51,8 @@ public class ResizeState implements State {
                 for (RoomElement roomElement1 : room.getFurniture()) {
                     Rectangle bounds = roomElement1.getRectangle();
                     if (bounds.contains(pressPoint) &&
-                            Math.abs(pressPoint.x - (bounds.x + bounds.width)) <= 20 &&
-                            Math.abs(pressPoint.y - (bounds.y + bounds.height)) <= 20 && roomElement1.isSelected()) {
+                            Math.abs(pressPoint.x - (bounds.x + bounds.width)) <= 40 &&
+                            Math.abs(pressPoint.y - (bounds.y + bounds.height)) <= 40 && roomElement1.isSelected()) {
                         isResizing = true;
                         roomElement = roomElement1;
                         break;

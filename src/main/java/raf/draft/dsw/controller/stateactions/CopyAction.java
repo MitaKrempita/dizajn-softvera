@@ -16,7 +16,7 @@ public class CopyAction extends AbstractStateAction {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        MainFrame.getInstance().getProjectView().startCopyState();
+        MainFrame.getInstance().getRoomView().copySelectedItems();
 
     }
 }

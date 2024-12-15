@@ -9,13 +9,16 @@ import raf.draft.dsw.model.structures.RoomElement;
 import java.awt.*;
 
 public class Table extends RoomElement implements Prototype {
+
+    private static int counter = 0;
+
     public Table(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
-        super(name, parent, location, dimension, rotation, Opcije.Table);
+        super(name + (counter++), parent, location, dimension, rotation, Opcije.Table);
         TablePainter tablePainter = new TablePainter(this);
     }
 
     @Override
     public Prototype clone() {
-        return new Table(this.getName(),this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
+        return new Table(this.getName()+"-",this.getParent(),this.getLocation(),this.getDimension(),this.getRotation());
     }
 }

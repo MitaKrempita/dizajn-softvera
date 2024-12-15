@@ -32,12 +32,6 @@ public class ProjectView extends JPanel implements ISubscriber {
         System.out.println("mjau");
         this.stateManager.setAddState();
     }
-    public void startCopyState(){
-        this.stateManager.setCopyState();
-    }
-    public void startPasteState(){
-        this.stateManager.setPasteState();
-    }
     public void startDeleteState(){
         this.stateManager.setDeleteState();
     }

@@ -12,6 +12,8 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Building;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
+import raf.draft.dsw.model.structures.elements.*;
+import raf.draft.dsw.model.structures.elements.Prototype;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,45 +24,41 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+
 @Getter
 @Setter
 public class RoomView extends JPanel implements ISubscriber {
     private JTabbedPane tabovi;
     private Building otac;
-    public Room room;
+    private Room room;
     private Dimension dimension;
     private boolean novajlija;
     private Painter elementPainter;
     private List<Painter> elementPainters = new ArrayList<>();
-    private float razlikaWid=0,razlikaHei=0;
-    private float razlikaX=1,razlikaY=1;
-    int prevHeight =1;
-    int prevWidth =1;
-    int flag=0;
+    private float razlikaWid = 0, razlikaHei = 0;
+    private float razlikaX = 1, razlikaY = 1;
+    private int prevHeight = 1;
+    private int prevWidth = 1;
+    private int flag = 0;
     private HashMap<Painter, RoomElement> hashMap = new HashMap<>();
     private Rectangle rectangle;
     private float zoomFactor = 1.0f;
     private Rectangle2D rootRect;
+    private List<Prototype> copiedItems;
+    private final int pasteOffset = 20;
+
     public RoomView(JTabbedPane tabovi) {
         this.tabovi = tabovi;
     }
+
     public RoomView(DraftNode odabran, Building otac, Dimension dimension, boolean novajlija) {
         this.otac = otac;
         this.dimension = dimension;
         this.novajlija = novajlija;
-        this.room =(Room)odabran;
-        this.rectangle= new Rectangle();
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                repaint();
-                handleMouseClicked(e);
-            }
-        });
-
+        this.room = (Room) odabran;
+        this.rectangle = new Rectangle();
 
         addMouseWheelListener(this::handleZoom);
-
         Timer zoomStopTimer = new Timer(500, e -> stopZooming());
         zoomStopTimer.setRepeats(false);
         this.addMouseListener(new RoomListener());
@@ -80,12 +78,10 @@ public class RoomView extends JPanel implements ISubscriber {
         Graphics2D g2DZoom = (Graphics2D) g2D.create();
         g2DZoom.scale(zoomFactor, zoomFactor);
         if (elementPainter != null) {
-            if(!elementPainters.contains(elementPainter))
-            {
+            if (!elementPainters.contains(elementPainter)) {
                 elementPainters.add(elementPainter);
-                if(!hashMap.containsKey(elementPainter))
-                {
-                    hashMap.put(elementPainter,room.furniture.getLast());
+                if (!hashMap.containsKey(elementPainter)) {
+                    hashMap.put(elementPainter, room.furniture.getLast());
                 }
             }
         }
@@ -114,38 +110,36 @@ public class RoomView extends JPanel implements ISubscriber {
         g2DZoom.dispose();
 
     }
-    public void Border(Graphics2D g2D)
-    {
+
+    public void Border(Graphics2D g2D) {
         int panelWidth = getWidth();
         int panelHeight = getHeight();
         int w = dimension.width;
         int h = dimension.height;
-        if(getHeight()!=0 && getWidth()!=0 && flag==0)
-        {
+        if (getHeight() != 0 && getWidth() != 0 && flag == 0) {
             flag++;
-            prevHeight=getHeight();
-            prevWidth=getWidth();
+            prevHeight = getHeight();
+            prevWidth = getWidth();
         }
         float actualW = 0, actualH = 0;
-        int flag=0;
+        int flag = 0;
         if (w == h) {
             actualW = 1;
             actualH = 1;
         } else if (w < h) {
-            actualW = (float)w / (float)h;
-            flag=1;
-        }
-        else{
-            actualH = (float)h / (float)w;
+            actualW = (float) w / (float) h;
+            flag = 1;
+        } else {
+            actualH = (float) h / (float) w;
             flag = 2;
         }
         if (flag == 2)
             actualW = 1;
-        else if (flag == 1){
+        else if (flag == 1) {
             actualH = 1;
         }
-        float rectWidth = Math.round(panelWidth*actualW);
-        float rectHeight = Math.round(panelHeight*actualH);
+        float rectWidth = Math.round(panelWidth * actualW);
+        float rectHeight = Math.round(panelHeight * actualH);
 
         float x = (panelWidth - rectWidth) / 2;
         float y = (panelHeight - rectHeight) / 2;
@@ -155,19 +149,20 @@ public class RoomView extends JPanel implements ISubscriber {
 
         g2D.setColor(Color.BLACK);
         g2D.draw(rootRect);
-        razlikaHei=h/rectHeight;
-        razlikaWid = w/rectWidth;
-        razlikaX= (float) getWidth() /prevWidth;
-        razlikaY= (float) getHeight() /prevHeight;
-        rectangle.setBounds((int) x,(int)y,(int)rectWidth,(int)rectHeight);
+        razlikaHei = h / rectHeight;
+        razlikaWid = w / rectWidth;
+        razlikaX = (float) getWidth() / prevWidth;
+        razlikaY = (float) getHeight() / prevHeight;
+        rectangle.setBounds((int) x, (int) y, (int) rectWidth, (int) rectHeight);
 
     }
+
     public void updatePanelWithNewRoom(DraftNode newRoom, Building parentBuilding) {
         this.room = (Room) newRoom;
         this.otac = parentBuilding;
         repaint();
     }
-    //TODO: zoom u painter
+
     private void handleZoom(MouseWheelEvent e) {
         int notches = e.getWheelRotation();
 
@@ -181,38 +176,152 @@ public class RoomView extends JPanel implements ISubscriber {
         adjustRoomElements();
         repaint();
     }
-    private void handleMouseClicked(MouseEvent e) {
-        if (isNovajlija()) {
-            System.out.println("uso odje");
-            int width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu"));
-            int height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu"));
-            setDimension(new Dimension(width, height));
-            ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Provera popunjenosti" + this);
-            repaint();
-        }
-        setNovajlija(false);
+
+
+    private void stopZooming() {
     }
-    private void  stopZooming()
-    {}
+
     private void adjustRoomElements() {
         for (RoomElement roomElement : room.getFurniture()) {
-            roomElement.setRectangle(new Rectangle((int)(roomElement.getLocation().x*zoomFactor*getRazlikaX()), (int) (roomElement.getLocation().y*zoomFactor*getRazlikaY())
-                    , (int) ((roomElement.getDimension().width*zoomFactor)/getRazlikaWid()), (int) ((roomElement.getDimension().height*zoomFactor)/getRazlikaHei())));
+            roomElement.setRectangle(new Rectangle((int) (roomElement.getLocation().x * zoomFactor * getRazlikaX()), (int) (roomElement.getLocation().y * zoomFactor * getRazlikaY())
+                    , (int) ((roomElement.getDimension().width * zoomFactor) / getRazlikaWid()), (int) ((roomElement.getDimension().height * zoomFactor) / getRazlikaHei())));
             System.out.println(roomElement.getRectangle() + " " + roomElement);
         }
     }
 
 
 
-@Override
+    public void copySelectedItems() {
+        copiedItems = new ArrayList<>();
+        List<RoomElement> selectedFurniture = new ArrayList<>();
+        for(RoomElement roomElement : this.room.getFurniture()){
+            if(roomElement.isSelected()){
+                selectedFurniture.add(roomElement);
+            }
+
+        }
+        for (int i =0; i < selectedFurniture.size(); i++) {
+            Prototype item = (Prototype) selectedFurniture.get(i);
+            Prototype copiedItem = item.clone();
+            if (copiedItem instanceof Bed) {
+                Bed bed = (Bed) copiedItem;
+
+                double newX = bed.getLocation().getX() + (double) pasteOffset;
+                double newY = bed.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                bed.setLocation(newLocation);
+                copiedItems.add(bed);
+            }
+            else if (copiedItem instanceof Bathtub) {
+                Bathtub bathtub = (Bathtub) copiedItem;
+
+                double newX = bathtub.getLocation().getX() + (double) pasteOffset;
+                double newY = bathtub.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                bathtub.setLocation(newLocation);
+                copiedItems.add(bathtub);
+            }
+            else if (copiedItem instanceof Boiler) {
+                Boiler boiler = (Boiler) copiedItem;
+
+                double newX = boiler.getLocation().getX() + (double) pasteOffset;
+                double newY = boiler.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                boiler.setLocation(newLocation);
+                copiedItems.add(boiler);
+            }
+            else if (copiedItem instanceof Closet) {
+                Closet closet = (Closet) copiedItem;
+
+                double newX = closet.getLocation().getX() + (double) pasteOffset;
+                double newY = closet.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                closet.setLocation(newLocation);
+                copiedItems.add(closet);
+            }
+            else if (copiedItem instanceof Door) {
+                Door door = (Door) copiedItem;
+
+                double newX = door.getLocation().getX() + (double) pasteOffset;
+                double newY = door.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                door.setLocation(newLocation);
+                copiedItems.add(door);
+            }
+            else if (copiedItem instanceof Sink) {
+                Sink sink = (Sink) copiedItem;
+
+                double newX = sink.getLocation().getX() + (double) pasteOffset;
+                double newY = sink.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                sink.setLocation(newLocation);
+                copiedItems.add(sink);
+            }
+            else if (copiedItem instanceof Table) {
+                Table table = (Table) copiedItem;
+
+                double newX = table.getLocation().getX() + (double) pasteOffset;
+                double newY = table.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                table.setLocation(newLocation);
+                copiedItems.add(table);
+            }
+            else if (copiedItem instanceof Toilet) {
+                Toilet toilet = (Toilet) copiedItem;
+
+                double newX = toilet.getLocation().getX() + (double) pasteOffset;
+                double newY = toilet.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                toilet.setLocation(newLocation);
+                copiedItems.add(toilet);
+            }
+            else if (copiedItem instanceof WashingMachine) {
+                WashingMachine washingMachine = (WashingMachine) copiedItem;
+
+                double newX = washingMachine.getLocation().getX() + (double) pasteOffset;
+                double newY = washingMachine.getLocation().getY() + (double) pasteOffset;
+                Point newLocation = new Point((int)newX,(int) newY);
+
+                washingMachine.setLocation(newLocation);
+                copiedItems.add(washingMachine);
+            }
+
+        }
+        repaint();
+    }
+
+    public void pasteCopiedItems(){
+        for(int i=0; i<copiedItems.size(); i++){
+            RoomElement element = (RoomElement) copiedItems.get(i);
+            element.refreshRectangle();
+        }
+        repaint();
+
+    }
+
+
+
+    @Override
     public void updateSubscriber(String subscriberMessage) {
-        if(subscriberMessage.contains("Dodavanje tabova")) {
+        if (subscriberMessage.contains("Dodavanje tabova")) {
             DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
             OdaberiTabPoImenu(selected.getDraftNode().getName());
             DodelaTabova(selected);
             ObojiTabove();
         }
+        if (subscriberMessage.contains("Repaint")) {
+            repaint();
+        }
     }
+
     private void OdaberiTabPoImenu(String ime) {
         for (int i = 0; i < tabovi.getTabCount(); i++) {
             if (tabovi.getTitleAt(i).equals(ime)) {
@@ -232,20 +341,19 @@ public class RoomView extends JPanel implements ISubscriber {
                     DraftTreeItem unuce = (DraftTreeItem) dete.getChildAt(j);
                     String tabIme = unuce.getDraftNode().getName();
                     if (!daLiVecPostojiTab(tabIme)) {
-                        RoomView tab = new RoomView(unuce.getDraftNode(),(Building) dete.getDraftNode(), new Dimension(1,1),true);
+                        RoomView tab = new RoomView(unuce.getDraftNode(), (Building) dete.getDraftNode(), new Dimension(1, 1), true);
                         tabovi.addTab(tabIme, tab);
                         tabovi.setBackgroundAt(j, buildingColor);
 
                     }
                 }
-            } else if (dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM)
-            {
+            } else if (dete.getDraftNode().getDraftNodeType() == DraftNode.DraftNodeType.ROOM) {
                 if (!daLiVecPostojiTab(dete.getDraftNode().getName())) {
                     String tabIme = dete.getDraftNode().getName();
-                    RoomView tab = new RoomView(dete.getDraftNode(),null,new Dimension(0,0),true);
+                    RoomView tab = new RoomView(dete.getDraftNode(), null, new Dimension(0, 0), true);
                     if (dete.getDraftNode().getParent().getDraftNodeType() == DraftNode.DraftNodeType.BUILDING) {
                         dete.getDraftNode().getParent();
-                        tab = new RoomView(dete.getDraftNode(),(Building) dete.getDraftNode().getParent(),new Dimension(0,0),true);
+                        tab = new RoomView(dete.getDraftNode(), (Building) dete.getDraftNode().getParent(), new Dimension(0, 0), true);
                     }
                     tabovi.addTab(tabIme, tab);
                     ObojiTabove();
@@ -265,6 +373,7 @@ public class RoomView extends JPanel implements ISubscriber {
             else tabovi.setBackgroundAt(i, Color.white);
         }
     }
+
     private Boolean daLiVecPostojiTab(String ime) {
         for (int i = 0; i < tabovi.getTabCount(); i++) {
             if (tabovi.getTitleAt(i).equals(ime)) {

@@ -8,8 +8,6 @@ public class StateManager {
     private State currentState;
 
     private AddState addState;
-    private CopyState copyState;
-    private PasteState pasteState;
     private DeleteState deleteState;
     private EditElementState editElementState;
     private EditRoomState editRoomState;
@@ -23,8 +21,6 @@ public class StateManager {
     }
     private void initStates(){
         this.addState = new AddState();
-        this.copyState = new CopyState();
-        this.pasteState = new PasteState();
         this.deleteState = new DeleteState();
         this.editElementState = new EditElementState();
         this.editRoomState = new EditRoomState();
@@ -40,12 +36,6 @@ public class StateManager {
     }
     public void setAddState(){
         currentState = addState;
-    }
-    public void setCopyState(){
-        currentState = copyState;
-    }
-    public void setPasteState(){
-        currentState = pasteState;
     }
     public void setDeleteState(){
         currentState = deleteState;

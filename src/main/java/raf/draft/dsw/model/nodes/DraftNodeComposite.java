@@ -33,9 +33,6 @@ public abstract class DraftNodeComposite extends DraftNode implements IPublisher
             notifySubscribers("Removed child: " + n.getName());
         }
     }
-    public void updateProjectNode(DraftNode n) {
-        notifySubscribers("Updated project node: " + n.getName());
-    }
 
 
 

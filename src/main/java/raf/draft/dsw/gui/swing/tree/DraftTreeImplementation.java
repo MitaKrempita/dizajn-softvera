@@ -1,6 +1,7 @@
     package raf.draft.dsw.gui.swing.tree;
 
 
+    import raf.draft.dsw.Opcije;
     import raf.draft.dsw.model.repository.DraftRoomRepository;
     import raf.draft.dsw.model.repository.factories.BuildingFactory;
     import raf.draft.dsw.model.repository.factories.ProjectFactory;
@@ -11,6 +12,9 @@
     import raf.draft.dsw.gui.swing.tree.view.DraftTreeView;
     import raf.draft.dsw.model.nodes.DraftNode;
     import raf.draft.dsw.model.nodes.DraftNodeComposite;
+    import raf.draft.dsw.model.structures.Room;
+    import raf.draft.dsw.model.structures.RoomElement;
+    import raf.draft.dsw.model.structures.elements.Bathtub;
 
     import javax.swing.*;
     import javax.swing.tree.DefaultTreeModel;
@@ -46,6 +50,25 @@
             ((DefaultTreeModel) treeView.getModel()).reload(parent);
             treeView.expandPath(treeView.getSelectionPath());
             SwingUtilities.updateComponentTreeUI(treeView);
+            return child;
+        }
+
+        @Override
+        public DraftNode addElement(DraftTreeItem parent, RoomElement roomElement) {
+            if (parent == null || !(parent.getDraftNode() instanceof DraftNodeComposite))
+                return null;
+            DraftNode child = (DraftNode) roomElement;
+            if (child == null) {
+                return null;
+            }
+            parent.add(new DraftTreeItem(child));
+            ((DraftNodeComposite) parent.getDraftNode()).addChild(child);
+            TreePath parentPath = new TreePath(parent.getPath());
+            treeView.expandPath(parentPath);
+            ((DefaultTreeModel) treeView.getModel()).reload(parent);
+            treeView.expandPath(treeView.getSelectionPath());
+            SwingUtilities.updateComponentTreeUI(treeView);
+
             return child;
         }
 
@@ -88,11 +111,6 @@
             {
                 DraftRoomRepository roomFactory = new RoomFactory();
                 return roomFactory.nodeFactory("Room", parent);
-            }
-            else if(type.equals(DraftNode.DraftNodeType.ROOM_ELEMENT))
-            {
-                DraftRoomRepository roomElementFactory = new RoomElementFactory();
-                return roomElementFactory.nodeFactory("Room Element", parent);
             }
             return null;
         }

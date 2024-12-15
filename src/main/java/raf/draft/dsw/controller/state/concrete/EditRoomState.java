@@ -19,8 +19,18 @@
             System.out.println("Uso u roomState");
             tabovi = MainFrame.getInstance().getTabovi();
             selectedTab = (RoomView) tabovi.getSelectedComponent();
-                    selectedTab.setNovajlija(false);
+            int width, height;
+            try{
+                width = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite širinu sobe"));
+                height = Integer.parseInt(JOptionPane.showInputDialog(null, "Unesite visinu sobe"));
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
             }
+
+
+            selectedTab.setDimension(new Dimension(width, height));
+            selectedTab.setNovajlija(false);
+        }
 
         @Override
         public void handleScroll(MouseWheelEvent e) {
