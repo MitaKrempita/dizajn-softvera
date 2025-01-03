@@ -17,8 +17,16 @@ public class BathtubPainter extends Painter {
     public BathtubPainter(Bathtub bathtub) {
         this.bathtub = bathtub;
         selectedTab = (RoomView) tabovi.getSelectedComponent();
-
-        selectedTab.setElementPainter(this);
+        System.out.println(bathtub);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(bathtub)) {
+            room.getFurniture().add(bathtub);
+        }
+        if(!room.getChildren().contains(bathtub))
+        {
+            room.addChild(bathtub);
+        }
+        selectedTab.getElementPainters().add(this);
     }
 
     @Override

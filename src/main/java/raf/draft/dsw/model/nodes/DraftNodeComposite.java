@@ -9,6 +9,7 @@ import java.util.List;
 
 @Getter
 @Setter
+
 public abstract class DraftNodeComposite extends DraftNode implements IPublisher {
 
     private List<DraftNode> children = new ArrayList<>();

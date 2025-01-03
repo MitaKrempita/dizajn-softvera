@@ -70,6 +70,7 @@ public class AddState implements State {
     }
 
     private void addingRoomElement(JMenuItem option, int width, int height) {
+        System.out.println("USO SAM ODJE");
         DraftTreeItem selected = (DraftTreeItem) MainFrame.getInstance().getDraftTree().getSelectedNode();
         RoomView selectedTab = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
 
@@ -111,7 +112,6 @@ public class AddState implements State {
                                 Class<? extends RoomElement> clazz = opcija.getRoomElementClass();
                                 Constructor<? extends RoomElement> constructor = clazz.getConstructor(
                                         String.class, DraftNode.class, Point.class, Dimension.class, double.class);
-
                                 element = constructor.newInstance(
                                         option.getText() + random.nextInt(0, 50000), selected.getDraftNode(),
                                         new Point((int) (point.x), (int) (point.y)),
@@ -123,9 +123,10 @@ public class AddState implements State {
                         }
                     }
                 }
+
                 if (element != null) {
 
-                    if(option.getText().equals(Opcije.Bathtub.toString())) {
+                   /* if(option.getText().equals(Opcije.Bathtub.toString())) {
                         bathtub = new Bathtub(element.getOpcije().toString(), this.room, element.getLocation(), element.getDimension(),element.getRotation());
                         room.addChild(bathtub);
                     }
@@ -168,7 +169,7 @@ public class AddState implements State {
                         washingMachine = new WashingMachine(element.getOpcije().toString(), this.room, element.getLocation(), element.getDimension(),element.getRotation());
                         room.addChild(washingMachine);
                     }
-
+                   */
 
                 }
             } else {

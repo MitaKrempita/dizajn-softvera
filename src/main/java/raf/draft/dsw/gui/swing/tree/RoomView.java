@@ -1,5 +1,6 @@
 package raf.draft.dsw.gui.swing.tree;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.RoomListener;
@@ -13,6 +14,7 @@ import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
 import raf.draft.dsw.model.structures.elements.*;
 
+import javax.accessibility.AccessibleContext;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseWheelEvent;
@@ -24,8 +26,10 @@ import java.util.List;
 @Getter
 @Setter
 public class RoomView extends JPanel implements ISubscriber {
+    @JsonIgnore
+    private AccessibleContext accessibleContext;
     private JTabbedPane tabovi;
-    private Building otac;
+    @JsonIgnore private Building otac;
     private Room room;
     private Dimension dimension;
     private boolean novajlija;
@@ -73,11 +77,12 @@ public class RoomView extends JPanel implements ISubscriber {
         g2D.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         Graphics2D g2DZoom = (Graphics2D) g2D.create();
         g2DZoom.scale(zoomFactor, zoomFactor);
-        if (elementPainter != null) {
-            if (!elementPainters.contains(elementPainter)) {
-                elementPainters.add(elementPainter);
-                if (!hashMap.containsKey(elementPainter)) {
-                    hashMap.put(elementPainter, room.furniture.getLast());
+        if(!elementPainters.isEmpty()) {
+            for (int i = 0; i < elementPainters.size(); i++) {
+                if (!hashMap.containsKey(elementPainters.get(i))) {
+                    System.out.println(elementPainters);
+                    hashMap.put(elementPainters.get(i), room.getFurniture().get(i));
+                    System.out.println(hashMap);
                 }
             }
         }
@@ -150,7 +155,8 @@ public class RoomView extends JPanel implements ISubscriber {
         razlikaX = (float) getWidth() / prevWidth;
         razlikaY = (float) getHeight() / prevHeight;
         rectangle.setBounds((int) x, (int) y, (int) rectWidth, (int) rectHeight);
-
+       room.setDimension(new Dimension((int) w, (int) h));
+       room.setLocation(new Point((int) rootRect.getX(), (int) rootRect.getY()));
     }
 
     public void updatePanelWithNewRoom(DraftNode newRoom, Building parentBuilding) {

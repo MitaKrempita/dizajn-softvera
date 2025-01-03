@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Table;
 
 import java.awt.*;
@@ -9,10 +10,19 @@ import java.awt.*;
 public class TablePainter extends Painter {
     private Table table;
     private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
+    private Room room;
     public TablePainter(Table table)
     {
         this.table = table;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(table)) {
+            room.getFurniture().add(table);
+        }
+        if(!room.getChildren().contains(table))
+        {
+            room.addChild(table);
+        }
+        selectedTab.getElementPainters().add(this);
     }
 
     @Override

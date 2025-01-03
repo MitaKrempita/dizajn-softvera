@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Boiler;
 
 import javax.swing.*;
@@ -11,10 +12,19 @@ public class BoilerPainter extends Painter {
     private Boiler boiler;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
     private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
+    private Room room;
     public BoilerPainter(Boiler boiler)
     {
         this.boiler = boiler;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(boiler)) {
+            room.getFurniture().add(boiler);
+        }
+        if(!room.getChildren().contains(boiler))
+        {
+            room.addChild(boiler);
+        }
+        selectedTab.getElementPainters().add(this);
     }
     @Override
     public void paint(Graphics2D g2D) {

@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Bed;
 
 import javax.swing.*;
@@ -11,10 +12,20 @@ public class BedPainter extends Painter {
     private Bed bed;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
     private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
+    private Room room;
     public BedPainter(Bed bed)
     {
+
         this.bed = bed;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(bed)) {
+            room.getFurniture().add(bed);
+        }
+        if(!room.getChildren().contains(bed))
+        {
+            room.addChild(bed);
+        }
+        selectedTab.getElementPainters().add(this);
     }
     @Override
     public void paint(Graphics2D g2D) {

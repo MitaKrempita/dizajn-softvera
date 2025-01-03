@@ -16,6 +16,9 @@ public class ActionManager {
     private AutorAction autorAction = new AutorAction();
     private RenameAction renameAction = new RenameAction();
     private ProjectPathAction projectPathAction = new ProjectPathAction();
+    private SaveAction saveAction = new SaveAction();
+    private SaveAsAction saveAsAction = new SaveAsAction();
+    private OpenAction openAction = new OpenAction();
 
     /** States*/
     private AddAction addAction = new AddAction();

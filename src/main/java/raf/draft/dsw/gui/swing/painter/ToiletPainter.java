@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Toilet;
 
 import java.awt.*;
@@ -10,10 +11,19 @@ public class ToiletPainter extends Painter{
 
     Toilet toilet;
     private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
+    private Room room;
     public ToiletPainter(Toilet toilet)
     {
         this.toilet = toilet;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(toilet)) {
+            room.getFurniture().add(toilet);
+        }
+        if(!room.getChildren().contains(toilet))
+        {
+            room.addChild(toilet);
+        }
+        selectedTab.getElementPainters().add(this);
     }
     @Override
     public void paint(Graphics2D g2D) {

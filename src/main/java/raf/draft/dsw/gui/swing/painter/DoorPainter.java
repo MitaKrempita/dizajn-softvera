@@ -2,6 +2,7 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Door;
 
 import javax.swing.*;
@@ -12,10 +13,19 @@ public class DoorPainter extends Painter{
     Door door;
     private JTabbedPane tabovi = MainFrame.getInstance().getTabovi();
     private RoomView selectedTab= (RoomView) tabovi.getSelectedComponent();
+    private Room room;
     public DoorPainter(Door door)
     {
         this.door = door;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(door)) {
+            room.getFurniture().add(door);
+        }
+        if(!room.getChildren().contains(door))
+        {
+            room.addChild(door);
+        }
+        selectedTab.getElementPainters().add(this);
     }
     @Override
     public void paint(Graphics2D g2D) {

@@ -1,5 +1,7 @@
 package raf.draft.dsw.model.structures.elements;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import raf.draft.dsw.Opcije;
 import raf.draft.dsw.gui.swing.painter.ToiletPainter;
 import raf.draft.dsw.model.nodes.DraftNode;
@@ -10,8 +12,13 @@ import java.awt.*;
 public class Toilet extends RoomElement implements Prototype {
 
     private static int counter = 0;
-
-    public Toilet(String name, DraftNode parent, Point location, Dimension dimension, double rotation) {
+    @JsonCreator
+    public Toilet(@JsonProperty("name") String name,
+                  @JsonProperty("parent") DraftNode parent,
+                  @JsonProperty("location") Point location,
+                  @JsonProperty("dimension") Dimension dimension,
+                  @JsonProperty("rotation") double rotation
+    )  {
         super(name + (counter++), parent, location, dimension, rotation, Opcije.Toilet);
         ToiletPainter toiletPainter = new ToiletPainter(this);
     }

@@ -2,17 +2,27 @@ package raf.draft.dsw.gui.swing.painter;
 
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.elements.Sink;
 
 import java.awt.*;
 
 public class SinkPainter extends Painter{
     Sink sink;
+    private Room room;
     private RoomView selectedTab= (RoomView)  MainFrame.getInstance().getTabovi().getSelectedComponent();
     public SinkPainter(Sink sink)
     {
         this.sink = sink;
-        selectedTab.setElementPainter(this);
+        room = selectedTab.getRoom();
+        if(!room.getFurniture().contains(sink)) {
+            room.getFurniture().add(sink);
+        }
+        if(!room.getChildren().contains(sink))
+        {
+            room.addChild(sink);
+        }
+        selectedTab.getElementPainters().add(this);
     }
     @Override
     public void paint(Graphics2D g2D) {
