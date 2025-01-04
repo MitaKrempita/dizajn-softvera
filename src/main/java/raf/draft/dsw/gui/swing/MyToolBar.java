@@ -21,6 +21,8 @@ public class MyToolBar extends JToolBar {
         add(am.getSaveAction());
         add(am.getSaveAsAction());
         add(am.getOpenAction());
+        add(am.getUndoAction());
+        add(am.getRedoAction());
 
         add(Box.createHorizontalGlue());
         add(am.getAboutUsAction());

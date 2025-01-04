@@ -13,11 +13,15 @@ public class MyMenuBar extends JMenuBar {
         fileMenu.add(am.getNewBuildingAction());
         fileMenu.add(am.getNewRoomAction());
         fileMenu.add(am.getNewProjectRemoveAction());
+        fileMenu.add(am.getSaveAction());
+        fileMenu.add(am.getSaveAsAction());
+        fileMenu.add(am.getProjectPathAction());
+        fileMenu.add(am.getRenameAction());
+        fileMenu.add(am.getAutorAction());
+        fileMenu.add(am.getUndoAction());
+        fileMenu.add(am.getRedoAction());
         fileMenu.add(am.getAboutUsAction());
         fileMenu.add(am.getExitAction());
-        fileMenu.add(am.getAutorAction());
-        fileMenu.add(am.getRenameAction());
-        fileMenu.add(am.getProjectPathAction());
         add(fileMenu);
     }
 }

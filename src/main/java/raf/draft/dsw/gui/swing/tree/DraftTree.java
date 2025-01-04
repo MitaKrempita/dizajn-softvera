@@ -13,5 +13,5 @@ public interface DraftTree {
     void removeChild(DraftTreeItem child);
     DraftTreeItem getSelectedNode();
     DraftNode addElement(DraftTreeItem parent, RoomElement roomElement);
-
+    void updateTreeView();
 }

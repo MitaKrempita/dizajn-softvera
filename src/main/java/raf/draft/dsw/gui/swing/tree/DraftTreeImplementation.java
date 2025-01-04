@@ -110,4 +110,8 @@
             return null;
         }
 
+        @Override
+        public void updateTreeView() {
+            SwingUtilities.updateComponentTreeUI(treeView);
+        }
     }

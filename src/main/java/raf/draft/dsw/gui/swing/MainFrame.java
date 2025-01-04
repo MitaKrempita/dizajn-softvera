@@ -52,8 +52,6 @@ public class MainFrame extends JFrame implements ISubscriber {
         return instanceMainFrame;
     }
 
-
-
     private void initialize() {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BorderLayout());
@@ -131,6 +129,27 @@ public class MainFrame extends JFrame implements ISubscriber {
         });
 
     }
+
+    public void enableUndoAction() {
+        MainFrame.getInstance().getActionManager().getUndoAction().setEnabled(true);
+        System.out.println("Undo ENABLED");
+
+    }
+    public void disableUndoAction() {
+        MainFrame.getInstance().getActionManager().getUndoAction().setEnabled(false);
+        System.out.println("Undo DISABLED");
+    }
+    public void enableRedoAction() {
+        MainFrame.getInstance().getActionManager().getRedoAction().setEnabled(true);
+        System.out.println("Redo ENABLED");
+    }
+    public void disableRedoAction() {
+        MainFrame.getInstance().getActionManager().getRedoAction().setEnabled(false);
+        System.out.println("Redo Disabled");
+    }
+
+
+
     public void OsvezavanjeLabela(DraftTreeItem selected) {
         if(selected !=null) {
             ApplicationFramework.getInstance().getDraftRoomRepository().getProjectExplorer().notifySubscribers("Update on: " + selected.getDraftNode().getName());
