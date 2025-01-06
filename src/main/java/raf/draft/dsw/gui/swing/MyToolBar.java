@@ -9,8 +9,6 @@ public class MyToolBar extends JToolBar {
         super(HORIZONTAL);
         setFloatable(false);
 
-
-
         add(am.getNewProjectAction());
         add(am.getNewBuildingAction());
         add(am.getNewRoomAction());
@@ -21,9 +19,9 @@ public class MyToolBar extends JToolBar {
         add(am.getSaveAction());
         add(am.getSaveAsAction());
         add(am.getOpenAction());
+        add(am.getOrganizeAction());
         add(am.getUndoAction());
         add(am.getRedoAction());
-        add(am.getOrganizeAction());
 
         add(Box.createHorizontalGlue());
         add(am.getAboutUsAction());

@@ -16,7 +16,7 @@ public class SaveAsAction extends AbstractRoomAction{
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK | ActionEvent.SHIFT_MASK));
         putValue(SMALL_ICON, loadIcon("/images/save as.png"));
         putValue(NAME, "Save as");
-        putValue(SHORT_DESCRIPTION, "");
+        putValue(SHORT_DESCRIPTION, "Save as");
     }
     @Override
     public void actionPerformed(ActionEvent e) {

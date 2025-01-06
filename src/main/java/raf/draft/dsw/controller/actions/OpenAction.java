@@ -19,7 +19,7 @@ public class OpenAction extends AbstractRoomAction{
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK | ActionEvent.SHIFT_MASK));
         putValue(SMALL_ICON, loadIcon("/images/open.png"));
         putValue(NAME, "Open");
-        putValue(SHORT_DESCRIPTION, "");
+        putValue(SHORT_DESCRIPTION, "Open Project");
     }
     @Override
     public void actionPerformed(ActionEvent e) {

@@ -55,6 +55,7 @@ public class DeleteState implements State {
                             selectedTab.getElementPainters().remove(painter);
                             selectedTab.getRoom().getFurniture().remove(roomElement);
                             selectedTab.getRoom().removeChild(roomElement);
+                            MainFrame.getInstance().getDraftTree().updateTreeView();
 
                             break;
                         }
@@ -75,6 +76,7 @@ public class DeleteState implements State {
                         selectedTab.getHashMap().entrySet().removeIf(entry -> entry.getValue() == roomElement);
                         selectedTab.getRoom().getFurniture().remove(roomElement);
                         selectedTab.getRoom().removeChild(roomElement);
+                        MainFrame.getInstance().getDraftTree().updateTreeView();
 
                     }
                 }
