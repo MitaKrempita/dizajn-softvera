@@ -39,13 +39,17 @@ public abstract class RoomElement extends DraftNode {
     private boolean isSelected;
     @JsonIgnore
     private RoomView selectedTab;
+    @JsonIgnore
+    private Point startLocation;
+    @JsonIgnore
+    private Point endLocation;
 
     public RoomElement(String name, DraftNode parent) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
     }
     public RoomElement(String name, DraftNode parent, Point location, Dimension dimension, double rotation, Opcije opcije) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
-        System.out.println("USO ODJE");
+        //System.out.println("USO ODJE");
         this.location = location;
         this.dimension = dimension;
         this.rotation = rotation;

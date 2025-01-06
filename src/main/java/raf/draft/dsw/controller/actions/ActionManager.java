@@ -21,7 +21,7 @@ public class ActionManager {
     private OpenAction openAction = new OpenAction();
     private OrganizeAction organizeAction = new OrganizeAction();
 
-    /** States*/
+    /** States */
     private AddAction addAction = new AddAction();
     private CopyAction copyAction = new CopyAction();
     private DeleteAction deleteAction = new DeleteAction();
@@ -32,4 +32,9 @@ public class ActionManager {
     private RotateRightAction rotateRightAction = new RotateRightAction();
     private RotateLeftAction rotateLeftAction = new RotateLeftAction();
     private SelectAction selectAction = new SelectAction();
+
+    /** Commands */
+    private UndoAction undoAction = new UndoAction();
+    private RedoAction redoAction = new RedoAction();
+
 }

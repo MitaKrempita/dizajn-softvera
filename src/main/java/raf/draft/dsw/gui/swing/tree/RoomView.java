@@ -47,7 +47,8 @@ public class RoomView extends JPanel implements ISubscriber {
     private List<Prototype> copiedItems;
     private final int pasteOffset = 20;
 
-    public RoomView(JTabbedPane tabovi) {
+    public RoomView(JTabbedPane tabovi)
+    {
         this.tabovi = tabovi;
     }
 
