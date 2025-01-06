@@ -1,4 +1,16 @@
 package raf.draft.dsw.controller.commands.implementation;
 
-public class RotateRightCommand {
+import raf.draft.dsw.controller.commands.AbstractCommand;
+
+public class RotateRightCommand extends AbstractCommand {
+
+    @Override
+    public void doCommand() {
+
+    }
+
+    @Override
+    public void undoCommand() {
+
+    }
 }

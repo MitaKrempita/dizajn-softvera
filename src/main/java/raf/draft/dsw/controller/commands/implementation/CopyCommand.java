@@ -1,4 +1,15 @@
 package raf.draft.dsw.controller.commands.implementation;
 
-public class CopyCommand {
+import raf.draft.dsw.controller.commands.AbstractCommand;
+
+public class CopyCommand extends AbstractCommand {
+    @Override
+    public void doCommand() {
+
+    }
+
+    @Override
+    public void undoCommand() {
+
+    }
 }

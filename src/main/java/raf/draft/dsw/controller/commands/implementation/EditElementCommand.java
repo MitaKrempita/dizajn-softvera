@@ -1,4 +1,15 @@
 package raf.draft.dsw.controller.commands.implementation;
 
-public class EditElementCommand {
+import raf.draft.dsw.controller.commands.AbstractCommand;
+
+public class EditElementCommand extends AbstractCommand {
+    @Override
+    public void doCommand() {
+
+    }
+
+    @Override
+    public void undoCommand() {
+
+    }
 }

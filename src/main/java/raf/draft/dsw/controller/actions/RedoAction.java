@@ -1,5 +1,7 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -14,7 +16,8 @@ public class RedoAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(enabled){
-            System.out.println("Redo");
+            System.out.println("Redid");
+            ApplicationFramework.getInstance().getCommandManager().doCommand();
         }
         else System.out.println("NO Redo");
     }

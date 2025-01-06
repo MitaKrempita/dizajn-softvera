@@ -1,6 +1,9 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.AbstractCommand;
+import raf.draft.dsw.controller.commands.implementation.MoveElementCommand;
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
@@ -19,6 +22,7 @@ import java.util.List;
 public class MoveState implements State {
     private boolean isDragging = false;
     private Point dragStartPoint = null;
+    private Point dragEndPoint = null;
     private Point point = null;
     private List<RoomElement> selectedElements = new ArrayList<>();
     private Room room;
@@ -68,7 +72,16 @@ public class MoveState implements State {
             public void mouseReleased(MouseEvent me) {
                 if (isDragging) {
                     isDragging = false;
+
+
                     snapToEdges();
+
+                    for(RoomElement element : selectedElements) {
+                        System.out.println("ELEMENT NUMBER: " +selectedElements.size());
+                        System.out.println("element: " +element);
+                        AbstractCommand moveCommand = new MoveElementCommand(element,dragStartPoint,dragEndPoint);
+                        ApplicationFramework.getInstance().getCommandManager().addCommand(moveCommand);
+                    }
                     selectedTab.repaint();
                     selectedElements.clear();
                     pravogaonici.clear();
@@ -82,12 +95,14 @@ public class MoveState implements State {
                 if (isDragging) {
                     int deltaX = me.getX() - point.x;
                     int deltaY = me.getY() - point.y;
-                    int flag = 0;
+
                     List<RoomElement> revertedElements = new ArrayList<>();
+
                     for (RoomElement element : selectedElements) {
                         Point newLocation = new Point(element.getLocation().x + deltaX, element.getLocation().y + deltaY);
 
                         if (!checkCollision(element, newLocation)) {
+                            dragEndPoint = newLocation;
                             element.setLocation(newLocation);
 
                         } else {

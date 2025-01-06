@@ -1,5 +1,6 @@
 package raf.draft.dsw.controller.actions;
 
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 
 import javax.swing.*;
@@ -16,7 +17,8 @@ public class UndoAction extends AbstractRoomAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         if(enabled){
-            System.out.println("UNDO");
+            System.out.println("UNDID");
+            ApplicationFramework.getInstance().getCommandManager().undoCommand();
         }
         else System.out.println("NO Undo");
     }

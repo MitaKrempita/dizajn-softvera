@@ -128,6 +128,8 @@ public class MainFrame extends JFrame implements ISubscriber {
             }
         });
 
+        disableUndoAction();
+        disableRedoAction();
     }
 
     public void enableUndoAction() {
