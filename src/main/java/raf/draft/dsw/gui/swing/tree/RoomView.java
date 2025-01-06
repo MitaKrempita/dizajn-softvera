@@ -53,10 +53,10 @@ public class RoomView extends JPanel implements ISubscriber {
     }
 
     public RoomView(DraftNode odabran, Building otac, Dimension dimension, boolean novajlija) {
+        this.room = (Room) odabran;
         this.otac = otac;
         this.dimension = dimension;
         this.novajlija = novajlija;
-        this.room = (Room) odabran;
         this.rectangle = new Rectangle();
 
         addMouseWheelListener(this::handleZoom);

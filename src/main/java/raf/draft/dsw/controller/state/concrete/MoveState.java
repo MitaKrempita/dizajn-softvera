@@ -76,8 +76,10 @@ public class MoveState implements State {
                     System.out.println("Selected NUMBER: " +selectedElements.size());
                     for(RoomElement element : selectedElements) {
                         System.out.println("element: " +element);
-                        AbstractCommand moveCommand = new MoveElementCommand(element,dragStartPoint,dragEndPoint);
+                        element.setEndLocation(element.getLocation());
+                        AbstractCommand moveCommand = new MoveElementCommand(element,element.getStartLocation(),element.getEndLocation());
                         ApplicationFramework.getInstance().getCommandManager().addCommand(moveCommand);
+                        //element.setStartLocation(element.getLocation());
                     }
                     selectedTab.repaint();
                     selectedElements.clear();
@@ -101,6 +103,7 @@ public class MoveState implements State {
                         if (!checkCollision(element, newLocation)) {
                             dragEndPoint = newLocation;
                             element.setLocation(newLocation);
+
 
                         } else {
                             revertedElements.add(element);
@@ -181,16 +184,16 @@ public class MoveState implements State {
             int elementWidth = elementRect.width;
             int elementHeight = elementRect.height;
             if (Math.abs(elementX - rootBounds.x) <= snapThreshold) {
-                element.setLocation(new Point(rootBounds.x + bufferDistance, elementY));
+                element.setEndLocation(new Point(rootBounds.x + bufferDistance, elementY));
             }
             else if (Math.abs(elementX + elementWidth - rootBounds.x - rootBounds.width) <= snapThreshold) {
-                element.setLocation(new Point(rootBounds.x + rootBounds.width - elementWidth - bufferDistance, elementY));
+                element.setEndLocation(new Point(rootBounds.x + rootBounds.width - elementWidth - bufferDistance, elementY));
             }
             if (Math.abs(elementY - rootBounds.y) <= snapThreshold) {
-                element.setLocation(new Point(elementX, rootBounds.y + bufferDistance));
+                element.setEndLocation(new Point(elementX, rootBounds.y + bufferDistance));
             }
             else if (Math.abs(elementY + elementHeight - rootBounds.y - rootBounds.height) <= snapThreshold) {
-                element.setLocation(new Point(elementX, rootBounds.y + rootBounds.height - elementHeight - bufferDistance));
+                element.setEndLocation(new Point(elementX, rootBounds.y + rootBounds.height - elementHeight - bufferDistance));
             }
         }
     }

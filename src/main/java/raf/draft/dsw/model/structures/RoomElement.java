@@ -1,6 +1,7 @@
 package raf.draft.dsw.model.structures;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.Getter;
@@ -37,11 +38,9 @@ public abstract class RoomElement extends DraftNode {
     private double rotation = 0;
     private Rectangle rectangle;
     private boolean isSelected;
-    @JsonIgnore
+
     private RoomView selectedTab;
-    @JsonIgnore
     private Point startLocation;
-    @JsonIgnore
     private Point endLocation;
 
     public RoomElement(String name, DraftNode parent) {
@@ -56,7 +55,8 @@ public abstract class RoomElement extends DraftNode {
         this.opcije = opcije;
         this.isSelected = false;
         selectedTab = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
-
+        this.startLocation = location;
+        this.endLocation = location;
     }
     public void refreshRectangle() {
         rectangle = new Rectangle(
