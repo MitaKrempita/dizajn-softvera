@@ -20,6 +20,7 @@ public class BathtubPainter extends Painter {
         System.out.println(bathtub);
         room = selectedTab.getRoom();
         if(!room.getFurniture().contains(bathtub)) {
+            System.out.println("Bathtub painter:"+room.getFurniture());
             room.getFurniture().add(bathtub);
         }
         if(!room.getChildren().contains(bathtub))

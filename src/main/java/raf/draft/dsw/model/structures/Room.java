@@ -1,6 +1,5 @@
 package raf.draft.dsw.model.structures;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
 import raf.draft.dsw.controller.observer.IPublisher;
@@ -11,7 +10,6 @@ import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.nodes.DraftNodeComposite;
 
 import java.awt.*;
-import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,6 +38,7 @@ public class Room extends DraftNodeComposite implements IPublisher {
 
     public void addChild(RoomElement n) {
         System.out.println("Odje sam: "+n);
+        if(!furniture.contains(n))
         furniture.add(n);
         DraftTreeItem current = MainFrame.getInstance().getDraftTree().getSelectedNode();
         MainFrame.getInstance().getDraftTree().addElement(current,n);

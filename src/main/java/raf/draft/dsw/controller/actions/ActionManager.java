@@ -19,6 +19,7 @@ public class ActionManager {
     private SaveAction saveAction = new SaveAction();
     private SaveAsAction saveAsAction = new SaveAsAction();
     private OpenAction openAction = new OpenAction();
+    private OrganizeAction organizeAction = new OrganizeAction();
 
     /** States*/
     private AddAction addAction = new AddAction();

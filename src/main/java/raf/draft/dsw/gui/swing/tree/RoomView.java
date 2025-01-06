@@ -77,15 +77,15 @@ public class RoomView extends JPanel implements ISubscriber {
         g2D.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         Graphics2D g2DZoom = (Graphics2D) g2D.create();
         g2DZoom.scale(zoomFactor, zoomFactor);
-        if(!elementPainters.isEmpty()) {
             for (int i = 0; i < elementPainters.size(); i++) {
                 if (!hashMap.containsKey(elementPainters.get(i))) {
                     System.out.println(elementPainters);
+                    System.out.println("Sobica "+room.getFurniture());
                     hashMap.put(elementPainters.get(i), room.getFurniture().get(i));
                     System.out.println(hashMap);
                 }
             }
-        }
+
         for (Painter painter : elementPainters) {
             if (hashMap.containsKey(painter)) {
                 RoomElement roomElement = hashMap.get(painter);

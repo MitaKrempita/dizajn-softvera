@@ -17,9 +17,9 @@ public class OpenAction extends AbstractRoomAction{
     JFileChooser fileChooser;
     public OpenAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK | ActionEvent.SHIFT_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/rename.png"));
-        putValue(NAME, "Rename Selected");
-        putValue(SHORT_DESCRIPTION, "Rename Selected");
+        putValue(SMALL_ICON, loadIcon("/images/open.png"));
+        putValue(NAME, "Open");
+        putValue(SHORT_DESCRIPTION, "");
     }
     @Override
     public void actionPerformed(ActionEvent e) {

@@ -2,6 +2,7 @@ package raf.draft.dsw.controller.state.concrete;
 
 import raf.draft.dsw.controller.state.State;
 import raf.draft.dsw.gui.swing.MainFrame;
+import raf.draft.dsw.gui.swing.painter.Painter;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -31,17 +32,30 @@ public class DeleteState implements State {
             selectedTab.addMouseListener(new MouseAdapter() {
                 @Override
                 public void mousePressed(MouseEvent event) {
-                    Iterator<RoomElement> iterator = selectedTab.getRoom().getFurniture().iterator();
 
-                    while (iterator.hasNext()) {
-                        RoomElement roomElement = iterator.next();
-
+                    for (RoomElement roomElement : selectedTab.getRoom().getFurniture()) {
                         if (roomElement.getRectangle().contains(event.getPoint())) {
-                            iterator.remove();
+
                             selectedTab.getHashMap().entrySet().removeIf(entry -> entry.getValue() == roomElement);
                             selectedTab.repaint();
+                            int j = 0;
+                            Painter painter = null;
+                            System.out.println("VAN FORA UJAAAA:" + selectedTab.getRoom().getFurniture());
+                            for (int i = 0; i < selectedTab.getRoom().getFurniture().size(); i++) {
+                                System.out.println(selectedTab.getRoom().getFurniture().get(i) + " " + (roomElement));
+                                System.out.println(selectedTab.getRoom().getFurniture().get(i).equals(roomElement));
+                                if (selectedTab.getRoom().getFurniture().get(i).equals(roomElement)) {
+                                    j = i;
+                                    System.out.println(selectedTab.getRoom().getFurniture().get(i) + " " + roomElement);
+                                    painter = selectedTab.getElementPainters().get(j);
+                                }
+
+                            }
+                            selectedTab.getHashMap().remove(painter);
+                            selectedTab.getElementPainters().remove(painter);
                             selectedTab.getRoom().getFurniture().remove(roomElement);
                             selectedTab.getRoom().removeChild(roomElement);
+
                             break;
                         }
                     }

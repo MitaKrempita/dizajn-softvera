@@ -14,9 +14,9 @@ import java.io.File;
 public class SaveAsAction extends AbstractRoomAction{
     public SaveAsAction() {
         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK | ActionEvent.SHIFT_MASK));
-        putValue(SMALL_ICON, loadIcon("/images/rename.png"));
-        putValue(NAME, "Rename Selected");
-        putValue(SHORT_DESCRIPTION, "Rename Selected");
+        putValue(SMALL_ICON, loadIcon("/images/save as.png"));
+        putValue(NAME, "Save as");
+        putValue(SHORT_DESCRIPTION, "");
     }
     @Override
     public void actionPerformed(ActionEvent e) {
