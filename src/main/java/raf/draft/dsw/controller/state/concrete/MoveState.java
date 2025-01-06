@@ -72,12 +72,9 @@ public class MoveState implements State {
             public void mouseReleased(MouseEvent me) {
                 if (isDragging) {
                     isDragging = false;
-
-
                     snapToEdges();
-
+                    System.out.println("Selected NUMBER: " +selectedElements.size());
                     for(RoomElement element : selectedElements) {
-                        System.out.println("ELEMENT NUMBER: " +selectedElements.size());
                         System.out.println("element: " +element);
                         AbstractCommand moveCommand = new MoveElementCommand(element,dragStartPoint,dragEndPoint);
                         ApplicationFramework.getInstance().getCommandManager().addCommand(moveCommand);
