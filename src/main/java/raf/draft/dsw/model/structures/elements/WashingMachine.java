@@ -11,7 +11,7 @@ import java.awt.*;
 
 public class WashingMachine extends RoomElement implements Prototype {
 
-    private static int counter = 0;
+    private static int counter = 1;
     @JsonCreator
     public WashingMachine(@JsonProperty("name") String name,
                           @JsonProperty("parent") DraftNode parent,

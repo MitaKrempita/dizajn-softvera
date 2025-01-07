@@ -82,13 +82,13 @@ public class Serialization {
         existingRoom.setLocation(newRoom.getLocation());
         existingRoom.setDimension(newRoom.getDimension());
         existingRoom.setChanged(newRoom.isChanged());
+        existingRoom.setName(newRoom.getName());
         existingRoom.setFilePath(newRoom.getFilePath());
         System.out.println("Mjau:" + newRoom.getDimension());
         selectedTab.setDimension(newRoom.getDimension());
         for (int i = 0; newRoom.getFurniture().size() > i; i++) {
             if (!existingRoom.furniture.contains(newRoom.getFurniture().get(i))) {
                 RoomElement element = newRoom.getFurniture().get(i);
-
             }
 
             for (RoomElement furniture : existingRoom.getFurniture()) {

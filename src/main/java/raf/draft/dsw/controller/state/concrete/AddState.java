@@ -6,6 +6,7 @@ import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
+import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
@@ -50,7 +51,7 @@ public class AddState implements State {
                 System.out.println(point);
 
                 String widthStr = JOptionPane.showInputDialog(null, "Unesite širinu elementa");
-                String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu elementas");
+                String heightStr = JOptionPane.showInputDialog(null, "Unesite visinu elementa");
 
                 try {
                     int width = Integer.parseInt(widthStr);
@@ -113,7 +114,7 @@ public class AddState implements State {
                                 Constructor<? extends RoomElement> constructor = clazz.getConstructor(
                                         String.class, DraftNode.class, Point.class, Dimension.class, double.class);
                                 element = constructor.newInstance(
-                                        option.getText() + random.nextInt(0, 50000), selected.getDraftNode(),
+                                        option.getText(), selected.getDraftNode(),
                                         new Point((int) (point.x), (int) (point.y)),
                                         new Dimension(width, height), 0);
                             } catch (Exception ex) {
@@ -173,10 +174,10 @@ public class AddState implements State {
 
                 }
             } else {
-                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+                ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_MUST_BE_SELECTED);
             }
         } else {
-            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_CREATION_MUST_HAVE_SELECTED_PROJECT_OR_BUILDING);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.NODE_CANNOT_BE_EMPTY);
         }
     }
 

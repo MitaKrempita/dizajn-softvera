@@ -34,8 +34,6 @@ public class Room extends DraftNodeComposite implements IPublisher {
         System.out.println(this.getDimension() +""+ this.getFurniture() +""+ this.getLocation());
     }
 
-
-
     public void addChild(RoomElement n) {
         System.out.println("Odje sam: "+n);
         if(!furniture.contains(n))

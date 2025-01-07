@@ -1,0 +1,66 @@
+{
+  "name" : "Room1",
+  "furniture" : [ {
+    "opcije" : "Door",
+    "name" : "Door1",
+    "location" : {
+      "x" : 130.0,
+      "y" : 340.0
+    },
+    "dimension" : {
+      "width" : 100.0,
+      "height" : 100.0
+    },
+    "rotation" : 0.0,
+    "draftNodeType" : "ROOM_ELEMENT"
+  }, {
+    "opcije" : "Bed",
+    "name" : "Bed1",
+    "location" : {
+      "x" : 450.0,
+      "y" : 20.0
+    },
+    "dimension" : {
+      "width" : 100.0,
+      "height" : 200.0
+    },
+    "rotation" : 0.0,
+    "draftNodeType" : "ROOM_ELEMENT"
+  }, {
+    "opcije" : "Table",
+    "name" : "Table1",
+    "location" : {
+      "x" : 150.0,
+      "y" : 20.0
+    },
+    "dimension" : {
+      "width" : 150.0,
+      "height" : 100.0
+    },
+    "rotation" : 0.0,
+    "draftNodeType" : "ROOM_ELEMENT"
+  }, {
+    "opcije" : "Closet",
+    "name" : "Closet1",
+    "location" : {
+      "x" : 370.0,
+      "y" : 330.0
+    },
+    "dimension" : {
+      "width" : 170.0,
+      "height" : 100.0
+    },
+    "rotation" : 0.0,
+    "draftNodeType" : "ROOM_ELEMENT"
+  } ],
+  "dimension" : {
+    "width" : 400.0,
+    "height" : 600.0
+  },
+  "location" : {
+    "x" : 117.0,
+    "y" : 0.0
+  },
+  "filePath" : "C:\\Users\\Computer\\Documents\\pyupypypypy",
+  "draftNodeType" : "ROOM"
+}
