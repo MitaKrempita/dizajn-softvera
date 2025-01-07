@@ -1,8 +1,11 @@
 package raf.draft.dsw.controller.actions;
 
 import raf.draft.dsw.Opcije;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.messages.ErrorCode;
+import raf.draft.dsw.model.messages.WarningCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -30,14 +33,20 @@ public class OrganizeAction extends AbstractRoomAction {
     public void actionPerformed(ActionEvent e) {
         RoomView selected = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
         if (selected == null || selected.getRoom() == null) {
-            JOptionPane.showMessageDialog(null, "No room selected!", "Error", JOptionPane.ERROR_MESSAGE);
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(WarningCode.ROOM_MUST_BE_SELECTED);
+            return;
+        }
+        if(selected.getRoom().getDimension().width <=0 || selected.getRoom().getDimension().height <=0 || selected.getRoom().getDimension().equals(null))
+        {
+            ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.ROOM_SIZE_INVALID);
             return;
         }
         popup(selected);
     }
 
+    JFrame mainFrame;
     private void popup(RoomView selected) {
-        JFrame mainFrame = new JFrame("Organize Room");
+        mainFrame = new JFrame("Organize Room");
         mainFrame.setSize(600, 400);
         mainFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         mainFrame.setLayout(null);
@@ -162,6 +171,7 @@ public class OrganizeAction extends AbstractRoomAction {
         }
 
         selected.repaint();
+        mainFrame.hide();
     }
 
 

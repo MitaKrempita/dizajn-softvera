@@ -82,7 +82,7 @@ public class MoveState implements State {
                         //element.setStartLocation(element.getLocation());
                     }
                     selectedTab.repaint();
-                    selectedElements.clear();
+                    //selectedElements.clear();
                     pravogaonici.clear();
                 }
             }

@@ -10,7 +10,6 @@ import java.awt.event.MouseWheelEvent;
 public class RoomListener extends MouseAdapter {
 
 
-    // TODO: fix inf loop/ program not starting
 
     private ProjectView projectView;
     public RoomListener() {

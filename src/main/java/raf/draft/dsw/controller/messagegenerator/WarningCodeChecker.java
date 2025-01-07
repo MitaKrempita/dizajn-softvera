@@ -29,6 +29,9 @@ public class WarningCodeChecker {
             case AUTHOR_MUST_HAVE_SELECTED_PROJECT:
                 messageText = "Za dodavanje autora mora biti izabran projekat.";
                 break;
+            case ROOM_MUST_BE_SELECTED:
+                messageText = "Mora biti izabrana soba.";
+                break;
 
 
             default:

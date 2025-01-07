@@ -16,9 +16,10 @@ public enum ErrorCode {
     FILE_NOT_FOUND,
     FILE_EMPTY,
     FILE_TYPE_UNKNOWN,
-
     FILE_PATH_MISSING,
     FILE_NAME_INVALID,
+
+    ROOM_SIZE_INVALID,
 
 
     UNKNOWN_TYPE,

@@ -1,6 +1,9 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.AbstractCommand;
+import raf.draft.dsw.controller.commands.implementation.EditElementCommand;
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
@@ -54,7 +57,11 @@ public class EditElementState implements State {
 
 
                         System.out.println("Pravougaonik u selektu " + roomElement.getRectangle() + " " + roomElement);
-                        roomElement.setDimension(new Dimension(width, height));
+                        Dimension oldDimension = roomElement.getDimension();
+                        Dimension newDimension = new Dimension(width, height);
+
+                        AbstractCommand editElementCommand = new EditElementCommand(roomElement,oldDimension, newDimension);
+                        ApplicationFramework.getInstance().getCommandManager().addCommand(editElementCommand);
                         roomElement.setSelected(false);
 
 

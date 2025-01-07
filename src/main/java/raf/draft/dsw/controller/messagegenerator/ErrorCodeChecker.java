@@ -10,9 +10,6 @@ public class ErrorCodeChecker {
         this.messageText = "";
     }
 
-
-    //TODO Dodati jos errorcode  (.../model/messages/ErrorCode)
-
     public String checkErrorCode(ErrorCode errorCode) {
         switch (errorCode) {
 
@@ -54,6 +51,9 @@ public class ErrorCodeChecker {
                 break;
             case FILE_PATH_MISSING:
                 messageText = "Putanja fajla nije validna.";
+                break;
+            case ROOM_SIZE_INVALID:
+                messageText = "Velicina sobe nije validna.";
                 break;
             case UNKNOWN_TYPE:
                 messageText = "Nepoznat tip.";

@@ -42,6 +42,8 @@ public abstract class RoomElement extends DraftNode {
     private RoomView selectedTab;
     private Point startLocation;
     private Point endLocation;
+    private Dimension startDimension;
+    private Dimension endDimension;
 
     public RoomElement(String name, DraftNode parent) {
         super(name, parent, DraftNode.DraftNodeType.ROOM_ELEMENT);
@@ -57,6 +59,8 @@ public abstract class RoomElement extends DraftNode {
         selectedTab = (RoomView) MainFrame.getInstance().getTabovi().getSelectedComponent();
         this.startLocation = location;
         this.endLocation = location;
+        this.startDimension = dimension;
+        this.endDimension = dimension;
     }
     public void refreshRectangle() {
         rectangle = new Rectangle(

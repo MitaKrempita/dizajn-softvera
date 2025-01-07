@@ -1,6 +1,9 @@
 package raf.draft.dsw.controller.state.concrete;
 
+import raf.draft.dsw.controller.commands.AbstractCommand;
+import raf.draft.dsw.controller.commands.implementation.ResizeElementCommand;
 import raf.draft.dsw.controller.state.State;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
 import raf.draft.dsw.model.structures.Room;
@@ -23,6 +26,8 @@ public class ResizeState implements State {
 
     private MouseAdapter mouseAdapter;
     private MouseMotionAdapter mouseMotionAdapter;
+    private Dimension startDimension;
+    private Dimension newDimension;
 
     public ResizeState() {
         this.pressPoint = new Point();
@@ -38,6 +43,9 @@ public class ResizeState implements State {
         room = (Room) MainFrame.getInstance().getDraftTree().getSelectedNode().getDraftNode();
         selectedTab.removeMouseListener(mouseAdapter);
         selectedTab.removeMouseMotionListener(mouseMotionAdapter);
+
+        selectedTab.addMouseListener(mouseAdapter);
+        selectedTab.addMouseMotionListener(mouseMotionAdapter);
 
         mouseAdapter = new MouseAdapter() {
             @Override
@@ -62,6 +70,15 @@ public class ResizeState implements State {
 
             @Override
             public void mouseReleased(MouseEvent event) {
+
+
+
+                for(RoomElement roomElement1 : room.getFurniture()) {
+                    roomElement1.setEndDimension(newDimension);
+                    AbstractCommand resizeCommand = new ResizeElementCommand(roomElement1,roomElement1.getStartDimension(),roomElement1.getEndDimension());
+                    ApplicationFramework.getInstance().getCommandManager().addCommand(resizeCommand);
+
+                }
                 selectedTab.removeMouseListener(mouseAdapter);
                 selectedTab.removeMouseMotionListener(mouseMotionAdapter);
 
@@ -89,6 +106,7 @@ public class ResizeState implements State {
 
                     newWidth = Math.max(newWidth, minWidth);
                     newHeight = Math.max(newHeight, minHeight);
+                    newDimension = new Dimension(newWidth, newHeight);
 
                     roomElement.setDimension(new Dimension(newWidth, newHeight));
 
@@ -101,8 +119,7 @@ public class ResizeState implements State {
             }
         };
 
-        selectedTab.addMouseListener(mouseAdapter);
-        selectedTab.addMouseMotionListener(mouseMotionAdapter);
+
     }
     @Override
     public void handleScroll(MouseWheelEvent e) {
