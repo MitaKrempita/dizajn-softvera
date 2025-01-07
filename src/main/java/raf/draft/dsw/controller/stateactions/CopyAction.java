@@ -1,5 +1,8 @@
 package raf.draft.dsw.controller.stateactions;
 
+import raf.draft.dsw.controller.commands.AbstractCommand;
+import raf.draft.dsw.controller.commands.implementation.CopyCommand;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 
 import javax.swing.*;
@@ -16,7 +19,8 @@ public class CopyAction extends AbstractStateAction {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        MainFrame.getInstance().getRoomView().copySelectedItems();
+        AbstractCommand copyCommand = new CopyCommand();
+        ApplicationFramework.getInstance().getCommandManager().addCommand(copyCommand);
 
     }
 }

@@ -1,18 +1,15 @@
 package raf.draft.dsw.controller.actions;
 
-import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.model.DraftTreeItem;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.serialization.Serialization;
-import raf.draft.dsw.model.structures.Project;
 import raf.draft.dsw.model.structures.Room;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.IOException;
 
 public class SaveAction extends AbstractRoomAction {
     JFileChooser fileChooser;
@@ -37,7 +34,7 @@ public class SaveAction extends AbstractRoomAction {
 
                 JFileChooser fileChooser = new JFileChooser(currentPath);
                 fileChooser.setDialogTitle("Odaberite novu putanju projekta");
-                fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+                    fileChooser.setFileSelectionMode(JFileChooser.SAVE_DIALOG);
                 int result = fileChooser.showOpenDialog(MainFrame.getInstance());
 
                 if (result == JFileChooser.APPROVE_OPTION) {

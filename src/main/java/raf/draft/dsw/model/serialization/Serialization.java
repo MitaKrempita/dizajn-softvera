@@ -4,8 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import raf.draft.dsw.core.ApplicationFramework;
 import raf.draft.dsw.gui.swing.MainFrame;
 import raf.draft.dsw.gui.swing.tree.RoomView;
+import raf.draft.dsw.model.messages.ErrorCode;
 import raf.draft.dsw.model.nodes.DraftNode;
 import raf.draft.dsw.model.structures.Room;
 import raf.draft.dsw.model.structures.RoomElement;
@@ -39,6 +41,34 @@ public class Serialization {
             }
 
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    public void serealizujSaNovimImenom(Room room) {
+        try {
+            JsonNode jsonNode = objectMapper.valueToTree(room);
+
+            System.out.println(jsonNode.toString());
+
+            if(room.getFilePath().contains(".json")) {
+                try (FileWriter writer = new FileWriter(room.getFilePath())) {
+                    objectMapper.writerWithDefaultPrettyPrinter().writeValue(writer, jsonNode);
+                }
+                catch (IOException e) {
+                    ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.FILE_NAME_INVALID);
+                }
+            }
+            else{
+                try (FileWriter writer = new FileWriter(room.getFilePath() + ".json")) {
+                    objectMapper.writerWithDefaultPrettyPrinter().writeValue(writer, jsonNode);
+                }
+                catch (IOException e) {
+                    ApplicationFramework.getInstance().getMessageGenerator().generateMessage(ErrorCode.FILE_NAME_INVALID);
+                }
+            }
+
+
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

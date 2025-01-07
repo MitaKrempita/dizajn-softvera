@@ -44,7 +44,7 @@ public class RoomView extends JPanel implements ISubscriber {
     private Rectangle rectangle;
     private float zoomFactor = 1.0f;
     private Rectangle2D rootRect;
-    private List<Prototype> copiedItems;
+    private List<Prototype> copiedItems = new ArrayList<>();
     private final int pasteOffset = 20;
 
     public RoomView(JTabbedPane tabovi)
@@ -192,117 +192,106 @@ public class RoomView extends JPanel implements ISubscriber {
         }
     }
 
-
+    public void clearCopiedItems(){
+        copiedItems.clear();
+    }
 
     public void copySelectedItems() {
-        copiedItems = new ArrayList<>();
         List<RoomElement> selectedFurniture = new ArrayList<>();
-        for(RoomElement roomElement : this.room.getFurniture()){
-            if(roomElement.isSelected()){
-                selectedFurniture.add(roomElement);
-            }
+        try {
+            Room soba = (Room) MainFrame.getInstance().getDraftTree().getSelectedNode().getDraftNode();
+            for (RoomElement roomElement : soba.getFurniture()) {
+                if (roomElement.isSelected()) {
+                    selectedFurniture.add(roomElement);
+                }
 
+            }
+            for (int i = 0; i < selectedFurniture.size(); i++) {
+                Prototype item = (Prototype) selectedFurniture.get(i);
+                Prototype copiedItem = item.clone();
+                if (copiedItem instanceof Bed bed) {
+
+                    double newX = bed.getLocation().getX() + (double) pasteOffset;
+                    double newY = bed.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    bed.setLocation(newLocation);
+                    copiedItems.add(bed);
+                } else if (copiedItem instanceof Bathtub bathtub) {
+
+                    double newX = bathtub.getLocation().getX() + (double) pasteOffset;
+                    double newY = bathtub.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    bathtub.setLocation(newLocation);
+                    copiedItems.add(bathtub);
+                } else if (copiedItem instanceof Boiler boiler) {
+
+                    double newX = boiler.getLocation().getX() + (double) pasteOffset;
+                    double newY = boiler.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    boiler.setLocation(newLocation);
+                    copiedItems.add(boiler);
+                } else if (copiedItem instanceof Closet closet) {
+
+                    double newX = closet.getLocation().getX() + (double) pasteOffset;
+                    double newY = closet.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    closet.setLocation(newLocation);
+                    copiedItems.add(closet);
+                } else if (copiedItem instanceof Door door) {
+
+                    double newX = door.getLocation().getX() + (double) pasteOffset;
+                    double newY = door.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    door.setLocation(newLocation);
+                    copiedItems.add(door);
+                } else if (copiedItem instanceof Sink sink) {
+
+                    double newX = sink.getLocation().getX() + (double) pasteOffset;
+                    double newY = sink.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    sink.setLocation(newLocation);
+                    copiedItems.add(sink);
+                } else if (copiedItem instanceof Table table) {
+
+                    double newX = table.getLocation().getX() + (double) pasteOffset;
+                    double newY = table.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    table.setLocation(newLocation);
+                    copiedItems.add(table);
+                } else if (copiedItem instanceof Toilet toilet) {
+
+                    double newX = toilet.getLocation().getX() + (double) pasteOffset;
+                    double newY = toilet.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    toilet.setLocation(newLocation);
+                    copiedItems.add(toilet);
+                } else if (copiedItem instanceof WashingMachine washingMachine) {
+
+                    double newX = washingMachine.getLocation().getX() + (double) pasteOffset;
+                    double newY = washingMachine.getLocation().getY() + (double) pasteOffset;
+                    Point newLocation = new Point((int) newX, (int) newY);
+
+                    washingMachine.setLocation(newLocation);
+                    copiedItems.add(washingMachine);
+                }
+
+            }
+        } catch (Exception e) {
+            throw new NullPointerException();
         }
-        for (int i =0; i < selectedFurniture.size(); i++) {
-            Prototype item = (Prototype) selectedFurniture.get(i);
-            Prototype copiedItem = item.clone();
-            if (copiedItem instanceof Bed) {
-                Bed bed = (Bed) copiedItem;
 
-                double newX = bed.getLocation().getX() + (double) pasteOffset;
-                double newY = bed.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                bed.setLocation(newLocation);
-                copiedItems.add(bed);
-            }
-            else if (copiedItem instanceof Bathtub) {
-                Bathtub bathtub = (Bathtub) copiedItem;
-
-                double newX = bathtub.getLocation().getX() + (double) pasteOffset;
-                double newY = bathtub.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                bathtub.setLocation(newLocation);
-                copiedItems.add(bathtub);
-            }
-            else if (copiedItem instanceof Boiler) {
-                Boiler boiler = (Boiler) copiedItem;
-
-                double newX = boiler.getLocation().getX() + (double) pasteOffset;
-                double newY = boiler.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                boiler.setLocation(newLocation);
-                copiedItems.add(boiler);
-            }
-            else if (copiedItem instanceof Closet) {
-                Closet closet = (Closet) copiedItem;
-
-                double newX = closet.getLocation().getX() + (double) pasteOffset;
-                double newY = closet.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                closet.setLocation(newLocation);
-                copiedItems.add(closet);
-            }
-            else if (copiedItem instanceof Door) {
-                Door door = (Door) copiedItem;
-
-                double newX = door.getLocation().getX() + (double) pasteOffset;
-                double newY = door.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                door.setLocation(newLocation);
-                copiedItems.add(door);
-            }
-            else if (copiedItem instanceof Sink) {
-                Sink sink = (Sink) copiedItem;
-
-                double newX = sink.getLocation().getX() + (double) pasteOffset;
-                double newY = sink.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                sink.setLocation(newLocation);
-                copiedItems.add(sink);
-            }
-            else if (copiedItem instanceof Table) {
-                Table table = (Table) copiedItem;
-
-                double newX = table.getLocation().getX() + (double) pasteOffset;
-                double newY = table.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                table.setLocation(newLocation);
-                copiedItems.add(table);
-            }
-            else if (copiedItem instanceof Toilet) {
-                Toilet toilet = (Toilet) copiedItem;
-
-                double newX = toilet.getLocation().getX() + (double) pasteOffset;
-                double newY = toilet.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                toilet.setLocation(newLocation);
-                copiedItems.add(toilet);
-            }
-            else if (copiedItem instanceof WashingMachine) {
-                WashingMachine washingMachine = (WashingMachine) copiedItem;
-
-                double newX = washingMachine.getLocation().getX() + (double) pasteOffset;
-                double newY = washingMachine.getLocation().getY() + (double) pasteOffset;
-                Point newLocation = new Point((int)newX,(int) newY);
-
-                washingMachine.setLocation(newLocation);
-                copiedItems.add(washingMachine);
-            }
-
-        }
-        repaint();
     }
 
     public void pasteCopiedItems(){
-        for(int i=0; i<copiedItems.size(); i++){
+        for (int i = 0; i < copiedItems.size(); i++) {
             RoomElement element = (RoomElement) copiedItems.get(i);
             element.refreshRectangle();
         }

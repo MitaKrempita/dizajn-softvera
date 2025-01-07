@@ -28,7 +28,7 @@ public class SaveAsAction extends AbstractRoomAction{
                     String currentPath = room.getFilePath();
                     JFileChooser fileChooser = new JFileChooser(currentPath);
                     fileChooser.setDialogTitle("Odaberite novu putanju projekta");
-                    fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+                    fileChooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
                     int result = fileChooser.showOpenDialog(MainFrame.getInstance());
 
                     if (result == JFileChooser.APPROVE_OPTION) {
@@ -37,7 +37,7 @@ public class SaveAsAction extends AbstractRoomAction{
 
                         room.setFilePath(newPath);
                         System.out.println(room.getFilePath());
-                        serialization.serealizuj((Room) selected.getDraftNode());
+                        serialization.serealizujSaNovimImenom((Room) selected.getDraftNode());
                     }
             }
         }

@@ -49,11 +49,12 @@ public class ErrorCodeChecker {
             case FILE_TYPE_UNKNOWN:
                 messageText = "Nepoznat tip fajla.";
                 break;
-            case FILE_SIZE_ERROR:
-                messageText = "Greška u veličini fajla.";
+            case FILE_NAME_INVALID:
+                messageText = "Ime fajla nije validno.";
                 break;
-
-
+            case FILE_PATH_MISSING:
+                messageText = "Putanja fajla nije validna.";
+                break;
             case UNKNOWN_TYPE:
                 messageText = "Nepoznat tip.";
                 break;
